@@ -1,0 +1,26 @@
+build/
+app/build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+local.properties
+.idea/
+*.iml
+captures/
+hs_err*
+.superpowers/
+graphify-out/
+.claude/settings.local.json
+mappings/
+.translate-cache.json*
+
+# Never in this repo
+build/
+*.apk
+*.jks
+keystore/
+keystore.properties
+key.properties
+google-services.json
+local.properties

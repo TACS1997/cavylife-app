@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="how_fasting_works">Como funciona o jejum</string>
+    <string name="info_intro">O que acontece no teu corpo durante um jejum, fase a fase. Os tempos são estimativas: mudam com a última refeição, atividade, sono e o teu corpo. É informação geral, não conselho médico.</string>
+    <string name="info_body">No teu corpo</string>
+    <string name="info_feel">Como te podes sentir</string>
+    <string name="info_tip">Dica</string>
+    <string name="info_research">O que diz a investigação</string>
+    <string name="info_sources">Fontes</string>
+    <string-array name="stage_ranges">
+        <item>0–4 h</item><item>4–8 h</item><item>8–12 h</item><item>12–16 h</item><item>16–18 h</item>
+        <item>18–24 h</item><item>24–36 h</item><item>36–48 h</item><item>48 h +</item>
+    </string-array>
+    <string-array name="info_bodies">
+        <item>A glicose da refeição entra no sangue. O pâncreas liberta insulina, que ajuda as células a absorver glicose e diz ao fígado e aos músculos para guardarem o excesso como glicogénio (e gordura). Com a insulina alta, a queima de gordura abranda.</item>
+        <item>A digestão termina e o açúcar e a insulina no sangue voltam ao normal. O pâncreas liberta mais glucagina, que diz ao fígado para começar a libertar a glicose guardada.</item>
+        <item>O fígado decompõe o glicogénio (glicogenólise) para manter o açúcar no sangue estável e começa a produzir glicose nova a partir de lactato, glicerol e aminoácidos (gliconeogénese). As células de gordura libertam mais ácidos gordos.</item>
+        <item>Com menos glicogénio no fígado, o corpo usa mais gordura. Os músculos queimam ácidos gordos e o fígado transforma parte deles em corpos cetónicos. A esta mudança chama-se \"interruptor metabólico\".</item>
+        <item>As cetonas (β-hidroxibutirato e acetoacetato) sobem bastante no sangue. O cérebro e o coração podem usá-las como combustível, poupando glicose. A insulina fica baixa e a glucagina mais alta.</item>
+        <item>As cetonas continuam a subir e a gordura passa a ser um combustível principal. A hormona de crescimento aumenta, o que ajuda a proteger o músculo. A gliconeogénese fornece a glicose de que algumas células (como os glóbulos vermelhos) ainda precisam.</item>
+        <item>A autofagia é a limpeza das células: partes danificadas são desfeitas e recicladas. A insulina baixa e os sensores de nutrientes (como o mTOR a desligar) devem estimulá-la.</item>
+        <item>A gordura e as cetonas alimentam agora quase todo o corpo; o fígado continua a produzir alguma glicose a partir de glicerol e proteína. As perdas de sódio, potássio e magnésio acumulam-se.</item>
+        <item>O corpo está em cetose profunda e adapta-se para poupar proteína. Quanto mais tempo, maiores os riscos, sobretudo para os eletrólitos e ao voltar a comer.</item>
+    </string-array>
+    <string-array name="info_feels">
+        <item>Saciado, por vezes com sono depois de uma refeição grande.</item>
+        <item>Primeira fome ligeira, muitas vezes às horas habituais das refeições: a fome é em parte hábito, comandada pela hormona grelina.</item>
+        <item>Normalmente calmo. Alguma fome às horas das refeições, que vem e vai.</item>
+        <item>A fome pode atingir o pico e depois acalmar. Algumas pessoas sentem-se mais focadas.</item>
+        <item>Energia estável para muitos. Outros têm dores de cabeça ou irritação, muitas vezes por falta de sal ou água.</item>
+        <item>Mente clara para alguns; mãos frias ou menos energia ao fim do dia são comuns.</item>
+        <item>A fome costuma ser menor do que se espera. Se te sentires fraco, tonto ou mal, pára.</item>
+        <item>Cansaço, sono pior e tonturas ao levantar depressa são comuns.</item>
+        <item>Fraqueza e tonturas são possíveis.</item>
+    </string-array>
+    <string-array name="info_tips">
+        <item>Terminar a refeição com proteína, fibra e legumes mantém o açúcar no sangue mais estável.</item>
+        <item>Água, chá ou café sem açúcar ajudam a passar a primeira onda de fome.</item>
+        <item>Mantém-te ocupado e continua a beber água.</item>
+        <item>Uma caminhada curta ajuda a fome a passar e usa gordura como combustível.</item>
+        <item>Dor de cabeça? Experimenta água com uma pitada de sal.</item>
+        <item>Mantém o treino leve e planeia uma primeira refeição rica em proteína.</item>
+        <item>Os eletrólitos agora contam: sal, magnésio e potássio.</item>
+        <item>Este jejum deve ser acompanhado por um médico. Quebra-o com calma, com uma refeição pequena e leve.</item>
+        <item>Termina o jejum, a não ser que um médico o esteja a acompanhar, e volta a comer devagar.</item>
+    </string-array>
+    <string-array name="info_researches">
+        <item>Depois de uma refeição mista, a insulina costuma voltar perto do normal em cerca de 2–4 horas, conforme o tamanho e o tipo de refeição.</item>
+        <item>A grelina sobe antes das horas habituais das refeições e volta a descer mesmo sem comer, por isso a fome vem em ondas.</item>
+        <item>Medições em adultos em jejum mostram que o glicogénio do fígado se gasta aos poucos ao longo do primeiro dia, mais depressa com exercício (Rothman et al., Science 1991).</item>
+        <item>O interruptor metabólico, quando o glicogénio do fígado acaba e a gordura é mobilizada, acontece normalmente depois de cerca de 12 horas sem comer (Anton et al., Obesity 2018).</item>
+        <item>As cetonas no sangue são baixas depois de uma noite de jejum e continuam a subir durante 1–3 dias de jejum (Cahill, Annual Review of Nutrition 2006). Num estudo de jejum de 36 horas, as cetonas chegaram a 0,5 mmol/L (cetose leve) ao fim de cerca de 21 h em média, ou cerca de 17,5 h com exercício.</item>
+        <item>O jejum aumenta a secreção de hormona de crescimento, o que ajuda a preservar a massa magra (revisto em de Cabo e Mattson, NEJM 2019).</item>
+        <item>O jejum é um dos estímulos mais fortes conhecidos da autofagia, mas a maior parte da evidência vem de estudos em animais e células; não se sabe exatamente quando começa em humanos, por isso as 24 h são uma estimativa (revisão na Ageing Research Reviews 2018).</item>
+        <item>Jejuns mais longos foram estudados com acompanhamento médico. Os principais riscos são desequilíbrio de eletrólitos, tensão baixa e desmaios.</item>
+        <item>A síndrome de realimentação é um risco raro mas grave ao voltar a comer depois de um jejum longo, sobretudo em pessoas abaixo do peso ou desnutridas.</item>
+    </string-array>
+    <string-array name="info_source_list">
+        <item>Anton SD et al. Flipping the metabolic switch: understanding and applying the health benefits of fasting. Obesity 2018;26(2):254–268.</item>
+        <item>de Cabo R, Mattson MP. Effects of intermittent fasting on health, aging, and disease. N Engl J Med 2019;381:2541–2551.</item>
+        <item>Cahill GF Jr. Fuel metabolism in starvation. Annu Rev Nutr 2006;26:1–22.</item>
+        <item>The effects of exercise on β-hydroxybutyrate concentrations over a 36-h fast: a randomized crossover study. 2021 (PubMed 33731648).</item>
+        <item>Rothman DL et al. Quantitation of hepatic glycogenolysis and gluconeogenesis in fasting humans with 13C NMR. Science 1991;254:573–576.</item>
+        <item>The effect of fasting or calorie restriction on autophagy induction: a review of the literature. Ageing Res Rev 2018;47:183–197.</item>
+    </string-array>
+</resources>

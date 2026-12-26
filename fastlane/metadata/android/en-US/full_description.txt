@@ -1,0 +1,13 @@
+CavyLife keeps track of your fasts, food, exercise and habits, with a guinea pig that reacts to your day.
+
+It has no accounts, ads or analytics. What you log stays on your phone, with an optional backup to your own Google Drive.
+
+* Fasting timer with goals, reminders and history
+* Meals and foods, with a barcode scanner and a shopping list
+* Water, weight, body measurements and sleep
+* Workouts, alone or with a second phone nearby
+* Medicine reminders, habits and reading
+* Steps, sleep, heart rate and workouts from Health Connect, if you allow it
+* English and Portuguese (Portugal)
+
+CavyLife is not a medical device and gives no medical advice. Talk to a doctor before fasting if you have a health condition.

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="how_fasting_works">How fasting works</string>
+    <string name="info_intro">What happens in your body during a fast, stage by stage. Times are estimates: they shift with your last meal, activity, sleep and body. This is general information, not medical advice.</string>
+    <string name="info_body">In your body</string>
+    <string name="info_feel">How you may feel</string>
+    <string name="info_tip">Tip</string>
+    <string name="info_research">What research says</string>
+    <string name="info_sources">Sources</string>
+    <string-array name="stage_ranges">
+        <item>0–4 h</item><item>4–8 h</item><item>8–12 h</item><item>12–16 h</item><item>16–18 h</item>
+        <item>18–24 h</item><item>24–36 h</item><item>36–48 h</item><item>48 h +</item>
+    </string-array>
+    <string-array name="info_bodies">
+        <item>Glucose from your meal enters the blood. The pancreas releases insulin, which helps cells take glucose in and tells the liver and muscles to store the extra as glycogen (and fat). While insulin is high, fat burning is turned down.</item>
+        <item>Digestion winds down and blood sugar and insulin return towards baseline. The pancreas releases more glucagon, which tells the liver to start releasing its stored glucose.</item>
+        <item>The liver breaks down glycogen (glycogenolysis) to keep blood sugar steady, and starts making new glucose from lactate, glycerol and amino acids (gluconeogenesis). Fat cells release more fatty acids.</item>
+        <item>As liver glycogen runs lower, the body leans more on fat. Muscles burn fatty acids and the liver turns some of them into ketone bodies. This shift is called the \"metabolic switch\".</item>
+        <item>Ketones (β-hydroxybutyrate and acetoacetate) rise noticeably in the blood. The brain and heart can use them as fuel, sparing glucose. Insulin stays low and glucagon stays higher.</item>
+        <item>Ketones keep climbing and fat becomes a main fuel. Growth hormone rises, which helps protect muscle. Gluconeogenesis supplies the glucose some cells (like red blood cells) still need.</item>
+        <item>Autophagy is your cells\' clean-up: damaged parts are broken down and recycled. Low insulin and nutrient sensors (like mTOR switching off) are thought to push it up.</item>
+        <item>Fat and ketones now fuel most of the body; the liver keeps making some glucose from glycerol and protein. Losses of sodium, potassium and magnesium add up.</item>
+        <item>The body is in deep ketosis and adapts to spare protein. The longer it goes, the higher the risks, especially for electrolytes and when you start eating again.</item>
+    </string-array>
+    <string-array name="info_feels">
+        <item>Satisfied, sometimes sleepy after a big meal.</item>
+        <item>First light hunger, often at your usual meal times: hunger is partly a habit, driven by the hormone ghrelin.</item>
+        <item>Usually calm. Some hunger around meal times that comes and goes.</item>
+        <item>Hunger may peak and then ease. Some people feel more focused.</item>
+        <item>Steady energy for many. Others get headaches or feel irritable, often from too little salt or water.</item>
+        <item>Clear-headed for some; cold hands or lower energy in the evening are common.</item>
+        <item>Hunger is often weaker than expected. If you feel weak, dizzy or unwell, stop.</item>
+        <item>Tiredness, poor sleep and dizziness when standing up quickly are common.</item>
+        <item>Weakness and dizziness are possible.</item>
+    </string-array>
+    <string-array name="info_tips">
+        <item>Ending your meal with protein, fibre and vegetables keeps blood sugar steadier.</item>
+        <item>Water, tea or black coffee help you ride the first wave of hunger.</item>
+        <item>Stay busy and keep drinking water.</item>
+        <item>A short walk helps hunger pass and uses fat as fuel.</item>
+        <item>Got a headache? Try water with a pinch of salt.</item>
+        <item>Keep training light and plan a protein-rich first meal.</item>
+        <item>Electrolytes matter now: salt, magnesium and potassium.</item>
+        <item>This length should be supervised by a doctor. Break the fast gently with a small, easy meal.</item>
+        <item>Please end the fast unless a doctor is supervising it, and bring food back slowly.</item>
+    </string-array>
+    <string-array name="info_researches">
+        <item>After a mixed meal, insulin usually returns close to baseline within about 2–4 hours, depending on the meal\'s size and content.</item>
+        <item>Ghrelin rises before habitual meal times and falls again even if you don\'t eat, which is why hunger comes in waves.</item>
+        <item>Measurements in fasting adults show liver glycogen is used up gradually over roughly the first day, faster if you exercise (Rothman et al., Science 1991).</item>
+        <item>The metabolic switch, when liver glycogen is depleted and fat is mobilised, typically happens beyond about 12 hours without food (Anton et al., Obesity 2018).</item>
+        <item>Blood ketones are low after an overnight fast and keep rising over 1–3 days of fasting (Cahill, Annual Review of Nutrition 2006). In a 36-hour fast study, ketones reached 0.5 mmol/L (light ketosis) after about 21 h on average, or about 17.5 h when people exercised.</item>
+        <item>Fasting increases growth-hormone secretion, which helps preserve lean mass (reviewed in de Cabo &amp; Mattson, NEJM 2019).</item>
+        <item>Fasting is one of the strongest known triggers of autophagy, but most evidence comes from animal and cell studies; exactly when it starts in humans is unknown, so 24 h is an estimate (review in Ageing Research Reviews 2018).</item>
+        <item>Longer fasts have been studied under medical supervision. Main risks are electrolyte imbalance, low blood pressure and fainting.</item>
+        <item>Refeeding syndrome is a rare but serious risk when eating again after a long fast, mainly in underweight or malnourished people.</item>
+    </string-array>
+    <string-array name="info_source_list">
+        <item>Anton SD et al. Flipping the metabolic switch: understanding and applying the health benefits of fasting. Obesity 2018;26(2):254–268.</item>
+        <item>de Cabo R, Mattson MP. Effects of intermittent fasting on health, aging, and disease. N Engl J Med 2019;381:2541–2551.</item>
+        <item>Cahill GF Jr. Fuel metabolism in starvation. Annu Rev Nutr 2006;26:1–22.</item>
+        <item>The effects of exercise on β-hydroxybutyrate concentrations over a 36-h fast: a randomized crossover study. 2021 (PubMed 33731648).</item>
+        <item>Rothman DL et al. Quantitation of hepatic glycogenolysis and gluconeogenesis in fasting humans with 13C NMR. Science 1991;254:573–576.</item>
+        <item>The effect of fasting or calorie restriction on autophagy induction: a review of the literature. Ageing Res Rev 2018;47:183–197.</item>
+    </string-array>
+</resources>

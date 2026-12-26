@@ -1,0 +1,2413 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">Início</string>
+    <string name="tab_progress">Progresso</string>
+    <string name="tab_exercise">Exercício</string>
+    <string name="tab_me">Eu</string>
+    <string name="coming_soon">Chega na próxima atualização!</string>
+
+    <string name="next">Seguinte</string>
+    <string name="back">Voltar</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancelar</string>
+    <string name="now">Agora</string>
+    <string name="edit">Editar</string>
+    <string name="delete">Apagar</string>
+    <string name="today">Hoje</string>
+    <string name="yesterday">Ontem</string>
+    <string name="two_days_ago">Há 2 dias</string>
+
+    <string name="ob_welcome">Olá! Sou o teu companheiro de jejum.</string>
+    <string name="ob_language">Que língua preferes?</string>
+    <string name="lang_phone">Língua do telemóvel</string>
+    <string name="ob_main_goal">Qual é o teu objetivo principal?</string>
+    <string name="ob_extra_goals">Mais algum? (opcional)</string>
+    <string name="goal_lose">Perder peso</string>
+    <string name="goal_health">Saúde e energia</string>
+    <string name="goal_discipline">Disciplina e hábito</string>
+    <string name="goal_muscle">Músculo e forma física</string>
+    <string name="ob_body">Sobre ti</string>
+    <string name="height_cm">Altura (cm)</string>
+    <string name="weight_kg">Peso (kg)</string>
+    <string name="target_kg">Peso objetivo (kg)</string>
+    <string name="target_kg_optional">Peso objetivo (kg, opcional)</string>
+    <string name="err_height">A altura deve estar entre 100 e 250 cm.</string>
+    <string name="err_weight">O peso deve estar entre 30 e 300 kg.</string>
+    <string name="err_target">O objetivo deve estar entre 30 e 300 kg.</string>
+    <string name="err_target_needed">Indica um peso objetivo.</string>
+    <string name="ob_experience">Já fizeste jejum?</string>
+    <string name="exp_new">Nunca fiz</string>
+    <string name="exp_some">Um pouco</string>
+    <string name="exp_experienced">Sim, muitas vezes</string>
+    <string name="ob_experience_note">Começamos com calma e ajustamos conforme correm os teus jejuns.</string>
+    <string name="ob_start_time">A que horas costumas parar de comer?</string>
+    <string name="ob_start_time_note">Vou lembrar-te por volta desta hora para começares o jejum.</string>
+    <string name="ob_cavy">Conhece o teu porquinho-da-índia!</string>
+    <string name="cavy_name">Nome</string>
+    <string name="fur_ginger">Ruivo</string>
+    <string name="fur_white">Branco</string>
+    <string name="fur_black_white">Preto e branco</string>
+    <string name="fur_tricolour">Tricolor</string>
+    <string name="health_title">Uma nota de saúde</string>
+    <string name="health_text">O CavyLife mostra estimativas, não conselhos médicos.\n\nFala com um médico antes de fazer jejum se tens diabetes, tomas medicação para a tensão ou o coração, estás grávida ou a amamentar, tens menos de 18 anos, estás abaixo do peso ou já tiveste um distúrbio alimentar.\n\nPára o jejum se te sentires tonto, a desmaiar ou mal. Jejuns de mais de 36 horas devem ser acompanhados por um médico.</string>
+    <string name="ob_understand">Compreendo</string>
+
+    <string name="fasting_goal">Em jejum · objetivo %1$s</string>
+    <string name="goal_done_overtime">🎉 Objetivo cumprido! +%1$s</string>
+    <string name="next_stage_in">A seguir: %1$s em %2$s</string>
+    <string name="estimate_note">As fases são estimativas e variam de pessoa para pessoa.</string>
+    <string name="next_goal">Próximo jejum · objetivo %1$s</string>
+    <string name="until_next_fast">de janela para comer</string>
+    <string name="ready">Pronto quando quiseres</string>
+    <string name="window_waits">a janela começa quando comeres</string>
+    <string name="fast_ongoing">Ainda a decorrer</string>
+    <string name="cavy_eating">O %1$s também está a petiscar. Bom apetite!</string>
+    <string name="start_fast">Começar jejum</string>
+    <string name="when_stopped_eating">Quando paraste de comer?</string>
+    <string name="water_of">%1$s / %2$s L</string>
+    <string name="cavy_thirsty">O %1$s tem sede, bebe água!</string>
+    <string name="hungry">Tenho fome</string>
+    <string name="hungry_tip">A fome vem em ondas e costuma passar em cerca de 20 minutos. Experimenta água ou chá!</string>
+    <string name="end_fast">Terminar jejum</string>
+    <string name="edit_start">Mudar hora de início</string>
+    <string name="edit_start_note">Quando começou este jejum?</string>
+    <string name="when_ended">Quando terminaste?</string>
+    <string name="how_was_it">Como correu?</string>
+    <string name="rate_hunger">Fome</string>
+    <string name="rate_energy">Energia</string>
+    <string name="rate_mood">Humor</string>
+    <string name="note_optional">Nota (opcional)</string>
+    <string name="end_now">Terminar agora</string>
+    <string name="ended_earlier">Terminei antes…</string>
+    <string name="add_water">Quanto?</string>
+    <string name="edit_water">Mudar quantidade</string>
+    <string name="custom_ml">Quantidade (ml)</string>
+    <string name="todays_tip">Dica do dia</string>
+
+    <string name="err_future">Essa hora está no futuro.</string>
+    <string name="err_end_before_start">O fim não pode ser antes do início.</string>
+    <string name="err_overlap">Isso sobrepõe-se a outro jejum.</string>
+    <string name="err_already">Já estás em jejum.</string>
+    <string name="err_not_fasting">Não estás em jejum agora.</string>
+
+    <string name="ch_live">Temporizador do jejum</string>
+    <string name="ch_remind">Lembretes</string>
+    <string name="add_glass">+ Água</string>
+    <string name="live_text">Objetivo %1$s · até às %2$s</string>
+    <string name="n_goal_title">🎉 Objetivo cumprido!</string>
+    <string name="n_goal_text">O %1$s está orgulhoso: %2$s feitas. Termina agora ou continua.</string>
+    <string name="n_water_title">O %1$s tem sede 💧</string>
+    <string name="n_water_text">Hora de um copo de água.</string>
+    <string name="n_window_title">A janela para comer fecha em 30 min</string>
+    <string name="n_window_text">Acaba a última refeição em breve.</string>
+    <string name="n_start_title">Hora de começar o jejum?</string>
+    <string name="n_start_text">Toca para começar. Podes indicar quando paraste de comer.</string>
+    <string name="n_electro_title">Hora dos eletrólitos 🧂</string>
+    <string name="n_electro_text">Mais de 24 horas: uma pitada de sal na água, mais magnésio e potássio, ajudam-te a sentir melhor.</string>
+    <string name="widget_small_name">CavyLife temporizador</string>
+    <string name="widget_wide_name">CavyLife temporizador + água</string>
+    <string name="widget_small_desc">O teu porquinho e o temporizador</string>
+    <string name="widget_wide_desc">Temporizador, fase e botão de água</string>
+
+    <string name="me_cavy">O teu porquinho</string>
+    <string name="me_goals">Objetivos e corpo</string>
+    <string name="me_fasting">Plano de jejum</string>
+    <string name="me_water">Água</string>
+    <string name="me_notifications">Notificações</string>
+    <string name="me_look">Aspeto e língua</string>
+    <string name="me_backup">Cópia de segurança</string>
+    <string name="me_about">Sobre</string>
+    <string name="save">Guardar</string>
+    <string name="saved">Guardado</string>
+    <string name="current_goal">Objetivo do próximo jejum: %1$s</string>
+    <string name="max_fast">Jejum mais longo que posso sugerir: %1$s</string>
+    <string name="max_fast_note">Nunca mais de 48 horas. Um jejum que deixes a correr continua a contar.</string>
+    <string name="usual_start">Início habitual: %1$s</string>
+    <string name="glass_size">Tamanho do copo (botão +)</string>
+    <string name="water_target">Objetivo diário</string>
+    <string name="water_auto">Auto · %1$s L</string>
+    <string name="allow_notifications">Permitir notificações</string>
+    <string name="nt_start">Lembrete para começar</string>
+    <string name="nt_goal">Objetivo cumprido</string>
+    <string name="nt_stages">Cada nova fase</string>
+    <string name="nt_water">Lembretes de água</string>
+    <string name="nt_window">Janela para comer a fechar</string>
+    <string name="nt_electrolytes">Eletrólitos (jejuns de mais de 24h)</string>
+    <string name="awake_hours">Lembretes entre as %1$s e as %2$s</string>
+    <string name="dark_system">Igual ao telemóvel</string>
+    <string name="dark_light">Claro</string>
+    <string name="dark_dark">Escuro</string>
+    <string name="backup_note">Tudo fica no teu telemóvel. Guarda uma cópia para manteres o histórico se mudares ou reiniciares o telemóvel.</string>
+    <string name="backup_export">Guardar cópia</string>
+    <string name="backup_import">Restaurar cópia</string>
+    <string name="backup_choose_folder">Cópia semanal: escolher pasta</string>
+    <string name="backup_change_folder">Cópia semanal: mudar pasta</string>
+    <string name="backup_never">Ainda sem cópias</string>
+    <string name="backup_last">Última cópia semanal: %1$s</string>
+    <string name="backup_saved">Cópia guardada</string>
+    <string name="backup_failed">Não foi possível guardar a cópia</string>
+    <string name="backup_folder_set">As cópias semanais vão para essa pasta</string>
+    <string name="import_confirm">Isto substitui todos os dados deste telemóvel pela cópia. Continuar?</string>
+    <string name="import_replace">Substituir</string>
+    <string name="import_done">Cópia restaurada</string>
+    <string name="import_failed">Isso não é uma cópia do CavyLife. Nada foi alterado.</string>
+    <string name="check_updates">Procurar atualizações</string>
+    <string name="up_to_date">Tens a versão mais recente</string>
+    <string name="update_available">Nova versão %1$s disponível</string>
+    <string name="update">Atualizar</string>
+    <string name="downloading">A transferir…</string>
+
+    <string name="err_awake">O horário de lembretes precisa de pelo menos 2 horas.</string>
+    <string name="days_ago">Há %1$d dias</string>
+    <string name="feel_sleepy">%1$s está a dormir… zzz 😴</string>
+    <string name="cavy_sounds">Sons do porquinho (guinchos, ronrons; calado com o telemóvel em silêncio)</string>
+    <string name="cavy_annoyed">Ei… isso faz cócegas. 😒</string>
+    <string name="cavy_puff">%1$s está todo inchado e zangado! 😡</string>
+    <string name="cavy_ignore">Hmpf. %1$s não fala contigo. 🙄</string>
+    <string name="cavy_calm">Pronto… amigos outra vez. 🙂</string>
+    <string name="cavy_morning">*espreguiça* Bom dia! 🌅</string>
+    <string name="cavy_wheek">Uiiic uiiic! Já é hora de comer? 🥕</string>
+    <string name="cavy_dance">Objetivo cumprido! Dança das pipocas! 🎉</string>
+    <string name="cavy_flex">Olha para estes músculos! 💪</string>
+    <string name="cavy_nom">Nham nham nham 🥬</string>
+    <string name="cavy_glug">Glu glu, saúde! 💧</string>
+    <string name="feel_angry">Ei! Pára de me tocar no nariz! 😤</string>
+    <string name="feel_thirsty">O %1$s tem sede! Bebemos água? 💧</string>
+    <string name="feel_eating">Nham nham! O %1$s tem as bochechas cheias 🥬</string>
+    <string name="feel_relaxed">O %1$s está relaxado e feliz 😊</string>
+    <string name="feel_peekish">A pensar em cenouras… mas o %1$s está bem! 🥕</string>
+    <string name="feel_hungry">A barriga está a roncar! Estamos a queimar gordura 🔥</string>
+    <string name="feel_strong">O %1$s sente-se forte e focado. Poder da cetose! ⚡</string>
+    <string name="feel_glowing">O %1$s está a brilhar ✨ Lembra-te da água e de uma pitada de sal.</string>
+    <string name="plan_presets">Escolhe um plano (horas de jejum : de comer)</string>
+    <string name="plan_custom">Objetivo: %1$s</string>
+    <string name="plan_auto">Sugestões do treinador para o objetivo</string>
+    <string name="plan_auto_note">Conforme correm os teus jejuns: mais curto depois dos difíceis, um pouco mais longo quando é fácil. Pergunta sempre primeiro.</string>
+    <string name="ob_plan">Configura o teu jejum</string>
+    <string name="grp_you">Tu</string>
+    <string name="grp_fasting">Jejum</string>
+    <string name="grp_app">App</string>
+    <string name="notif_count">%1$d ativas</string>
+    <string name="backup_weekly_on">Semanal ativa</string>
+    <string name="backup_manual">Manual</string>
+    <string name="palette">Cores</string>
+    <string name="dark_mode">Claro ou escuro</string>
+    <string name="pal_hay">Feno e cenoura</string>
+    <string name="pal_pastel">Doce pastel</string>
+    <string name="pal_bold">Vivo e forte</string>
+    <string name="pal_ocean">Oceano</string>
+    <string name="pal_forest">Floresta</string>
+    <string name="pal_berry">Frutos silvestres</string>
+    <string name="water_added">💧 +%1$d ml · %2$s / %3$s L hoje</string>
+    <string name="undo">Desfazer</string>
+    <string-array name="stage_names">
+        <item>Alimentado</item>
+        <item>Açúcar no sangue a descer</item>
+        <item>A usar açúcar guardado</item>
+        <item>Queima de gordura</item>
+        <item>Cetonas a subir</item>
+        <item>Cetose</item>
+        <item>Autofagia</item>
+        <item>Jejum longo</item>
+        <item>Jejum prolongado</item>
+    </string-array>
+    <string-array name="stage_desc">
+        <item>O corpo está a digerir a última refeição e a usar essa energia.</item>
+        <item>A insulina e o açúcar no sangue estão a estabilizar.</item>
+        <item>O corpo está a usar o açúcar guardado no fígado (glicogénio).</item>
+        <item>O açúcar guardado está a acabar, por isso a queima de gordura aumenta.</item>
+        <item>O fígado começa a produzir cetonas a partir da gordura, uma fonte de energia para o cérebro. Os níveis ainda são baixos.</item>
+        <item>Por esta altura as cetonas costumam chegar à cetose leve (0,5 mmol/L), mais cedo se fizeste exercício. A gordura é agora um combustível principal.</item>
+        <item>As células aceleram a limpeza e reciclagem.</item>
+        <item>Mais de 36 horas: este jejum deve ser acompanhado por um médico. Mantém a água e os eletrólitos.</item>
+        <item>Mais de 48 horas: termina o jejum, a não ser que um médico o esteja a acompanhar.</item>
+    </string-array>
+    <string-array name="tips_lose">
+        <item>Pesa-te sempre à mesma hora de manhã. Conta a tendência, não os dias soltos.</item>
+        <item>Quebra o jejum com proteína e legumes para ficares saciado mais tempo.</item>
+        <item>Café sem açúcar, chá e água não quebram o jejum.</item>
+        <item>Dorme bem: dormir mal aumenta muito a fome.</item>
+        <item>Uma caminhada depois da primeira refeição ajuda a estabilizar o açúcar no sangue.</item>
+    </string-array>
+    <string-array name="tips_health">
+        <item>Acabar a última refeição 2–3 horas antes de dormir ajuda a dormir melhor.</item>
+        <item>Bebe um copo de água assim que acordas.</item>
+        <item>Come plantas coloridas na janela de alimentação: mais variedade, mais nutrientes.</item>
+        <item>Ouve o teu corpo: terminar um jejum mais cedo não faz mal nenhum.</item>
+        <item>Uma pitada de sal na água pode ajudar com dores de cabeça em jejuns longos.</item>
+    </string-array>
+    <string-array name="tips_discipline">
+        <item>Começar sempre à mesma hora torna o jejum automático.</item>
+        <item>A fome vem em ondas. Espera 20 minutos e normalmente passa.</item>
+        <item>Planeia a primeira refeição antes de começares o jejum.</item>
+        <item>A consistência vale mais que jejuns longos: pequenas sequências somam.</item>
+        <item>Mantém-te ocupado nas horas em que costumas petiscar.</item>
+    </string-array>
+    <string-array name="tips_muscle">
+        <item>Come proteína suficiente na janela de alimentação, em 2–3 refeições.</item>
+        <item>Treina perto do fim do jejum e come logo a seguir.</item>
+        <item>Jejuns mais curtos (14–16h) combinam melhor com treino intenso.</item>
+        <item>Evita treino pesado muito avançado num jejum longo.</item>
+        <item>É a dormir que os músculos recuperam. Aponta para 7–9 horas.</item>
+    </string-array>
+    <string name="ch_watch">Para o relógio</string>
+    <string name="nt_watch_head">Para o relógio</string>
+    <string name="nt_watch_hint">Apps de relógio como o Notify for Mi Band só passam notificações normais. Estas enviam uma que vibra, para chegar ao relógio.</string>
+    <string name="nt_watch_fast">Tempo de jejum a cada hora e cada fase</string>
+    <string name="nt_watch_remind">Lembretes (água, medicamentos, açúcar, pesagem)</string>
+    <string name="nt_watch_rest">Fim do descanso e a próxima série</string>
+    <string name="nt_watch_milestones">Marcos (objetivo cumprido, cenouras, medalhas)</string>
+    <string name="n_hour_title">⏱ %1$d h de jejum</string>
+    <string name="n_hour_left">Faltam %1$s para o objetivo de %2$s</string>
+    <string name="n_hour_past">Objetivo cumprido, mais %1$s</string>
+    <string name="n_next_set">A seguir: %1$s, série %2$d de %3$d</string>
+    <string name="dial_show_ring">Mostrar o anel do jejum</string>
+    <string name="dial_show_clock">Mostrar o relógio de 24 h</string>
+    <string name="dial_title">Anel do Início</string>
+    <string name="dial_default">Começar com o relógio de 24 h (jejum, janela para comer, sono e tudo o que fizeste no último dia)</string>
+    <string name="pill_week">Esta semana</string>
+    <string name="pill_legend">Verde tomada, âmbar tomada tarde, vermelho saltada, vermelho claro esquecida, vazio ainda por tomar. Hoje tem contorno.</string>
+    <string name="plate_note">A borda enche com as kcal de hoje; cada ponto é uma refeição à hora a que foi (toca num para a ver).</string>
+    <string-array name="radar_groups"><item>Peito</item><item>Ombros</item><item>Braços</item><item>Abdom.</item><item>Costas</item><item>Glúteos</item><item>Quadr.</item><item>Post.</item></string-array>
+    <string name="tm_hello">Olá! Agora vivo aqui ♥</string>
+    <string name="tm_glug">Glug! +%1$d ml · %2$.2f/%3$.1f L</string>
+    <string name="tm_back">Voltar</string>
+    <string name="tm_i_feed">Comer</string>
+    <string name="tm_i_drink">Beber</string>
+    <string name="tm_i_meds">Remédios</string>
+    <string name="tm_i_weigh">Pesar</string>
+    <string name="tm_i_train">Treinar</string>
+    <string name="tm_i_sleep">Dormir</string>
+    <string name="tm_i_stats">Dados</string>
+    <string name="tm_i_games">Jogos</string>
+    <string name="tm_i_setup">Ajustes</string>
+    <string name="tm_i_day">Dia</string>
+    <string name="tm_i_sugar">Açúcar</string>
+    <string name="tm_hint_list">A MOVER · B OK · C VOLTAR</string>
+    <string name="tm_hint_more">B MAIS · C VOLTAR</string>
+    <string name="tm_hint_games">A MOVER · B JOGAR · C VOLTAR</string>
+    <string name="tm_hint_pick">A MOVER · B ESCOLHER · C VOLTAR</string>
+    <string name="tm_hint_weigh">B REGISTAR · A GRÁFICO · C VOLTAR</string>
+    <string name="tm_hint_sleep_off">B DETALHES · A APAGAR LUZ · C VOLTAR</string>
+    <string name="tm_hint_sleep_on">B DETALHES · A ACENDER LUZ · C VOLTAR</string>
+    <string name="tm_hint_pages">A PÁGINA %1$d/%2$d · B MAIS · C VOLTAR</string>
+    <string name="tm_food_page">Página da comida ▸</string>
+    <string name="tm_end_fast">Terminar o jejum</string>
+    <string name="tm_fast_ended">Jejum feito! %1$s ♥</string>
+    <string name="tm_hungry">Tenho fome</string>
+    <string name="tm_hungry_ok">Anotado. Bebe um pouco de água ♥</string>
+    <string name="tm_eat_now">Comer agora</string>
+    <string name="tm_yum">Nham! Refeição guardada ♥</string>
+    <string name="tm_start_fast">Começar um jejum</string>
+    <string name="tm_fast_started">Jejum começado ☾</string>
+    <string name="tm_feed_title">Alimentar %1$s</string>
+    <string name="tm_continue_workout">Continuar treino ▸</string>
+    <string name="tm_workouts">Treinos ▸</string>
+    <string name="tm_stairs">Subi escadas ▸</string>
+    <string name="tm_steps">Passos %1$d / %2$d</string>
+    <string name="tm_games_title">Jogos · 🥕 %1$d/10 hoje</string>
+    <string name="tm_eating">A comer</string>
+    <string name="tm_m_thirsty">%1$s tem sede!</string>
+    <string name="tm_m_sleepy">Bocejo… %1$s tem sono</string>
+    <string name="tm_m_meds">%1$s tem o teu comprimido</string>
+    <string name="tm_m_sad">%1$s tem saudades tuas</string>
+    <string name="tm_m_fasting">Em jejum · %1$s está bem</string>
+    <string name="tm_m_ok">%1$s está feliz ♥</string>
+    <string name="tm_pill_taken">%1$s tomado ♥</string>
+    <string name="tm_pillbox">Caixa de comprimidos</string>
+    <string name="tm_scale">Sobe para a balança</string>
+    <string name="tm_last_night">Noite passada</string>
+    <string name="tm_no_sleep">Ainda sem sono registado</string>
+    <string name="tm_streak">Sequência %1$d</string>
+    <string name="tm_fit">Forma</string>
+    <string name="tm_fasts_week">Jejuns desta semana</string>
+    <string name="tm_avg">Média %1$s h</string>
+    <string name="tm_records">Recordes</string>
+    <string name="tm_rec_fast">Jejum mais longo %1$s</string>
+    <string name="tm_rec_fasts">Jejuns %1$d</string>
+    <string name="tm_rec_workouts">Treinos %1$d</string>
+    <string name="tm_rec_badges">Medalhas %1$d</string>
+    <string name="tm_today">Hoje</string>
+    <string name="tm_on">Sim</string>
+    <string name="tm_off">Não</string>
+    <string name="tm_s_shape">Forma da capa</string>
+    <string name="tm_s_shell">Cor da capa</string>
+    <string name="tm_s_lcd">Cor do ecrã</string>
+    <string name="tm_s_px">Tamanho do píxel</string>
+    <string name="tm_s_scene">Fundo</string>
+    <string name="tm_s_dots">Pontos do LCD</string>
+    <string name="tm_s_icons">Ícones de cuidado</string>
+    <string name="tm_s_beeps">Bips</string>
+    <string name="tm_s_buzz">Vibrar</string>
+    <string name="tm_s_cavy">O meu porquinho</string>
+    <string name="tm_s_home">Início normal</string>
+    <string name="tm_s_all">Todos os ajustes</string>
+    <string name="tm_s_normal">Voltar à app normal</string>
+    <string name="tm_best">Melhor</string>
+    <string name="tm_g_runner">A ou B saltar · C baixar</string>
+    <string name="tm_g_over">Ups! %1$d · B outra vez · C sair</string>
+    <string name="tm_g_catch">A esquerda · C direita · ou arrasta. Foge do lixo!</string>
+    <string name="tm_g_catch_over">Nada de lixo para porquinhos! %1$d · B outra vez · C sair</string>
+    <string name="tm_g_cups">Onde está o petisco? A · B · C</string>
+    <string name="tm_g_cups_win">Nham! Qualquer tecla: próxima ronda</string>
+    <string name="tm_g_cups_over">Não está aí… %1$d rondas · B outra vez · C sair</string>
+    <string name="tm_games_row">Mini jogos</string>
+    <string name="tm_n_water">%1$s tem sede! 💧</string>
+    <string name="tm_n_start">%1$s está pronto para o jejum ☾</string>
+    <string name="tm_n_goal">%1$s está tão orgulhoso! Objetivo alcançado ♥</string>
+    <string name="tm_n_stage">%1$s diz: nova fase do jejum ✨</string>
+    <string name="tm_n_window">%1$s diz: últimas dentadas em breve 🍽</string>
+    <string name="tm_n_salt">%1$s quer uma pitada de sal 🧂</string>
+    <string name="tm_n_weigh">%1$s quer saltar para a balança ⚖</string>
+    <string name="tm_n_glucose">%1$s pergunta: como está o açúcar? 🩸</string>
+    <string name="tm_n_rest">%1$s diz: descanso acabou, próxima série! 🏋</string>
+    <string name="tm_n_med">%1$s trouxe a caixa de comprimidos 💊 %2$s</string>
+    <string name="lic_pixel_font">A letra em píxeis do modo Tamagotchi.</string>
+    <string-array name="tm_games"><item>Corrida</item><item>Apanhar</item><item>Copos</item></string-array>
+    <string-array name="tm_shapes"><item>Ovo</item><item>Redonda</item><item>Quadrada</item></string-array>
+    <string-array name="tm_shells"><item>Rosa</item><item>Menta</item><item>Céu</item><item>Lilás</item><item>Preta</item><item>Transparente</item><item>Brilhantes</item></string-array>
+    <string-array name="tm_lcds"><item>Verde</item><item>Cinza</item><item>Azul</item><item>Âmbar</item><item>Rosa</item></string-array>
+    <string-array name="tm_px"><item>Fino</item><item>Médio</item><item>Grosso</item></string-array>
+    <string-array name="tm_scenes"><item>Nenhum</item><item>Prado</item><item>Quarto</item><item>Noite</item></string-array>
+    <string-array name="tm_tkinds"><item>☾ Jejum começou</item><item>☀ Jejum acabou</item><item>🍽 Refeição</item><item>💧 Água</item><item>💊 Remédio</item><item>🩸 Açúcar</item><item>⚖ Pesagem</item><item>💤 Sono</item><item>🪜 Escadas</item><item>👟 Passos</item><item>🏋 Treino</item><item>🥕 Cenouras</item><item>🏅 Medalha</item><item>🚽 WC</item><item>🍽 Refeição prevista</item><item>💊 Dose a tomar</item><item>🏋 Treino previsto</item></string-array>
+    <string name="tl_title">Linha do tempo</string>
+    <string name="p_timeline">Linha do tempo</string>
+    <string name="tl_fast_start">Jejum começou</string>
+    <string name="tl_goal">Objetivo %1$s</string>
+    <string name="tl_fast_end">Jejum terminou</string>
+    <string name="tl_goal_ok">objetivo cumprido ✓</string>
+    <string name="tl_skipped">Saltada</string>
+    <string name="tl_late">Tomada tarde</string>
+    <string name="tl_weigh">Pesagem</string>
+    <string name="tl_steps">Passos</string>
+    <string name="tl_badge">Nova medalha</string>
+    <string name="tl_due">A tomar</string>
+    <string name="tl_plan_workout">Treino planeado</string>
+    <string name="tl_n_exercises">%1$d exercícios</string>
+    <string name="tl_now">Agora</string>
+    <string name="tl_jump">Ir para uma data</string>
+    <string name="tl_nothing">Nada registado</string>
+    <string name="tl_today_n">%1$d hoje</string>
+    <string name="tl_open">Ver a linha do tempo toda ›</string>
+    <string name="nt_weigh">Pesagem semanal (segunda)</string>
+    <string name="n_weigh_title">Dia de pesagem ⚖️</string>
+    <string name="n_weigh_text">%1$s quer saber como estás. Sobe à balança e regista o teu peso.</string>
+    <string name="p_fasts">Jejuns</string>
+    <string name="p_body">Corpo</string>
+    <string name="p_insights">Análise</string>
+    <string name="streak_now">🔥 %1$d dias seguidos</string>
+    <string name="streak_best">Melhor: %1$d dias</string>
+    <string name="stat_count">Jejuns</string>
+    <string name="stat_avg">Média</string>
+    <string name="stat_longest">Mais longo</string>
+    <string name="stat_goal">Objetivos</string>
+    <string name="heatmap_title">Calendário de jejuns</string>
+    <string name="legend_goal">Objetivo cumprido</string>
+    <string name="legend_short">Abaixo do objetivo</string>
+    <string name="hunger_by_hour">Quando tocas em Tenho fome</string>
+    <string name="hunger_most">Máximo numa hora: %1$d</string>
+    <string name="no_hunger_yet">Ainda sem toques de fome.</string>
+    <string name="history">Histórico</string>
+    <string name="add_past_fast">Adicionar jejum passado</string>
+    <string name="edit_fast">Editar jejum</string>
+    <string name="add_fast">Adicionar jejum</string>
+    <string name="fast_start">Início</string>
+    <string name="fast_end">Fim</string>
+    <string name="change">Alterar</string>
+    <string name="delete_fast_q">Apagar este jejum?</string>
+    <string name="no_fasts_yet">Ainda sem jejuns terminados. O histórico aparece aqui.</string>
+    <string name="weight">Peso</string>
+    <string name="log_weight">Registar peso</string>
+    <string name="weight_invalid">Entre 30 e 300 kg</string>
+    <string name="weight_none">Ainda sem peso registado.</string>
+    <string name="goal_date">A este ritmo chegas aos %1$s kg por volta de %2$s.</string>
+    <string name="no_goal_date">Regista o peso durante algumas semanas para ver quando chegas ao objetivo.</string>
+    <string name="start_vs_now">Início vs agora</string>
+    <string name="start_label">Início</string>
+    <string name="now_label">Agora</string>
+    <string name="photos">Fotos de progresso</string>
+    <string name="photos_note">As fotos ficam só neste telemóvel. Não vão nas cópias de segurança.</string>
+    <string name="take_photo">Câmara</string>
+    <string name="pick_photo">Galeria</string>
+    <string name="delete_photo_q">Apagar esta foto?</string>
+    <string name="hc_import">Importar peso do Health Connect</string>
+    <string name="hc_on">Peso do Health Connect ligado</string>
+    <string name="hc_missing">O Health Connect não está disponível neste telemóvel.</string>
+    <string name="hc_imported">Peso importado</string>
+    <string name="recent_weights">Pesos recentes</string>
+    <string name="bmi">IMC %1$s</string>
+    <string name="target_is">Objetivo %1$s kg</string>
+    <string name="coach_title">%1$s tem uma sugestão</string>
+    <string name="coach_up">Os últimos jejuns correram bem. Experimentar %1$s?</string>
+    <string name="coach_down">Os últimos jejuns foram difíceis. Que tal %1$s durante uns tempos?</string>
+    <string name="accept">Aceitar</string>
+    <string name="not_now">Agora não</string>
+    <string name="patterns_wait">Os teus padrões aparecem depois de %1$d jejuns em 2 semanas (%2$d até agora).</string>
+    <string name="ins_start">Cumpres o objetivo %1$d%% das vezes quando começas antes das 20:00, e %2$d%% quando começas mais tarde.</string>
+    <string name="ins_hunger">A fome aparece mais por volta das %1$s. Tem água ou chá à mão.</string>
+    <string name="ins_energy_long">Dás mais energia aos jejuns de 16h ou mais.</string>
+    <string name="ins_energy_short">Dás mais energia aos jejuns com menos de 16h.</string>
+    <string name="ins_weight_down">O teu peso está a descer cerca de %1$s kg por semana.</string>
+    <string name="ins_weight_up">O teu peso está a subir cerca de %1$s kg por semana.</string>
+    <string name="tips_for_goal">Dicas para o teu objetivo</string>
+    <string name="your_patterns">Os teus padrões</string>
+    <string name="arrange">Organizar</string>
+    <string name="reset">Repor</string>
+    <string name="card_coach">Sugestão do treinador</string>
+    <string name="card_water">Água</string>
+    <string name="card_streak">Sequência</string>
+    <string name="card_stats">Estatísticas</string>
+    <string name="card_goal">Objetivo atual</string>
+    <string name="hungry_at">Fome às %1$s</string>
+
+    <!-- Fase 3: exercício -->
+    <string name="e_move">Mexer</string>
+    <string name="e_workouts">Treinos</string>
+    <string name="e_records">Recordes</string>
+    <string name="card_quick">Começar uma atividade</string>
+    <string name="card_extip">Dica</string>
+    <string name="card_log">Registo de atividades</string>
+    <string name="card_generator">Cria-me um treino</string>
+    <string name="card_routines">As minhas rotinas</string>
+    <string name="card_prs">Recordes pessoais</string>
+    <string name="card_cardio">Sessões mais longas</string>
+    <string name="card_steps_chart">Passos, últimos 14 dias</string>
+    <string name="card_recovery">Mapa de recuperação</string>
+    <string name="card_steps">Passos</string>
+    <string name="today_move">%1$d min · ~%2$d kcal</string>
+    <string name="kcal_estimate">As calorias são uma estimativa</string>
+    <string name="kcal_so_far">~%1$d kcal até agora</string>
+    <string name="steps_of">👟 %1$d / %2$d passos</string>
+    <string name="steps_done">%1$s está orgulhoso: objetivo de passos cumprido! 🎉</string>
+    <string name="steps_avg">Média de %1$d passos por dia · objetivo %2$d</string>
+    <string name="steps_need_hc">Liga o Health Connect em Progresso → Corpo para veres os teus passos.</string>
+    <string name="step_goal">Objetivo diário de passos</string>
+    <string name="me_steps">Passos</string>
+    <string name="hc_allow_more">Permitir passos e treinos do Health Connect</string>
+    <string name="log_activity">Registar uma atividade passada</string>
+    <string name="log_empty">Ainda nada. Começa algo acima!</string>
+    <string name="activity_name">Nome da atividade</string>
+    <string name="started_at">Início: %1$s</string>
+    <string name="started">Início</string>
+    <string name="minutes">Minutos</string>
+    <string name="start">Começar</string>
+    <string name="close">Fechar</string>
+    <string name="heart_rate">❤️ média %1$d · máx %2$d bpm</string>
+    <string name="extip_long_fast">Jejum longo: hoje mantém o exercício leve ou moderado e bebe água com uma pitada de sal.</string>
+    <string name="extip_fasted_cardio">Bom momento para caminhar: cardio leve é confortável em jejum. Em jejum ou não, a perda de gordura acaba por ser parecida, escolhe o que te sabe melhor.</string>
+    <string name="extip_protein">Treinaste força hoje: come bastante proteína na tua janela de alimentação.</string>
+    <string name="extip_rest_day">Cinco dias ativos seguidos! Um dia de descanso ajuda os músculos a crescer.</string>
+    <string name="extip_walk">Uma caminhada de 10 minutos depois de comer ajuda a manter o açúcar no sangue estável.</string>
+    <string name="place">Local</string>
+    <string name="place_home">Casa</string>
+    <string name="place_gym">Ginásio</string>
+    <string name="add_place">Adicionar local</string>
+    <string name="edit_place">Editar local</string>
+    <string name="place_name">Nome</string>
+    <string name="equipment_here">Equipamento lá</string>
+    <string name="delete_place">Apagar este local</string>
+    <string name="time_available">Tempo</string>
+    <string name="focus">Foco</string>
+    <string name="generate">Cria-me um treino ✨</string>
+    <string name="regenerate">Criar outro</string>
+    <string name="generate_none">Nenhum exercício serve. Marca mais equipamento ou escolhe outros músculos.</string>
+    <string name="empty_workout">Treino livre</string>
+    <string name="start_workout">Começar treino</string>
+    <string name="downloading_photos">A obter fotos %1$d / %2$d</string>
+    <string name="photos_failed">Algumas fotos não foram descarregadas (sem internet?). Carregam mais tarde.</string>
+    <string name="swap">Trocar</string>
+    <string name="routines_empty">Termina um treino e toca em Guardar como rotina para o repetir mais tarde.</string>
+    <string name="routine_name">Nome da rotina</string>
+    <string name="save_routine">Guardar como rotina</string>
+    <string name="pick_exercise">Escolhe um exercício</string>
+    <string name="search">Procurar</string>
+    <string name="no_exercises">Nenhum exercício encontrado.</string>
+    <string name="prs_empty">As tuas melhores séries aparecem aqui depois dos treinos.</string>
+    <string name="cardio_empty">As tuas caminhadas, corridas e voltas mais longas aparecem aqui.</string>
+    <string name="best_kg_each">Série mais pesada em cada treino</string>
+    <string name="best_reps_each">Mais repetições em cada treino</string>
+    <string name="all_ready">Todos os músculos estão descansados e prontos! 💪</string>
+    <string name="ready_in">%1$s: pronto em %2$d&#160;h</string>
+    <string name="muscle_ready">%1$s: pronto</string>
+    <string name="front">Frente</string>
+    <string name="body_back">Costas</string>
+    <string name="finish">Terminar</string>
+    <string name="discard_workout">Descartar treino</string>
+    <string name="discard_text">Deitar fora este treino sem o guardar?</string>
+    <string name="discard">Descartar</string>
+    <string name="add_first_exercise">Adiciona o primeiro exercício para começar.</string>
+    <string name="add_exercise">Adicionar exercício</string>
+    <string name="add_set">Série</string>
+    <string name="previous">Anterior</string>
+    <string name="last_time">Da última vez: %1$s</string>
+    <string name="try_today">Tenta hoje: %1$s</string>
+    <string name="target_reps">Faz %1$d a %2$d repetições por série</string>
+    <string name="how_to">Como fazer</string>
+    <string name="hide_steps">Esconder passos</string>
+    <string name="reps">reps</string>
+    <string name="done">Feito</string>
+    <string name="resting">Descanso</string>
+    <string name="skip">Saltar</string>
+    <string name="keep_going">Continua!</string>
+    <string name="loading_photo">A carregar foto…</string>
+    <string name="photo_offline">Foto ainda não descarregada (sem internet?)</string>
+    <string name="new_record">Novo recorde! 🏆</string>
+    <string name="feel_trophy">Novo recorde! Sou tão forte! 🏆</string>
+    <string name="well_done">Muito bem! %1$s está orgulhoso</string>
+    <string name="sets_done">%1$d séries em %2$d exercícios</string>
+    <string name="cardio_pr">🏆 A tua sessão mais longa de sempre!</string>
+    <string name="workout_not_saved">Nenhuma série foi marcada, por isso este treino não foi guardado.</string>
+    <string name="ch_rest">Temporizador de descanso</string>
+    <string name="share_sets">%1$d séries</string>
+    <string name="share_prs">%1$d recordes</string>
+    <string name="item_colour">Mudar a cor</string>
+    <string name="item_colour_reset">Original</string>
+    <string name="ch_workout">Treino a decorrer</string>
+    <string name="rest_over_title">Acabou o descanso</string>
+    <string name="rest_over_text">Próxima série! %1$s está a torcer por ti 💪</string>
+    <string name="widget_ex_name">CavyLife exercício</string>
+    <string name="widget_ex_desc">Começa uma caminhada, corrida ou treino com um toque</string>
+    <string name="widget_ex_today">%1$d min · ~%2$d kcal hoje</string>
+    <string name="widget_ex_hint">Toca num botão para começar</string>
+    <string name="tap_to_open">Toca para abrir</string>
+    <string-array name="activities"><item>Caminhar</item><item>Correr</item><item>Bicicleta</item><item>Nadar</item><item>Pesos</item><item>Ioga / alongar</item><item>HIIT</item><item>Outra</item><item>Escadas</item></string-array>
+    <string-array name="intensities"><item>Leve</item><item>Moderada</item><item>Intensa</item></string-array>
+    <string-array name="focuses"><item>Auto</item><item>Corpo todo</item><item>Parte de cima</item><item>Parte de baixo</item><item>Peito, ombros e tríceps</item><item>Costas e bíceps</item><item>Pernas</item><item>Escolher músculos</item><item>Corpo todo, pernas primeiro</item><item>Corpo todo, costas primeiro</item><item>Corpo todo, peito e braços primeiro</item></string-array>
+    <string-array name="muscles"><item>Peito</item><item>Ombros</item><item>Bíceps</item><item>Tríceps</item><item>Antebraços</item><item>Abdominais</item><item>Dorsais</item><item>Meio das costas</item><item>Lombar</item><item>Trapézio</item><item>Pescoço</item><item>Quadríceps</item><item>Isquiotibiais</item><item>Glúteos</item><item>Gémeos</item><item>Adutores</item><item>Abdutores</item></string-array>
+    <string-array name="equipment"><item>Só o corpo</item><item>Halteres</item><item>Barra</item><item>Barra EZ</item><item>Kettlebells</item><item>Polia (cabo)</item><item>Máquinas</item><item>Elásticos</item><item>Bola medicinal</item><item>Bola de exercício</item><item>Rolo de espuma</item><item>Outro</item></string-array>
+
+    <!-- 0.7 -->
+    <string name="widget_ex_big_name">CavyLife exercício (grande)</string>
+    <string name="workout_short">Treino</string>
+    <string name="back_again">Carrega outra vez em voltar para sair</string>
+    <string name="add_activity">Adicionar a minha atividade</string>
+    <string name="cavy_move">Como se mexe a cobaia?</string>
+    <string name="card_own">Os meus exercícios</string>
+    <string name="own_empty">Falta um exercício? Cria o teu, com foto se quiseres.</string>
+    <string name="new_exercise">Novo exercício</string>
+    <string name="main_muscle">Músculo principal</string>
+    <string name="other_muscles">Outros músculos (opcional)</string>
+    <string name="ex_type">Tipo</string>
+    <string name="own_steps">Passos, um por linha (opcional)</string>
+    <string name="add_photo">Adicionar foto (opcional)</string>
+    <string name="photo_added">Foto adicionada ✓ (toca para mudar)</string>
+    <string name="card_weekly">Séries esta semana</string>
+    <string name="weekly_note">A ciência diz que cerca de %1$d séries por músculo por semana o fazem crescer. Barras cheias estão feitas!</string>
+    <string name="steps_legend">🔴 menos de ¼ · 🟠 ¼ · 🟡 ½ · 🟢 ¾ · 💚 objetivo cumprido</string>
+    <string name="plan_line">O teu plano: %1$d dias por semana · %2$s</string>
+    <string name="next_focus">A seguir: %1$s</string>
+    <string name="days_week">Dias de treino por semana</string>
+    <string name="days_n">%1$d dias por semana</string>
+    <string name="split_full">corpo todo de cada vez</string>
+    <string name="split_ul">parte de cima / parte de baixo</string>
+    <string name="split_ppl">pernas / costas / peito e braços</string>
+    <string name="mk_days">Quantos dias por semana queres treinar?</string>
+    <string name="mk_days_note">Vou planear a semana para cada músculo ter trabalho e descanso suficientes.</string>
+    <string name="mk_split">Plano: %1$s</string>
+    <string name="mk_place">Onde treinas hoje?</string>
+    <string name="mk_items">%1$d itens</string>
+    <string name="mk_gear">O que há para usar?</string>
+    <string name="mk_gear_note">Marca tudo o que %1$s tem. Só escolho exercícios que consegues mesmo fazer.</string>
+    <string name="gear_free">Pesos livres e barras</string>
+    <string name="gear_machines">Máquinas e polias</string>
+    <string name="gear_cardio">Máquinas de cardio</string>
+    <string name="mk_time">Quanto tempo tens?</string>
+    <string name="mk_supersets">Superséries</string>
+    <string name="mk_supersets_note">Dois exercícios seguidos e depois descanso. Cabe mais em menos tempo.</string>
+    <string name="mk_focus">O que vamos treinar?</string>
+    <string name="mk_auto_note">Auto segue o teu plano semanal (a seguir: %1$s) e evita músculos cansados.</string>
+    <string name="mk_feel">Como te sentes hoje?</string>
+    <string name="mk_extras">Aquecimento e retorno à calma</string>
+    <string name="mk_warmup">Aquecimento</string>
+    <string name="mk_warmup_note">5 a 8 minutos de cardio leve e depois séries mais leves antes do primeiro exercício grande.</string>
+    <string name="mk_cooldown">Alongamentos no fim</string>
+    <string name="mk_cooldown_note">Alguns alongamentos de 30 segundos para os músculos treinados.</string>
+    <string name="mk_avoid">Alguma dor hoje?</string>
+    <string name="mk_avoid_note">Deixo de fora os exercícios que a carregam. Deixa vazio se estiver tudo bem.</string>
+    <string name="mk_summary">%1$d exercícios · cerca de %2$d min</string>
+    <string name="mk_muscles">Músculos principais: %1$s</string>
+    <string name="mk_equipment">Vais precisar de: %1$s</string>
+    <string name="why_plan">%1$s é o próximo no teu plano semanal e esses músculos estão descansados.</string>
+    <string name="why_rested">Alguns músculos ainda precisam de descanso, por isso hoje é %1$s: são os mais frescos.</string>
+    <string name="why_chosen">Escolheste %1$s. Vamos a isso!</string>
+    <string name="why_muscles">Só os músculos que escolheste.</string>
+    <string name="warm_up">Aquecimento</string>
+    <string name="cool_down">Retorno à calma</string>
+    <string name="superset_n">Supersérie %1$d</string>
+    <string name="superset_hint">sem descanso até ao exercício par</string>
+    <string name="plus_warm_sets"> (+%1$d aquecimento)</string>
+    <string name="warm_sets_hint">As séries W são de aquecimento: metade e três quartos do teu peso.</string>
+    <string name="target_secs">Aguenta cerca de %1$d segundos</string>
+    <string name="favourite">Favorito</string>
+    <string name="never_show">Nunca mostrar este exercício</string>
+    <string name="unhide_all">Mostrar de novo %1$d exercícios escondidos</string>
+    <string name="end_rest_q">Acabar o descanso mais cedo?</string>
+    <string name="end_rest_text">Os músculos ainda estão a recuperar. Começar já a próxima série?</string>
+    <string name="end_rest">Sim, bora!</string>
+    <string name="keep_resting">Continuar a descansar</string>
+    <string name="drank_glass">💧 Bebi um copo (+%1$d ml)</string>
+    <string name="water_logged">💧 Adicionado a hoje</string>
+    <string name="me_exercise">Exercício</string>
+    <string name="me_reset">Repor a app</string>
+    <string name="reset_note">Escolhe o que apagar. Não dá para desfazer, por isso guarda uma cópia antes se a quiseres recuperar.</string>
+    <string name="reset_backup_first">Guardar cópia primeiro</string>
+    <string name="reset_button">Apagar</string>
+    <string name="reset_sure">Apagar isto de vez?</string>
+    <string name="reset_type">Escreve RESET para confirmar</string>
+    <string-array name="feelings"><item>😴 Cansado: treino mais leve</item><item>🙂 Normal</item><item>🤩 Cheio de energia: um pouco mais</item></string-array>
+    <string-array name="avoid_areas"><item>Joelhos</item><item>Lombar</item><item>Ombros</item><item>Pulsos</item><item>Pescoço</item></string-array>
+    <string-array name="ex_types"><item>Várias articulações</item><item>Um músculo</item><item>Tempo (isométrico)</item></string-array>
+    <string-array name="reset_parts"><item>Jejuns e fome</item><item>Água</item><item>Peso</item><item>Treinos, rotinas, locais, exercícios próprios</item><item>Fotos (progresso e exercícios)</item><item>Definições</item><item>Tudo (voltar ao início)</item></string-array>
+    <string-array name="gear"><item>Peso do corpo</item><item>Halteres</item><item>Barra</item><item>Rack de agachamento</item><item>Banco</item><item>Barra EZ</item><item>Kettlebells</item><item>Elásticos</item><item>Barra de elevações</item><item>Paralelas</item><item>Estação de polias</item><item>Puxada (lat pulldown)</item><item>Máquina de remada</item><item>Máquina de peito</item><item>Máquina de ombros</item><item>Peck deck</item><item>Prensa de pernas</item><item>Hack squat</item><item>Flexão de pernas</item><item>Extensão de pernas</item><item>Abdutores / adutores</item><item>Máquina de gémeos</item><item>Máquina Smith</item><item>Máquina de glúteos / hip thrust</item><item>Outras máquinas</item><item>Bola medicinal</item><item>Bola de exercício</item><item>Rolo de espuma</item><item>Passadeira</item><item>Bicicleta</item><item>Máquina de remo</item><item>Elíptica</item><item>Escadas</item><item>Outro (pedras, trenós…)</item><item>Máquinas de discos</item><item>Landmine / barra T</item><item>Máquina de agachamento com cinto</item><item>Máquina assistida de elevações / mergulhos</item><item>Máquina de rotação do tronco</item><item>Banco Scott</item><item>GHD (banco de isquiotibiais)</item><item>Reverse hyper</item><item>Banco de extensão lombar a 45°</item><item>Máquina de gémeos sentado</item><item>Corda para cabo</item><item>Barra V para cabo</item><item>Pega simples para cabo</item><item>Tornozeleira para cabo</item><item>Fitas de suspensão (TRX) / argolas</item><item>Discos deslizantes</item><item>Roda abdominal</item><item>Saco de areia</item><item>Cordas de batalha</item><item>Caixa pliométrica / step</item><item>Trenó / prowler</item></string-array>
+
+    <!-- 0.8 -->
+    <string name="body_share">Exercício com o peso do corpo: levantas cerca de %1$d%% dos teus %2$s kg ≈ %3$s. Junta kg extra só se usares um peso.</string>
+    <string name="kg">kg</string>
+    <string name="kg_extra">kg extra</string>
+    <string name="what_buttons">O que fazem os botões?</string>
+    <string name="buttons_help">❤️ Favorito: escolho este exercício mais vezes.\n🔄 Trocar: troca por outro para o mesmo músculo, só desta vez ou para sempre (nunca mais aparece).\n🗑️ Remover: tira-o deste treino.\n\nOs exercícios escondidos podem voltar em Eu → Exercício.</string>
+    <string name="mk_exercises">Exercícios</string>
+    <string name="change_q">Trocar este exercício</string>
+    <string name="change_text">Escolhe outro exercício para o mesmo músculo. Este pode voltar a aparecer?</string>
+    <string name="change_once">Só desta vez</string>
+    <string name="change_never">Nunca mais mostrar</string>
+    <string name="remove_q">Remover este exercício do treino?</string>
+    <string name="remove_exercise">Remover exercício</string>
+    <string name="remove_set">Remover série</string>
+    <string name="remove_set_q">Remover esta série?</string>
+    <string name="remake_q">Criar um novo?</string>
+    <string name="remake_text">Este treino vai ser substituído por um novo.</string>
+    <string name="remake_week_text">A semana toda vai ser planeada de novo (os treinos feitos continuam feitos).</string>
+    <string name="mk_which_days">Em que dias queres treinar?</string>
+    <string name="mk_only_today">Só um treino para hoje</string>
+    <string name="mk_week_title">A tua semana</string>
+    <string name="mk_week_note">Toca num dia para ver e mudar o treino.</string>
+    <string name="start_day">Começar %1$s</string>
+    <string name="next_up">A seguir</string>
+    <string name="this_week">Esta semana</string>
+    <string name="plan_week">Planear semana</string>
+    <string name="replan_week">Planear a semana de novo ✨</string>
+    <string name="one_workout">Só um treino hoje</string>
+    <string name="drank_water">💧 Bebi água (+%1$d ml)</string>
+    <string name="skip_rest_q">Saltar o descanso?</string>
+    <string name="finish_q">Terminar o treino?</string>
+    <string name="finish_undone">%1$d séries não estão marcadas. Terminar mesmo assim? Não vão ser guardadas.</string>
+    <string name="keep_going_btn">Continuar</string>
+    <string name="eat_now">🥬 Comer</string>
+    <string name="eat_short">Comer</string>
+    <string name="drink_short">Beber</string>
+    <string name="eat_end_fast_q">Terminar o jejum?</string>
+    <string name="eat_end_fast_text">Estás em jejum há %1$s. Terminar o jejum e registar uma refeição?</string>
+    <string name="end_and_eat">Terminar e comer</string>
+    <string name="edit_meal">Refeição</string>
+    <string name="meal_at">Às %1$s (toca para mudar)</string>
+    <string name="meal_time">Hora da refeição</string>
+    <string name="meal_note">O que comeste? (opcional)</string>
+    <string name="meal_logged">Refeição registada às %1$s. Bom apetite! 🥬</string>
+    <string name="eating_window_short">🥬 a comer</string>
+    <string name="widget_eat_name">CavyLife comer e beber</string>
+    <string name="widget_eat_desc">Regista uma refeição ou bebida com um toque</string>
+    <string name="card_mealtips">O jejum e as tuas refeições</string>
+    <string name="mt_late">Comeste depois de a janela fechar %1$d vezes esta semana. Um jejum de %2$s pode encaixar melhor no teu dia.</string>
+    <string name="mt_unused">Só usas cerca de %1$d h da tua janela de alimentação. Pronto para experimentar %2$s?</string>
+    <string name="mt_first">Costumas fazer a primeira refeição às %1$s. Começar o jejum por volta das %2$s encaixava melhor.</string>
+    <string name="mt_start">Muitas vezes começas o jejum cerca de %1$d min depois da última refeição. Ao tocar em Começar jejum, agora começa na última refeição.</string>
+    <string name="mt_snacks">Ontem comeste %1$d vezes. Menos refeições, mas maiores, deixam-te saciado mais tempo.</string>
+    <string name="mt_try">Experimentar %1$s</string>
+    <string name="mt_set_start">Mudar o meu início habitual para %1$s</string>
+    <string-array name="meal_sizes"><item>Lanche</item><item>Refeição</item><item>Refeição grande</item></string-array>
+
+    <!-- 0.9 -->
+    <string name="pick_same_muscle">Mesmo músculo, outro exercício</string>
+    <string name="pick_for_me">🎲 Escolhe tu por mim</string>
+    <string name="next_q">Passar ao próximo exercício?</string>
+    <string name="next_undone">%1$d séries ainda não estão marcadas.</string>
+    <string name="stay">Ficar</string>
+    <string name="tile_sets">%1$d séries</string>
+    <string name="tile_hr">%1$d / %2$d bpm</string>
+    <string name="muscles_worked">Músculos trabalhados 💪</string>
+    <string name="week_progress">%1$d de %2$d treinos feitos</string>
+    <string name="next_day">a seguir: %1$s</string>
+    <string name="show_all_n">Mostrar tudo (%1$d)</string>
+    <string name="show_less">Mostrar menos</string>
+
+    <!-- 0.10 -->
+    <string name="split_emph">corpo todo, uma zona diferente primeiro cada dia</string>
+    <string name="mk_split_q">Como dividir a semana?</string>
+    <string name="mk_split_note">Cada dia treina músculos diferentes, para descansarem entre treinos.</string>
+    <string name="split_star">⭐ Recomendado para o teu número de dias. Treinar só alguns músculos por dia junta uma série a cada exercício, para cada músculo ter cerca de 10 séries a sério por semana.</string>
+    <string name="library">Biblioteca de exercícios 📚</string>
+    <string name="library_note">Vê e procura todos os exercícios, com fotos e como fazer</string>
+    <string name="lib_count">%1$d exercícios</string>
+    <string name="lib_also">Também: %1$s</string>
+    <string name="lib_best">Melhor: %1$s</string>
+    <string name="lib_hidden">Escondido: o criador de treinos não o escolhe.</string>
+    <string name="add_to_workout">Juntar ao meu treino</string>
+    <string name="tap_full_screen">Toca na foto para a ver em ecrã inteiro</string>
+    <string name="pos_start">Início</string>
+    <string name="pos_end">Fim</string>
+    <string name="untick">Ainda não feita</string>
+    <string name="extra">extra</string>
+    <string name="more">Mais</string>
+    <string name="es_places">Locais e equipamento</string>
+    <string name="es_defaults">Treino por defeito</string>
+    <string name="es_rest">Descanso entre séries</string>
+    <string name="es_rest_short">Mais curto</string>
+    <string name="es_rest_normal">Normal</string>
+    <string name="es_rest_long">Mais longo</string>
+    <string name="es_alerts">Alertas e unidades</string>
+    <string name="es_rest_sound">Som no fim do descanso</string>
+    <string name="es_rest_vibrate">Vibrar no fim do descanso</string>
+    <string name="es_workout_notif">Notificação do treino</string>
+    <string name="es_units">Pesos dos exercícios em</string>
+    <string name="es_favs">Exercícios favoritos ❤️</string>
+    <string name="es_hidden">Exercícios escondidos</string>
+    <string name="es_show_again">Mostrar outra vez</string>
+    <string name="es_weights">Pesos guardados</string>
+    <string name="es_none">Ainda nenhum</string>
+    <string name="pick_one">Escolhe um</string>
+    <string name="pick_any">Escolhe os que quiseres</string>
+    <string name="grp_exercise">Exercício</string>
+    <string name="es_week">Semana e divisão</string>
+    <string name="es_lists">As minhas listas</string>
+    <string name="es_alerts_only">Alertas</string>
+    <string name="es_minutes">Minutos para um treino novo</string>
+    <string name="es_pick_days">Escolhe primeiro pelo menos 2 dias de treino.</string>
+    <string name="lib_muscle">Músculo</string>
+    <string name="lib_gear">Equipamento</string>
+    <string name="lib_any">Qualquer</string>
+
+    <!-- Stage 4 -->
+    <string-array name="item_names"><item>Chapéu de festa</item><item>Gorro</item><item>Chapéu de chef</item><item>Coroa de flores</item><item>Chapéu de cowboy</item><item>Chapéu de bruxa</item><item>Coroa</item><item>Óculos</item><item>Óculos de sol</item><item>Monóculo</item><item>Óculos de estrela</item><item>Laço</item><item>Cachecol</item><item>Bandana</item><item>Pérolas</item><item>Medalha</item><item>Prado</item><item>Cozinha</item><item>Praia</item><item>Espaço</item><item>Casa de feno</item><item>Bola</item><item>Almofada cenoura</item><item>Túnel</item><item>Amigo passarinho</item><item>Gorro de Pai Natal</item><item>Hastes de rena</item><item>Chapéu de abóbora</item><item>Orelhas de coelho</item><item>Dia de neve</item><item>Folhas de outono</item><item>Boné</item><item>Fita desportiva</item><item>Apito</item><item>Mini haltere</item><item>Ginásio</item><item>Cronómetro</item><item>Chapéu de morango</item><item>Cachecol de alface</item><item>Coleira com sino</item><item>Pepino</item><item>Campo de flores</item><item>Óculos arco-íris</item><item>Cartola</item><item>Laço na orelha</item><item>Óculos de coração</item><item>Corrente de ouro</item><item>Castelo</item><item>Ursinho</item></string-array>
+    <string-array name="badge_names"><item>Primeiro jejum</item><item>10 jejuns</item><item>50 jejuns</item><item>3 dias seguidos</item><item>Uma semana inteira</item><item>Um mês inteiro</item><item>100 horas</item><item>500 horas</item><item>Primeiro treino</item><item>10 treinos</item><item>25 treinos</item><item>100 treinos</item><item>Primeiro recorde</item><item>10 recordes</item><item>Semana hidratada</item><item>Mês hidratado</item><item>Semana a andar</item><item>Mês a andar</item><item>Hábito da balança</item><item>100 jejuns</item><item>250 jejuns</item><item>1000 horas</item><item>Dois meses</item><item>100 dias seguidos</item><item>250 treinos</item><item>Campeão da hidratação</item><item>Explorador</item><item>Semana bem dormida</item><item>Mês bem dormido</item><item>Primeiro quilo</item><item>Menos 5 quilos</item><item>Menos 10 quilos</item><item>50 refeições</item><item>Um dia inteiro</item><item>Dia e meio</item><item>Madrugador</item><item>Mestre dos toques</item><item>Visita habitual</item><item>Amante da moda</item><item>VIP</item><item>Exibido</item><item>Uma semana a horas</item><item>Parceiros de treino</item><item>10 a dois</item><item>4 semanas juntos</item><item>100 lanços</item><item>Arranha-céus</item></string-array>
+    <string-array name="slot_names"><item>Chapéus</item><item>Cara</item><item>Pescoço</item><item>Cenários</item><item>Brinquedos e amigos</item></string-array>
+    <string name="badges">Medalhas</string>
+    <string name="goal_fasts">Chega ao objetivo de jejum %1$d vezes</string>
+    <string name="goal_streak">Chega ao objetivo de jejum %1$d dias seguidos</string>
+    <string name="goal_hours">Faz %1$d horas de jejum no total</string>
+    <string name="goal_workouts">Termina %1$d treinos</string>
+    <string name="goal_prs">Bate o teu recorde %1$d vezes</string>
+    <string name="goal_water">Chega ao objetivo de água em %1$d dias</string>
+    <string name="goal_steps">Chega ao objetivo de passos em %1$d dias</string>
+    <string name="goal_meds">Toma os medicamentos a horas %1$d dias seguidos</string>
+    <string name="goal_weigh">Regista o teu peso %1$d vezes</string>
+    <string name="wardrobe">Guarda-roupa 👒</string>
+    <string name="open_wardrobe">👒 Abrir o guarda-roupa</string>
+    <string name="trying_on">A experimentar</string>
+    <string name="wearing">A usar</string>
+    <string name="tap_to_wear">Toca para usar</string>
+    <string name="buy_q">Comprar por %1$d 🥕? Tens %2$d 🥕.</string>
+    <string name="need_more">Precisas de mais %1$d 🥕. Faz jejum, mexe-te e bebe água para ganhar!</string>
+    <string name="buy_wear">Comprar e usar</string>
+    <string name="earned">Ganha</string>
+    <string name="earned_on">Ganha a %1$s</string>
+    <string name="new_badge">Nova medalha! 🎉</string>
+    <string name="new_badges">%1$d novas medalhas! 🎉</string>
+    <string name="unlocked_item">Desbloqueado: %1$s</string>
+    <string name="yay">Boa!</string>
+    <string name="licences">Licenças e privacidade</string>
+    <string name="privacy_title">🔒 Os teus dados ficam contigo</string>
+    <string name="privacy_text">Tudo o que registas fica só neste telemóvel (e nas cópias de segurança que escolheres). O Health Connect só é lido, nunca escrito. A app só vai à internet para descarregar fotos de exercícios, ver se há atualizações e, se ativares, guardar uma cópia no teu Google Drive.</string>
+    <string name="lic_exdb">Os exercícios, os passos e as fotos. Os passos em português foram traduzidos por computador.</string>
+    <string name="lic_androidx">As peças base da app.</string>
+    <string name="lic_compose">Ecrãs, botões e ícones.</string>
+    <string name="lic_health">Ler peso, treinos e passos.</string>
+    <string name="lic_kotlin">A linguagem em que a app é escrita.</string>
+    <string name="lic_licence">Licença: %1$s</string>
+    <string name="lic_read">Ler a licença</string>
+    <string name="lic_site">Site</string>
+    <string name="left_to_goal">em falta</string>
+    <string name="past_goal">além do objetivo ✓</string>
+    <string name="fasted_for">Em jejum há %1$s</string>
+    <string name="resume_fast">Retomar o último jejum</string>
+    <string name="fast_ended">Jejum terminado</string>
+    <string name="on">Ligado</string>
+    <string name="off">Desligado</string>
+    <string name="search_settings">Procurar nas definições</string>
+    <string name="no_results">Nada encontrado</string>
+    <string name="main_swipe">Deslizar entre os separadores principais</string>
+    <string name="main_swipe_note">Ecrãs com separadores próprios (Progresso, Exercício) deslizam esses primeiro; no último passas ao separador principal seguinte.</string>
+    <string name="hc_title">Health Connect</string>
+    <string name="hc_reconnect">Voltar a ligar e importar de novo</string>
+    <string name="hc_reconnect_note">Pede as permissões de novo e volta a ler o último ano de peso, treinos e passos. As tuas entradas e alterações ficam.</string>
+    <string name="hc_importing">A importar…</string>
+    <string name="hc_reimported">Feito: dados importados de novo.</string>
+    <string name="hc_failed">Não foi possível ligar ao Health Connect.</string>
+    <string name="es_rest_tone">Som</string>
+    <string name="es_rest_volume">Volume: %1$d%% (do volume de multimédia)</string>
+    <string name="es_rest_warn">Toques 3-2-1 antes do fim do descanso</string>
+    <string name="play">Tocar</string>
+    <string name="es_w_step">Passo do peso (%1$s)</string>
+    <string name="es_input">Tocar num número abre</string>
+    <string name="es_keypad">Teclado</string>
+    <string name="es_wheel">Roda</string>
+    <string name="photos_all">Fotos dos exercícios</string>
+    <string name="photos_all_btn">Descarregar todas as fotos (%1$d, cerca de %2$d MB)</string>
+    <string name="photos_all_done">Todas as fotos dos exercícios estão no telemóvel.</string>
+    <string name="carrots_now">Tens agora %1$d cenouras</string>
+    <string name="you_could_buy">Podias comprar</string>
+    <string name="save_up_for">Junta para</string>
+    <string name="n_more">faltam %1$d 🥕</string>
+    <string name="carrot_history">Histórico de cenouras</string>
+    <string name="carrot_history_empty">Ainda sem cenouras. Termina um jejum ou um treino para ganhar.</string>
+    <string name="earlier">Antes</string>
+    <string-array name="rest_tones"><item>Bip</item><item>Bip duplo</item><item>Guincho de porquinho</item><item>Som do telemóvel</item></string-array>
+    <string-array name="coin_reasons"><item>⏳ Jejum chegou ao objetivo</item><item>🔥 Bónus de sequência</item><item>🏋️ Treino feito</item><item>💧 Objetivo de água</item><item>👟 Objetivo de passos</item><item>⚖️ Peso registado</item><item>💞 Treino a dois</item><item>🤝 Objetivo de equipa</item><item>🪜 Objetivo de escadas</item><item>🎮 Mini jogos</item><item>📖 Objetivo de leitura</item><item>✅ Hábito feito</item><item>🌟 Todos os hábitos do dia</item></string-array>
+    <string name="routine_imported">Guardado como rotina: %1$s</string>
+    <string name="routine_bad">Este ficheiro não é um treino do CavyLife.</string>
+    <string name="choose">Escolher</string>
+    <string name="see_all">Ver tudo (%1$d)</string>
+    <string name="join_q">Estas %1$d entradas estão juntas. Juntar num só treino?</string>
+    <string name="no_thanks">Não</string>
+    <string name="join">Juntar</string>
+    <string name="n_selected">%1$d selecionadas</string>
+    <string name="deleted_n">%1$d apagada(s)</string>
+    <string name="log_hint">Toca numa entrada para ver, editar, partilhar ou apagar. Toca sem largar para escolher várias e juntá-las.</string>
+    <string name="from_hc">Importado do Health Connect (as alterações ficam neste telemóvel).</string>
+    <string name="share">Partilhar</string>
+    <string name="share_picture">Imagem</string>
+    <string name="share_text">Texto</string>
+    <string name="share_file">Ficheiro para o CavyLife</string>
+    <string name="share_file_note">Um amigo abre-o com o CavyLife e fica guardado como rotina.</string>
+    <string name="edit_entry">Editar entrada</string>
+    <string name="exercises">Exercícios</string>
+    <string name="no_machine_q">Porquê? Se a máquina não existe ou está ocupada, diz:</string>
+    <string name="not_at_place">Não existe em %1$s: tirar do equipamento</string>
+    <string name="machine_busy">Ocupada agora: trocar só hoje</string>
+    <string name="just_remove">Só remover</string>
+    <string name="weight_title">Peso (%1$s)</string>
+    <string name="seconds_title">Segundos</string>
+    <string name="forecast_date">Previsão: %1$s kg por volta de %2$s</string>
+    <string name="forecast_range">Provavelmente entre %1$s e %2$s</string>
+    <string name="forecast_pace">Ritmo: %1$s kg por semana</string>
+    <string name="forecast_what_if">E se, todas as semanas…</string>
+    <string name="wi_fast">+1 jejum de 16h</string>
+    <string name="wi_workout">+1 treino</string>
+    <string name="forecast_note">Uma estimativa com a tua tendência de peso, jejuns e treinos. Cada corpo é diferente.</string>
+    <string name="lic_wger">Fotos de máquinas de ginásio e exercícios extra de máquina e polia, da base de dados aberta wger. Partilhadas sob Creative Commons BY-SA.</string>
+    <string name="dupes_q">Estas %1$d entradas são exatamente iguais (%2$s). Guardar só uma?</string>
+    <string name="keep_both">Guardar todas</string>
+    <string name="keep_one">Guardar uma</string>
+    <string name="joined">Juntas num só treino</string>
+    <string name="split">Separar</string>
+    <string name="delete_entries_q">Apagar %1$d do registo?</string>
+    <string name="share_tall">Alta (story)</string>
+    <string name="share_square">Quadrada</string>
+    <string name="share_footer">Feito com o CavyLife</string>
+    <string name="ch_download">Transferências</string>
+    <string name="photos_downloading">A descarregar fotos dos exercícios</string>
+    <string name="buy_for">Comprar por 🥕 %1$d</string>
+    <string name="hc_removed">Importações removidas</string>
+    <string name="hc_removed_note">Sessões do Health Connect do último ano que a app ignora: as que apagaste, ou que juntaste antes da 1.2 (essa junção não guardava o original). Recupera as que quiseres.</string>
+    <string name="hc_removed_none">Nada removido.</string>
+    <string name="bring_back">Recuperar</string>
+    <string name="moods">Humores</string>
+    <string name="mood_relaxed">Sem jejum, ou nas primeiras 8 horas de um jejum.</string>
+    <string name="mood_peekish">8 a 12 horas de jejum: as reservas de açúcar estão a acabar. Aparece uma cenoura no balão.</string>
+    <string name="mood_hungry">12 a 16 horas: começa a queima de gordura. De poucos em poucos segundos a barriga dá um pequeno abanão, como quando ronca.</string>
+    <string name="mood_strong">16 a 36 horas: cetose. Sobrancelhas focadas e uma chama.</string>
+    <string name="mood_glowing">Mais de 36 horas: um brilho à volta do porquinho. Lembra-te da água e do sal.</string>
+    <string name="mood_eating">Até 20 minutos depois de registares uma refeição: bochechas cheias, que vão esvaziando.</string>
+    <string name="mood_thirsty">Estás atrasado na água para esta hora do dia. As orelhas descaem até beberes.</string>
+    <string name="mood_workout">Durante um treino: com fita na cabeça.</string>
+    <string name="mood_trophy">Logo a seguir a um novo recorde pessoal num treino.</string>
+    <string name="mood_angry">Toca no nariz sem parar: 3 toques fica chateado, 6 bate os dentes, 9 incha e fica vermelho, 12 vira as costas por 20 s. Uma pausa de 5 s acalma-o.</string>
+    <string name="mood_sleepy">Noite (23:00 às 06:00): a dormir. Os toques acordam-no… um pouco.</string>
+    <string name="gear_extras">Máquinas de discos e extras do ginásio</string>
+    <string name="gear_attach">Acessórios de cabo</string>
+    <string name="gear_func">Casa e funcional</string>
+    <string name="lic_wm">Foto da máquina assistida de elevações e mergulhos.</string>
+    <string name="lic_ptinto">Fotos do press, remada e agachamento com landmine, clean e agachamento com saco de areia, extensão de tríceps com kettlebell e cordas de batalha.</string>
+    <string name="ex_photo_add">📷 Adicionar a tua foto</string>
+    <string name="ex_photo_change">📷 Mudar a tua foto</string>
+    <string name="ex_photo_remove">Remover a minha foto</string>
+    <string name="mk_week_sets">Séries duras esta semana depois deste treino (objetivo %1$d por músculo):</string>
+    <string name="mk_deload">Semana mais leve: a cada 5.ª semana há menos séries e um pouco menos de peso, para o cansaço passar e voltares mais forte.</string>
+    <string name="sleep_title">Sono</string>
+    <string name="sleep_none">Ainda sem sono. Regista o sono com o relógio ou o telemóvel e depois permite Sono no Health Connect (Eu &gt; Health Connect &gt; Voltar a ligar).</string>
+    <string name="sleep_last">Última noite: %1$s</string>
+    <string name="sleep_times">Deitaste-te %1$s · acordaste %2$s</string>
+    <string name="sleep_avg">Média de 7 noites: %1$s</string>
+    <string name="sleep_short">Noite má: os treinos começam mais leves hoje (menos uma série).</string>
+    <string name="sleep_short_fast">Noite má: a fome costuma ser maior hoje. Bebe água, mantém-te ocupado; os treinos começam mais leves.</string>
+    <string name="sleep_short_workout">Dormiste %1$d h %2$02d min esta noite: Cansado é uma boa escolha hoje.</string>
+    <string name="lic_font">As letras de toda a app.</string>
+    <string name="lic_pixabay">Foto do halo com kettlebell.</string>
+    <string name="sleep_map">Mapa do sono</string>
+    <string name="sleep_tap_map">Toca para ver o mapa do sono</string>
+    <string name="sleep_map_avg">Média: %1$d h %2$02d min em %3$d noites</string>
+    <string name="sleep_regular">Horas de deitar regulares (variam cerca de %1$d min). Continua: um ritmo certo ajuda a qualidade do sono.</string>
+    <string name="sleep_irregular">As horas de deitar variam cerca de %1$d min. Um ritmo mais certo (até 30 min) costuma dar melhor sono.</string>
+    <string name="sleep_edit">Editar sono</string>
+    <string name="sleep_add">Adicionar uma noite</string>
+    <string name="sleep_bed">Fui deitar-me</string>
+    <string name="sleep_wake">Acordei</string>
+    <string name="sleep_delete_q">Apagar esta noite?</string>
+    <string name="sleep_own_note">As tuas alterações ficam quando o Health Connect sincronizar de novo. As fases (profundo, REM) só ficam nas noites do relógio.</string>
+    <string name="sleep_tap_edit">Toca numa noite para a mudar ou apagar.</string>
+    <string name="sleep_legend">A linha mostra as horas dormidas em cada dia, contadas no dia em que acordaste (com sestas e sono de dia; uma noite que passa a meia-noite conta uma vez). Dias sem dados são ignorados. Verde 7 h ou mais, âmbar 6 a 7 h, vermelho menos de 6 h. Dados do Health Connect.</string>
+    <string name="sleep_info_title">Como o sono afeta o resto</string>
+    <string name="sleep_info">Jejum: depois de uma noite curta (menos de 6 h), a fome costuma ser maior; em estudos as pessoas comeram cerca de 385 kcal a mais no dia seguinte (Al Khatib et al. 2017). A CavyLife mostra um aviso no Início durante um jejum depois de uma noite curta.\n\nTreinos: dormir pouco baixa a qualidade dos exercícios grandes e atrasa a recuperação. Depois de uma noite com menos de 6 h, o criador de treinos começa em Cansado (menos uma série por exercício).\n\nPeso: perder peso dormindo pouco tende a perder mais músculo e menos gordura, por isso o objetivo de peso é mais fácil com 7 a 9 h.\n\nDe onde vem: o relógio ou o telemóvel escrevem o sono no Health Connect; a CavyLife só o lê (Eu &gt; Health Connect &gt; Voltar a ligar para permitir).</string>
+    <string name="fur_nelito">Domino (branco e preto)</string>
+    <string name="fur_oscar">Toffee (tricolor peludo)</string>
+    <string name="cavy_3d">Aspeto 3D</string>
+    <string name="fx_shade">Sombreado suave</string>
+    <string name="fx_shadow">Sombra no chão</string>
+    <string name="fx_shine">Brilhos e contorno de luz</string>
+    <string name="fx_tilt">Inclinar com o telemóvel</string>
+    <string name="fx_moves">Movimentos 3D (virar a cabeça, saltos com volta, roer)</string>
+    <string name="vip_off">VIP desligado. Tudo como antes.</string>
+    <string name="vip_title">Agora és VIP!</string>
+    <string name="vip_thanks">Conhece o Domino e o Toffee, dois dos porquinhos da CavyLife. Obrigado por usares a app, por cada jejum, cada copo de água e cada treino. Eles davam-te um wheek de alegria!</string>
+    <string name="vip_unlocked">Todas as peças do guarda-roupa estão desbloqueadas</string>
+    <string name="vip_yay">Wheek wheek!</string>
+    <string name="eat_live_title">Janela alimentar</string>
+    <string name="eat_live_text">Fecha às %1$s</string>
+    <string name="log_meal">Registar refeição</string>
+    <string name="nt_eat_live">Contagem da janela alimentar</string>
+    <string name="wmap_title">Mapa de variação do peso</string>
+    <string name="wmap_info_title">Porque o peso sobe e desce</string>
+    <string name="wmap_none">Regista o peso em pelo menos dois dias diferentes para ver o mapa.</string>
+    <string name="wmap_line">Peso, últimos %1$d dias</string>
+    <string name="wmap_weeks">Média por semana</string>
+    <string name="wmap_week_of">Semana de %1$s</string>
+    <string name="wmap_legend">Os pontos são as pesagens, a linha é a média dos últimos 7 dias (suaviza as variações de água), a linha tracejada é o ritmo previsto. Toca num ponto para ver o valor.</string>
+    <string name="wmap_info">O peso pode mudar 1 a 2 kg de um dia para o outro sem mudar a gordura. A maior parte é água: refeições salgadas ou com muitos hidratos retêm água (cada grama de hidratos guardados retém cerca de 3 g de água), um jejum ou um dia com poucos hidratos liberta-a. Comida ainda no intestino, hormonas, um treino duro e dormir mal também contam.
+
+Por isso olha para os totais da semana e para a tendência, não para dias soltos. Para números mais estáveis, pesa-te de manhã, depois da casa de banho e antes de comer ou beber.</string>
+    <string name="goal_sleep">Dorme 7 horas ou mais em %1$d noites</string>
+    <string name="goal_lost">Perde %1$d kg desde a primeira pesagem</string>
+    <string name="goal_meals">Regista %1$d refeições</string>
+    <string name="goal_long">Termina um jejum de %1$d horas</string>
+    <string name="goal_early">Termina um treino antes das 8:00</string>
+    <string name="goal_pokes">Toca no teu porquinho %1$d vezes</string>
+    <string name="goal_opens">Abre a app em %1$d dias</string>
+    <string name="goal_tried">Experimenta %1$d peças do guarda-roupa</string>
+    <string name="goal_vip">Encontra o segredo VIP</string>
+    <string name="goal_shares">Partilha %1$d treinos</string>
+    <string name="hint_pokes">O teu porquinho tem um nariz muito tocável…</string>
+    <string name="hint_opens">Continua a vir visitar</string>
+    <string name="hint_tried">Todas as roupas merecem uma prova</string>
+    <string name="hint_vip">Há algo escondido perto de Sobre, em Eu…</string>
+    <string name="hint_shares">Mostra os teus treinos aos amigos</string>
+    <string name="secret_badge">Medalha secreta</string>
+    <string name="make_cavy">Cria o teu porquinho</string>
+    <string name="mk_reset">Repor</string>
+    <string name="mk_breed">Raça</string>
+    <string name="mk_coat">Pelagem</string>
+    <string name="mk_own">Cores próprias</string>
+    <string name="mk_fur">Pelo</string>
+    <string name="mk_patch">Manchas</string>
+    <string name="mk_patch2">Segundas manchas</string>
+    <string name="mk_none">Nenhuma</string>
+    <string name="mk_auto">Auto</string>
+    <string name="mk_eyes">Olhos</string>
+    <string name="mk_ears">Orelhas</string>
+    <string name="mk_nose">Nariz</string>
+    <string name="mk_size">Tamanho do corpo</string>
+    <string name="mk_size_auto">Pelo IMC</string>
+    <string name="mk_size_note">Se escolheres um tamanho, o porquinho deixa de seguir o teu IMC. Escolhe Pelo IMC para voltar.</string>
+    <string-array name="breed_names"><item>Americano</item><item>Abissínio</item><item>Teddy</item><item>Peruano</item><item>Texel</item><item>Coronet</item><item>Crista branca</item><item>Skinny</item></string-array>
+    <string-array name="eye_names"><item>Pretos</item><item>Castanhos</item><item>Rubi</item></string-array>
+    <string-array name="size_names"><item>Magro</item><item>Esguio</item><item>Médio</item><item>Redondo</item><item>Gordinho</item></string-array>
+    <string-array name="size3_names"><item>Pequeno</item><item>Normal</item><item>Grande</item></string-array>
+    <string-array name="ear_shapes"><item>Redondas</item><item>Bicudas</item><item>Compridas</item></string-array>
+    <string-array name="cavy_colours"><item>Branco</item><item>Creme</item><item>Bege</item><item>Dourado</item><item>Ruivo</item><item>Vermelho</item><item>Chocolate</item><item>Agouti</item><item>Lilás</item><item>Ardósia</item><item>Preto</item></string-array>
+    <string name="mk_shape">Forma</string>
+    <string name="mk_position">Posição</string>
+    <string name="mk_left_down">Orelha esquerda em baixo</string>
+    <string name="mk_right_down">Orelha direita em baixo</string>
+    <string name="mk_left_ear">Orelha esquerda</string>
+    <string name="mk_right_ear">Orelha direita</string>
+    <string-array name="ear_positions"><item>Em cima</item><item>Uma em cima, outra em baixo</item><item>Caídas</item></string-array>
+    <string name="mk_ear_size">Tamanho</string>
+    <string name="part_main_goal">Objetivo principal</string>
+    <string name="part_extra_goals">Outros objetivos</string>
+    <string name="part_body">Corpo</string>
+    <string name="part_language">Idioma</string>
+    <string name="day_no_fast">%1$s: sem jejum</string>
+    <string name="legend_less">menos</string>
+    <string name="legend_more">mais</string>
+    <string name="forecast_sure">%1$s, com %2$d pesagens. Fica melhor com cada uma.</string>
+    <string-array name="forecast_sure"><item>Estimativa grosseira</item><item>Estimativa razoavel</item><item>Boa estimativa</item></string-array>
+    <string-array name="what_ifs"><item>Jejuar mais 2h por dia</item><item>Mais um treino por semana</item><item>Comer um pouco menos (menos um snack por dia)</item></string-array>
+    <string name="next_7_days">Próximos 7 dias</string>
+    <string name="more_q">Exercício feito! E agora?</string>
+    <string name="one_more_set">Mais uma série</string>
+    <string name="water_late">Perto da hora de dormir: %1$s diz pequenos goles agora, vais dormir melhor.</string>
+    <string name="share_app">Partilhar app</string>
+    <string name="share_app_text">Experimenta o CavyLife, uma app de jejum com um porquinho-da-índia: %1$s</string>
+    <string name="cal_done">Objetivo cumprido</string>
+    <string name="cal_short">Jejum incompleto</string>
+    <string name="cal_none">Sem jejum</string>
+    <string name="cal_running">%1$s: em jejum, %2$s até agora</string>
+    <string-array name="module_names"><item>Água</item><item>Peso e corpo</item><item>Sono</item><item>Exercício</item><item>Refeições</item><item>Guarda-roupa e cenouras</item><item>Treinador</item><item>Medicação</item><item>Treinar a dois</item><item>Modo diabetes</item><item>Comida</item><item>Coração e stress</item><item>Leitura</item><item>Compras</item><item>Hábitos</item></string-array>
+    <string-array name="module_notes"><item>Objetivo de água, copo, lembretes</item><item>Registo de peso, previsão, forma do corpo, fotos</item><item>Sono do Health Connect, mapa do sono</item><item>Exercício no separador Hábitos, treinos, passos</item><item>Dicas e registo de refeições</item><item>Cenouras, medalhas, roupas</item><item>Sugestões para mudar o objetivo de jejum</item><item>Tomas, lembretes, reposição</item><item>Treinos com um parceiro no mesmo telemóvel, desafios</item><item>Registo de glicemia e segurança no jejum com diabetes (desligado até o ligares)</item><item>Separador Comida: o que comes, calorias e proteína para o teu objetivo</item><item>Batimentos e uma estimativa de stress do relógio através do Health Connect (desligado até o ligares)</item><item>Páginas lidas por livro, objetivo diário e lembrete (desligado até o ligares)</item><item>Lista de compras por loja, preços, produtos do costume</item><item>Os teus hábitos, coisas a deixar, momentos de calma, foco</item></string-array>
+    <string name="me_modules">Módulos</string>
+    <string name="modules_note">Desliga o que não usas. Os teus dados ficam guardados; podes voltar a ligar a qualquer altura.</string>
+    <string name="modules_on">%1$d de %2$d ligados</string>
+    <string name="ob_modules">Escolhe os módulos</string>
+    <string name="sleep_poor_workout">O teu sono teve %1$d/100 esta noite: Cansado é uma boa escolha hoje.</string>
+    <string name="sleep_quality">Qualidade %1$d/100</string>
+    <string name="sleep_rate_q">Como dormiste?</string>
+    <string name="sleep_stages">Profundo %1$s · REM %2$s · Leve %3$s · Acordado %4$s</string>
+    <string name="sleep_quality_info">A qualidade (0-100) vem das fases do sono do relógio: tempo a dormir, tempo acordado na cama, sono profundo (cerca de 15 %% ou mais é bom) e REM (cerca de 20 %% ou mais). A tua nota da manhã também conta: as duas fazem média. Abaixo de 50, ou menos de 6 h, conta como noite má.</string>
+    <string name="med_title">Medicação</string>
+    <string name="med_manage">Gerir</string>
+    <string name="med_none">Adiciona a tua medicação para receberes um lembrete em cada toma.</string>
+    <string name="med_none_today">Sem tomas hoje.</string>
+    <string name="med_add">Adicionar medicamento</string>
+    <string name="med_edit">Editar medicamento</string>
+    <string name="med_time">Hora de tomar %1$s</string>
+    <string name="med_taken">Tomei</string>
+    <string name="med_snooze">Adiar 10 min</string>
+    <string name="med_skip">Saltar</string>
+    <string name="med_taken_earlier">Tomei mais cedo…</string>
+    <string name="med_change_time">Mudar a hora</string>
+    <string name="med_when_taken">Quando tomaste %1$s?</string>
+    <string name="med_skipped">saltado</string>
+    <string name="med_with_food">com comida</string>
+    <string name="med_empty">em jejum</string>
+    <string name="med_any">a qualquer hora</string>
+    <string name="med_refill">%1$d dias de comprimidos</string>
+    <string name="med_refill_card">%1$s: cerca de %2$d dias de comprimidos, está na hora de comprar.</string>
+    <string name="med_streak">%1$d dias seguidos a horas</string>
+    <string name="med_food_clash">Tomar com comida, mas estás em jejum até às %1$s.</string>
+    <string name="med_empty_clash">Em jejum: pelo menos 30 min antes ou 2 h depois de uma refeição.</string>
+    <string name="med_list">A tua medicação</string>
+    <string name="med_history">Histórico</string>
+    <string name="med_history_none">Ainda sem tomas.</string>
+    <string name="med_every_day">todos os dias</string>
+    <string name="med_pills_left">faltam %1$d</string>
+    <string name="med_name">Nome</string>
+    <string name="med_dose">Dose (ex. 1 comprimido, 10 mg)</string>
+    <string name="med_times">Horas</string>
+    <string name="med_add_time">Adicionar hora</string>
+    <string name="med_days">Dias</string>
+    <string name="med_food_q">Tomar</string>
+    <string name="med_pills">Comprimidos</string>
+    <string name="med_per_dose">Por toma</string>
+    <string name="med_delete_q">Apagar %1$s?</string>
+    <string name="med_delete_note">O histórico fica.</string>
+    <string name="med_next">PRÓXIMA · %1$s</string>
+    <string name="med_all_done">Tudo tomado hoje ✅</string>
+    <string name="med_refill_title">Hora de comprar</string>
+    <string name="med_move_today">Só hoje, às %1$s</string>
+    <string name="med_move_always">Todos os dias às %1$s</string>
+    <string name="med_moved_today">%1$s mudado para as %2$s hoje</string>
+    <string name="med_moved_always">%1$s passa a ser às %2$s todos os dias</string>
+    <string name="gear_all">Todos</string>
+    <string name="gear_none">Nenhum</string>
+    <string name="save_for_later">Guardar para depois</string>
+    <string name="next_week">Próxima semana</string>
+    <string name="start_now">Começar agora</string>
+    <string-array name="extips_general">
+        <item>Uma caminhada de 10 minutos depois de comer ajuda a manter o açúcar no sangue estável.</item>
+        <item>Aquece 5 minutos antes de levantar pesos: as articulações agradecem.</item>
+        <item>Os músculos recuperam e crescem melhor com sono suficiente: tenta dormir 7 a 9 horas.</item>
+        <item>Bebe água durante o treino, mesmo em jejum.</item>
+        <item>Junta um pouco de peso ou mais uma repetição por semana para continuares a ficar mais forte.</item>
+        <item>Alonga depois do treino, com os músculos quentes.</item>
+        <item>Usa as escadas: pequenos movimentos somam ao longo do dia.</item>
+        <item>Desce devagar em cada repetição para trabalhar mais o músculo.</item>
+    </string-array>
+    <string name="mk_tap_body">Toca nos músculos que queres treinar (toca outra vez para tirar):</string>
+    <string name="wk_today_done">O treino de hoje está feito ✓</string>
+    <string name="wk_rest_day">Hoje é dia de descanso 😴</string>
+    <string name="wk_no_plan">Ainda sem plano</string>
+    <string name="wk_no_plan_note">Faz a tua semana e o cavy planeia cada dia para ti.</string>
+    <string name="wk_next">A seguir: %1$s · %2$s ›</string>
+    <string name="wk_hide_week">Esconder a semana</string>
+    <string name="wk_see_week">Ver a semana</string>
+    <string name="card_last">Último treino</string>
+    <string name="wk_last_line">%1$d séries · %2$d min</string>
+    <string name="wk_on_target">%1$d de %2$d músculos no objetivo</string>
+    <string name="wk_recovering">%1$d músculos ainda a recuperar</string>
+    <string name="wk_rec_note">Quão descansado está cada músculo depois dos treinos. Toca num músculo para ver detalhes.</string>
+    <string name="wk_rested">Descansado</string>
+    <string name="wk_recovering_short">A recuperar</string>
+    <string name="wk_just_trained">Treinado agora</string>
+    <string name="wk_never">Ainda não treinado.</string>
+    <string name="wk_last_trained">Último treino %1$s:</string>
+    <string name="wk_sets">%1$d séries</string>
+    <string name="wk_ready_now">Prontos para treinar</string>
+    <string name="wk_make_for_these">Fazer um treino com estes</string>
+    <string name="wk_last7">Últimos 7 dias</string>
+    <string name="wk_rest">Descanso</string>
+    <string name="wk_sets_note">Séries por músculo esta semana (objetivo %1$d). Toca num músculo para ver as semanas e os exercícios.</string>
+    <string name="wk_used">Exercícios usados (últimas 4 semanas): %1$s</string>
+    <string name="wk_trend">Total de séries por semana</string>
+    <string name="wk_add">O que juntar esta semana</string>
+    <string name="wk_for_goal">Para o teu objetivo</string>
+    <string name="wk_make_routine">Criar uma rotina com estes</string>
+    <string name="wk_routine_saved">Guardada nas Minhas rotinas: %1$s</string>
+    <string name="card_stats_ex">Séries por semana e recuperação</string>
+    <string name="card_tiles">Biblioteca e listas</string>
+    <string-array name="wk_goal_why">
+        <item>Para perder peso, os músculos grandes gastam mais: pernas, glúteos e costas.</item>
+        <item>Para a saúde, pernas, glúteos, costas e core fortes ajudam-te a mexer bem e a manter a postura.</item>
+        <item>Para criar o hábito, mantém o corpo equilibrado, um pouco de tudo.</item>
+        <item>Para ganhar músculo, dá séries suficientes aos músculos principais todas as semanas.</item>
+    </string-array>
+    <string name="arrange_move">Arrastar para mover</string>
+    <string name="arrange_hint">Mantenha um cartão premido para o mover. Arraste o canto para o tornar inteiro, metade ou pequeno.</string>
+    <string name="arrange_empty">Nada para mostrar agora. Aparece quando houver algo.</string>
+    <string name="arrange_resize">Arrastar para redimensionar</string>
+    <string name="arrange_hide">Mostrar ou esconder</string>
+    <string name="size_full">Inteiro</string>
+    <string name="size_half">Metade</string>
+    <string name="size_compact">Pequeno</string>
+    <string name="size_open">Abrir</string>
+    <string name="size_fold">Fechar</string>
+    <string name="wp_when">Quando</string>
+    <string name="wp_where">Onde</string>
+    <string name="wp_effort">Esforço</string>
+    <string name="wp_sets_volume">%1$d séries · %2$s kg levantados no total</string>
+    <string name="wp_records">%1$d novos recordes pessoais</string>
+    <string name="wp_muscles">Músculos trabalhados</string>
+    <string name="wp_exercises">Exercícios</string>
+    <string name="prs_all">Todos os recordes pessoais</string>
+    <string name="glasses_today">%1$d bebidas hoje</string>
+    <string name="taken_of">%1$d de %2$d tomados hoje</string>
+    <string name="last_weighed">Pesado a %1$s</string>
+    <string name="cs_title">%1$s vigia os teus jejuns</string>
+    <string name="cs_off">As sugestões do treinador estão desligadas. Liga-as em Eu → Plano de jejum.</string>
+    <string name="cs_no_fasts">Termina o primeiro jejum e %1$s começa a aprender o que te serve.</string>
+    <string name="cs_struggled">O último jejum foi difícil. Se o próximo também for, sugiro um objetivo mais fácil.</string>
+    <string name="cs_at_max">Estás no teu jejum mais longo (%1$s). Mantém assim.</string>
+    <string name="cs_wait">Acabaste de subir. Volto a ver a partir de %1$s.</string>
+    <string name="cs_building">Jejuns confortáveis a %2$s: %1$d de 3. Depois de 3, posso sugerir %3$s.</string>
+    <string name="ms_none">Toca em Comer quando comeres. Ao fim de alguns dias digo-te como o jejum encaixa nas refeições.</string>
+    <string name="ms_fits">As tuas refeições encaixam no plano 👍</string>
+    <string name="ms_meals">%1$d refeições registadas nos últimos 7 dias</string>
+    <string name="ms_first">Primeira refeição normalmente às %1$s</string>
+    <string name="ms_window">Comes durante cerca de %1$s da tua janela de %2$s</string>
+    <string name="steps_week_avg">Média de 7 dias: %1$s</string>
+    <string name="steps_goal_days">Objetivo cumprido em %1$d de %2$d dias</string>
+    <string name="weight_to_go">%1$s kg até ao objetivo</string>
+    <string name="goal_window">Janela para comer: %1$s</string>
+    <string name="goal_fasts_at">%1$d jejuns com este objetivo</string>
+    <string name="cavy_eating_plain">Bom apetite!</string>
+    <string name="cavy_thirsty_plain">Hora de beber água.</string>
+    <string name="water_late_plain">Perto da hora de dormir: pequenos goles agora ajudam a dormir melhor.</string>
+    <string name="steps_done_plain">Objetivo de passos cumprido!</string>
+    <string name="cs_no_fasts_plain">Termina o primeiro jejum e o treinador começa a aprender o que te serve.</string>
+    <string name="cs_title_plain">Treinador</string>
+    <string name="coach_title_plain">Sugestão do treinador</string>
+    <string name="well_done_plain">Muito bem!</string>
+    <string name="rest_over_text_plain">Próxima série!</string>
+    <string name="n_goal_text_plain">%1$s feitas. Termina agora ou continua.</string>
+    <string name="n_water_title_plain">Hora de beber água</string>
+    <string name="serious_mode">Modo sério</string>
+    <string name="serious_on">Modo sério ligado</string>
+    <string name="serious_off">Voltar ao modo porquinho</string>
+    <string name="serious_note">Para usar a app em público: sem porquinho, sem animações, cores calmas e palavras simples. Cenouras e medalhas continuam a contar e aparecem quando o desligares.</string>
+    <string name="serious_auto">Ligar durante os treinos</string>
+    <string name="serious_auto_note">Sério enquanto um treino decorre, volta ao normal quando acaba.</string>
+    <string name="cardio_week">%1$d esta semana · %2$d min</string>
+    <string name="cardio_last">Última: %1$s</string>
+    <string name="med_days_left">Comprimidos para mais %1$d dias</string>
+    <string name="med_week_taken">Tomado %1$d vezes nos últimos 7 dias</string>
+    <string name="card_trend">Tendência do peso</string>
+    <string name="trend_wait">Regista o peso em dois dias diferentes para ver a tendência.</string>
+    <string name="train_together">Treinar a dois</string>
+    <string name="cp_who">Quem treina contigo?</string>
+    <string name="cp_add">Adicionar alguém</string>
+    <string name="cp_how">Como querem começar?</string>
+    <string name="cp_plan">Plano de hoje</string>
+    <string name="cp_maker">O porquinho faz um</string>
+    <string name="cp_routine">De uma rotina</string>
+    <string name="cp_free">Treino livre</string>
+    <string name="cp_history">Histórico</string>
+    <string name="cp_name">Nome</string>
+    <string name="cp_kg">Peso corporal (kg)</string>
+    <string name="cp_new">Novo parceiro de treino</string>
+    <string name="cp_edit">Editar parceiro</string>
+    <string name="cp_exp_new">Principiante</string>
+    <string name="cp_exp_some">Algum treino</string>
+    <string name="cp_exp_exp">Experiente</string>
+    <string name="cp_you">Tu</string>
+    <string name="cp_your_turn">A tua vez</string>
+    <string name="cp_their_turn">A vez dele/dela</string>
+    <string name="cp_with">Com %1$s</string>
+    <string name="cp_none">Ainda não treinaram juntos.</string>
+    <string name="cp_workouts">%1$d treinos juntos</string>
+    <string name="cr_lifted">Tu %1$s kg · %2$s %3$s kg</string>
+    <string name="cr_team_yes">Objetivo de equipa: todas as séries feitas pelos dois!</string>
+    <string name="cr_team_no">Objetivo de equipa: desta vez faltaram séries</string>
+    <string name="cr_duel">Duelo da última série: tu %1$d – %2$d %3$s</string>
+    <string name="cr_better">Superaram a última vez: tu %1$d · %2$s %3$d</string>
+    <string name="cr_total">Juntos: %1$s kg</string>
+    <string name="cr_total_last">Juntos: %1$s kg (da última vez %2$s kg)</string>
+    <string name="cr_streak">%1$d semanas seguidas a treinar juntos</string>
+    <string name="goal_couples">Fazer %1$d treinos a dois</string>
+    <string name="goal_couple_weeks">Treinar a dois %1$d semanas seguidas</string>
+    <string name="n_group">%d do CavyLife</string>
+    <string name="whats_new">Novidades</string>
+    <string-array name="rn_1_29">
+        <item>Novo: esta nota de novidades depois de cada atualização (também em Eu, Sobre)</item>
+        <item>Toca no menu onde estás para voltar ao topo</item>
+        <item>As notificações juntam-se num grupo quando há várias</item>
+        <item>A ligação para partilhar a app voltou a funcionar</item>
+        <item>Correções: botões cortados em português, orelhas e nome do Toffee, copo de água cheio</item>
+    </string-array>
+    <string-array name="rn_1_28">
+        <item>Treinar a dois num só telemóvel: cada um à vez, a série do parceiro é o teu descanso</item>
+        <item>Cada parceiro tem os seus pesos, recordes e histórico</item>
+        <item>Desafios, sequência do casal, cenouras e medalhas</item>
+    </string-array>
+    <string-array name="rn_1_27">
+        <item>O resto dos ecrãs com o novo aspeto</item>
+        <item>Os botões mudam de linha em vez de cortar palavras</item>
+    </string-array>
+    <string-array name="rn_1_26">
+        <item>Novo aspeto acolhedor: letra nova, faixas de título e ícones desenhados</item>
+        <item>Modo sério: sem cavy nem animações, para o ginásio</item>
+        <item>Peso dividido em peso atual, tendência e recentes</item>
+        <item>Treinos é o primeiro separador de Exercício</item>
+    </string-array>
+    <string name="mk_item">1 item</string>
+    <string name="goal_stairs">Sobe %1$d lanços de escadas</string>
+    <string name="stairs_title">Subi escadas</string>
+    <string name="stairs_ask">Quantos lanços?</string>
+    <string name="stairs_hint">Um lanço é um andar, cerca de 10 a 12 degraus.</string>
+    <string name="stairs_flights">%1$d lanços</string>
+    <string name="stairs_flight">1 lanço</string>
+    <string name="stairs_today">%1$d de %2$d lanços hoje</string>
+    <string name="stairs_goal">Objetivo diário de escadas (lanços)</string>
+    <string name="stairs_logged">%1$d lanços de escadas registados</string>
+    <string name="card_stairs">Escadas</string>
+    <string name="ring_open">Abrir</string>
+    <string name="es_machine_rest">Descanso extra ao mudar de exercício</string>
+    <string name="es_machine_rest_hint">Tempo para ir até à próxima máquina, somado ao descanso depois da última série de um exercício.</string>
+    <string name="same_muscle">Mesmo músculo</string>
+    <string-array name="rn_1_30">
+        <item>Subi escadas: regista lanços no Início, em Mexer, no widget de exercício ou na notificação. Objetivo diário, calorias, cenouras e medalhas</item>
+        <item>O anel do Início mostra o que fizeste: treinos, escadas, medicação, refeições, fome e água. Toca num para o ver ou abrir</item>
+        <item>Descanso extra ao passar para o exercício seguinte (Eu, Treino por defeito)</item>
+        <item>Ao trocar um exercício podes escolher qualquer músculo</item>
+    </string-array>
+    <string name="med_warning">Aviso de horário</string>
+    <string-array name="rn_1_30_1">
+        <item>Anel redondo e mais calmo; o que fizeste fica num trilho pontilhado por dentro</item>
+        <item>Cartão de medicação mais arrumado: Tomei ao lado do nome</item>
+    </string-array>
+    <string name="ring_pick">Qual deles?</string>
+    <string name="gl_title">Glicemia</string>
+    <string name="gl_log">Registar glicemia</string>
+    <string name="gl_log_short">Registar</string>
+    <string name="gl_value">Glicemia</string>
+    <string name="gl_ketones">Cetonas no sangue (opcional)</string>
+    <string name="gl_none">Ainda sem medições. Regista uma com o teu medidor ou sensor.</string>
+    <string name="gl_next">Próxima medição às %1$s</string>
+    <string name="gl_feel_low">Sinto-me em baixo (tremores, suores, tonturas)</string>
+    <string name="gl_chart">Medições</string>
+    <string name="gl_history">Todas as medições</string>
+    <string name="gl_day">Dia</string>
+    <string name="gl_week">Semana</string>
+    <string name="gl_month">Mês</string>
+    <string name="gl_all">Tudo</string>
+    <string name="gl_below">Abaixo de 70</string>
+    <string name="gl_in">70–180</string>
+    <string name="gl_above">Acima de 180</string>
+    <string name="gl_in_short">no alvo</string>
+    <string name="gl_none_range">Sem medições neste período.</string>
+    <string name="gl_stats">Mínimo %1$d · média %2$d · máximo %3$d mg/dL\n%4$d%% entre 70–180 (verde) · medições: %5$d</string>
+    <string name="gl_range_note">Pergunta à tua equipa de saúde qual é o teu intervalo alvo.</string>
+    <string name="gl_ask_fast_start">Vais começar um jejum: mede primeiro a glicemia.</string>
+    <string name="gl_ask_fast_end">Vais terminar o jejum: como está a glicemia?</string>
+    <string name="gl_ask_workout_start">O exercício pode baixar a glicemia: mede antes de começar.</string>
+    <string name="gl_ask_workout_end">Treino feito: mede a glicemia.</string>
+    <string name="gl_ask_meal">Cerca de 2 horas depois da refeição: mede a glicemia.</string>
+    <string name="gl_sglt2">Tomas um medicamento SGLT2 (-gliflozina). Em jejuns mais longos do que uma noite pode haver cetoacidose mesmo com glicemia normal. Fala com o teu médico antes de jejuns longos e mede as cetonas.</string>
+    <string name="gl_n_title">Hora de medir a glicemia</string>
+    <string name="gl_n_text">Estás em jejum. Regista uma medição para ficares seguro.</string>
+    <string name="gw_low_t">Glicemia baixa: quebra o jejum agora</string>
+    <string name="gw_low_nofast_t">Glicemia baixa: trata-a já</string>
+    <string name="gw_urgent_low_t">Glicemia muito baixa: age já</string>
+    <string name="gw_high_t">Glicemia alta: quebra o jejum</string>
+    <string name="gw_ketones_t">Mede as cetonas</string>
+    <string name="gw_recheck_t">A ficar baixa: volta a medir em breve</string>
+    <string name="gw_ket_amber_t">Cetonas a subir: termina o jejum</string>
+    <string name="gw_ket_red_t">Cetonas altas: liga já ao teu médico</string>
+    <string name="gw_ket_urgent_t">Cetonas muito altas: pede ajuda de emergência</string>
+    <string name="gw_symptoms">Se te sentires a tremer, com suores, tonturas, confuso ou mal durante um jejum, deves quebrá-lo, seja qual for o valor.</string>
+    <string name="gw_low_steps">Come ou bebe 15 g de açúcar rápido (pastilhas de glicose, meio copo de sumo ou refrigerante normal, ou 1 colher de sopa de açúcar ou mel). Mede outra vez daqui a 15 minutos e repete até estares acima de 100 mg/dL. Depois come uma refeição ou lanche.</string>
+    <string name="gw_urgent_low">Abaixo de 54 mg/dL é grave. Avisa alguém perto de ti. Se te deram glucagon, alguém o pode usar. Se não conseguires engolir em segurança ou sentires que vais desmaiar, liga 112. Conta ao teu médico esta hipoglicemia.</string>
+    <string name="gw_high">Acima de 300 mg/dL em jejum: quebra o jejum, bebe água e mede outra vez dentro de 1 a 2 horas. Contacta a tua equipa de saúde se continuar alta.</string>
+    <string name="gw_ketones">A glicemia está em 240 mg/dL ou mais. Mede as cetonas no sangue ou na urina e regista-as aqui.</string>
+    <string name="gw_recheck">Entre 70 e 90 mg/dL em jejum: mede outra vez dentro de 1 hora. Quebra o jejum se descer abaixo de 70 ou te sentires mal.</string>
+    <string name="gw_ket_amber">Cetonas entre 0,6 e 1,5 mmol/L: termina o jejum, bebe água, segue o teu plano para dias de doença e contacta a tua equipa de saúde.</string>
+    <string name="gw_ket_red">Cetonas de 1,5 mmol/L ou mais são um risco sério de cetoacidose. Termina o jejum e liga já ao teu médico.</string>
+    <string name="gw_ket_urgent">Cetonas de 3,0 mmol/L ou mais, vómitos ou respiração difícil: vai às urgências ou liga 112.</string>
+    <string name="gw_not_doctor">O CavyLife não é um dispositivo médico e não substitui o teu médico. Nunca mudes doses de insulina ou medicação sem a tua equipa de saúde.</string>
+    <string name="gw_end_fast">Terminar jejum agora</string>
+    <string name="gw_call">Ligar 112</string>
+    <string name="gw_fast_note">Parado por segurança da glicemia</string>
+    <string name="dm_title">Diabetes</string>
+    <string name="dm_setup_title">Modo diabetes</string>
+    <string name="dm_doctor_note">Fazer jejum com diabetes deve ser combinado com o teu médico, sobretudo com diabetes tipo 1, insulina ou sulfonilureias, gravidez, doença renal, ou hipoglicemias graves ou cetoacidose no passado. O CavyLife ajuda-te a registar e avisa-te, mas não é aconselhamento médico.</string>
+    <string name="dm_type_q">Que tipo tens?</string>
+    <string name="dm_type1">Tipo 1</string>
+    <string name="dm_type2">Tipo 2 ou pré-diabetes</string>
+    <string name="dm_meds_q">Tomas algum destes?</string>
+    <string name="dm_understand">Compreendo</string>
+    <string name="dm_not_now">Agora não</string>
+    <string name="dm_cap">Jejum mais longo</string>
+    <string name="dm_cap_auto">Automático (%1$dh)</string>
+    <string name="dm_cap_note">Os jejuns param neste tempo enquanto o modo diabetes está ligado. Pergunta ao teu médico o que é seguro para ti.</string>
+    <string name="dm_prompts">Pede-me uma medição</string>
+    <string name="dm_checks_note">Em jejum recebes um lembrete para medir a cada %1$d horas (nas horas acordado), e mais cedo depois de uma medição baixa ou alta.</string>
+    <string name="dm_hc">Ler a glicemia do Health Connect</string>
+    <string name="dm_hc_note">Só se a app do teu medidor ou sensor escrever no Health Connect. Tudo funciona a escrever as medições.</string>
+    <string name="med_insulin">É insulina</string>
+    <string name="med_insulin_fast">Insulina em jejum pode causar hipoglicemias: mede a glicemia e segue o plano do teu médico.</string>
+    <string name="meal_carbs">Hidratos de carbono (opcional)</string>
+    <string-array name="dm_meds"><item>Insulina</item><item>Sulfonilureia (ex. gliclazida, glimepirida)</item><item>Inibidor SGLT2 (ex. dapagliflozina, empagliflozina)</item></string-array>
+    <string-array name="dm_prompts"><item>Quando um jejum começa e termina</item><item>Antes e depois dos treinos</item><item>2 horas depois das refeições</item></string-array>
+    <string-array name="rn_1_31">
+        <item>Os ícones do anel ficam no anel com as suas cores; onde se sobrepõem, um toque deixa-te escolher</item>
+    </string-array>
+    <string name="cp_together">Juntos</string>
+    <string name="cp_turns">À vez</string>
+    <string name="cp_together_now">Tu e %1$s ao mesmo tempo</string>
+    <string name="cp_training_title">Treinos a dois</string>
+    <string name="cp_n_together">%1$d treinos juntos</string>
+    <string name="cp_main_title">Parceiro principal</string>
+    <string name="cp_main_pick">Escolhe o teu parceiro de treino principal</string>
+    <string name="cp_streak_weeks">%1$d semanas seguidas</string>
+    <string name="cp_lifted_together">%1$s levantados juntos</string>
+    <string name="cp_duels">Duelos %1$d : %2$d</string>
+    <string name="cp_last_together">Último: %1$s</string>
+    <string name="cp_stats">Juntos</string>
+    <string name="cp_s_workouts">Treinos juntos</string>
+    <string name="cp_s_minutes">Tempo juntos</string>
+    <string name="cp_s_streak">Semanas seguidas</string>
+    <string name="cp_s_lifted">Levantado juntos</string>
+    <string name="cp_s_duels">Duelos da última série (tu : parceiro)</string>
+    <string name="cp_s_team">Objetivos de equipa</string>
+    <string name="cp_s_improved">Bateram a última vez (tu : parceiro)</string>
+    <string name="cp_s_last">Último treino juntos</string>
+    <string name="cp_their_records">Recordes e histórico do parceiro</string>
+    <string name="cp_main_change">Parceiro principal</string>
+    <string name="cp_one_together">1 treino juntos</string>
+    <string name="cp_streak_week">Esta semana juntos</string>
+    <string-array name="rn_1_32">
+        <item>Treinar a dois: cada exercício pode ser feito ao mesmo tempo (Juntos) ou à vez; o cardio começa como Juntos</item>
+        <item>Novos cartões em Treinos: Treinos a dois (todos os treinos com parceiro) e Parceiro principal (as vossas estatísticas)</item>
+    </string-array>
+    <string name="pick_date">Escolher data</string>
+    <string name="stairs_when">Quando</string>
+    <string-array name="rn_1_32_1">
+        <item>Ao adicionar ou editar um jejum: escolhe qualquer data num calendário</item>
+        <item>Ao editar escadas: muda só quando e quantos lanços</item>
+    </string-array>
+    <string name="drive_title">Google Drive</string>
+    <string name="drive_auto">Guardar no Google Drive automaticamente</string>
+    <string name="drive_note">Guarda os teus dados (e fotos de progresso) numa pasta escondida do CavyLife no teu Drive, cerca de um minuto depois de cada alteração. Só esta app a vê. Num telemóvel novo, escolhe Restaurar do Google Drive ao começar.</string>
+    <string name="drive_sync_now">Guardar agora</string>
+    <string name="drive_restore">Restaurar</string>
+    <string name="drive_restore_setup">Restaurar do Google Drive</string>
+    <string name="drive_restore_q">Restaurar do Google Drive?</string>
+    <string name="drive_restore_text">Tudo o que está neste telemóvel é substituído pelo que está guardado no teu Drive.</string>
+    <string name="drive_restored">Restaurado do Google Drive.</string>
+    <string name="drive_nothing">Ainda não há nada guardado nesta conta Google.</string>
+    <string name="drive_saved">Guardado no Google Drive.</string>
+    <string name="drive_cancelled">O início de sessão Google foi cancelado.</string>
+    <string name="drive_error">Problema com o Google Drive: %1$s</string>
+    <string name="drive_signin">O acesso Google expirou: desliga e volta a ligar o interruptor.</string>
+    <string name="drive_last">Guardado pela última vez %1$s</string>
+    <string name="lic_gms">Permite dar ao CavyLife acesso à sua pasta escondida no teu Google Drive, encontra o outro telemóvel nos treinos a dois e lê o QR de ligação.</string>
+    <string-array name="rn_1_33">
+        <item>Guardar automático no Google Drive (Eu, Cópia de segurança): os teus dados e fotos de progresso numa pasta escondida do teu Drive, restaurados num telemóvel novo logo no primeiro ecrã</item>
+    </string-array>
+    <string-array name="rn_1_33_1">
+        <item>Adiciona ou edita um jejum no histórico como \"Ainda a decorrer\", para um jejum que te esqueceste de iniciar</item>
+        <item>A janela para comer começa agora na primeira refeição depois do jejum</item>
+    </string-array>
+    <string name="tp_title">Dois telemóveis</string>
+    <string name="tp_show_qr">Mostrar o meu QR</string>
+    <string name="tp_scan">Ler o QR do outro</string>
+    <string name="tp_your_name">O teu nome (aparece no outro telemóvel)</string>
+    <string name="tp_both">Ambos controlamos</string>
+    <string name="tp_i_lead">Eu lidero</string>
+    <string name="tp_scan_hint">No outro telemóvel: Treinar juntos e depois Ler o QR do outro</string>
+    <string name="tp_searching">À procura do outro telemóvel…</string>
+    <string name="tp_connected">Ligado a %1$s</string>
+    <string name="tp_wait_start">À espera que %1$s comece o treino</string>
+    <string name="tp_busy">Termina ou descarta o teu treino para entrar</string>
+    <string name="tp_lost">%1$s está fora de alcance, a tentar de novo…</string>
+    <string name="tp_led">%1$s lidera este treino</string>
+    <string name="tp_stop">Desligar</string>
+    <string name="tp_partner_edits">O parceiro pode mudar o treino</string>
+    <string name="tp_bad_qr">Esse não é um QR do CavyLife</string>
+    <string name="tp_scan_failed">O leitor de QR não abriu. Confirma que os Serviços do Google Play estão atualizados.</string>
+    <string name="tp_perm">O CavyLife precisa de Dispositivos próximos para encontrar o outro telemóvel</string>
+    <string name="lic_zxing">Desenha o código QR que liga dois telemóveis.</string>
+    <string-array name="rn_1_34">
+        <item>Dois telemóveis: treinem juntos, cada um no seu telemóvel. Um mostra um QR em Treinar juntos e o outro lê-o. Sem internet</item>
+        <item>Escolhe \"Ambos controlamos\" ou \"Eu lidero\". Se os telemóveis se perderem, os dois continuam e voltam a ligar-se sozinhos</item>
+        <item>A outra pessoa fica guardada como teu parceiro e o treino fica guardado nos dois telemóveis</item>
+    </string-array>
+    <string name="cardio_part">Cardio</string>
+    <string name="mk_cardio">Parte de cardio</string>
+    <string name="mk_cardio_note">10 a 15 minutos de cardio. Para perder peso, saúde e disciplina vem primeiro; para músculo vem depois dos pesos, para levantares descansado.</string>
+    <string name="mk_cardio_on">Aquecimento e cardio em</string>
+    <string-array name="cardio_names">
+        <item>Caminhar</item>
+        <item>Trotar</item>
+        <item>Correr</item>
+        <item>Bicicleta</item>
+        <item>Remo</item>
+        <item>Elíptica</item>
+        <item>Escadas</item>
+    </string-array>
+    <string name="more_right">Mais à direita</string>
+    <string name="more_left">Mais à esquerda</string>
+    <string name="next_machine">Próxima máquina</string>
+    <string name="machine_ready">Pronto, vamos</string>
+    <string name="machine_busy_short">Ocupada agora</string>
+    <string name="machine_not_here">Não há neste ginásio</string>
+    <string name="cp_their_side">Lado de %1$s</string>
+    <string name="cp_back_to_me">Voltar a mim</string>
+    <string name="exh_title">Histórico</string>
+    <string name="exh_none">Ainda não há sessões com este exercício.</string>
+    <string name="exh_1rm">Máximo estimado (1 rep)</string>
+    <string name="exh_best">Melhor série</string>
+    <string name="exh_sessions">Sessões</string>
+    <string name="exh_graph">Máximo estimado ao longo do tempo</string>
+    <string name="exh_note">Nota</string>
+    <string name="exh_note_hint">Banco no 4, pega estreita…</string>
+    <string name="plates_line">Barra %1$s + cada lado: %2$s</string>
+    <string name="effort_q">Como foi essa série?</string>
+    <string-array name="efforts">
+        <item>Fácil</item>
+        <item>Boa</item>
+        <item>Difícil</item>
+    </string-array>
+    <string name="n_next">a seguir: %1$s</string>
+    <string name="vs_last">%1$s vs a última vez</string>
+    <string name="vs_same">= igual à última vez</string>
+    <string-array name="log_views">
+        <item>Lista</item>
+        <item>Calendário</item>
+        <item>Números</item>
+    </string-array>
+    <string-array name="log_kinds">
+        <item>Tudo</item>
+        <item>Ginásio</item>
+        <item>A dois</item>
+        <item>Cardio</item>
+        <item>Escadas</item>
+        <item>Outros</item>
+    </string-array>
+    <string name="log_search">Procurar treino ou exercício</string>
+    <string name="log_none_found">Nada aqui.</string>
+    <string name="log_no_day">Sem treinos neste dia.</string>
+    <string name="log_this_month">Este mês</string>
+    <string name="log_vs_week">Comparado com a semana passada</string>
+    <string name="log_vs_month">Comparado com o mês passado</string>
+    <string name="log_workouts">Treinos</string>
+    <string name="log_time">Tempo</string>
+    <string name="log_lifted">Levantado</string>
+    <string name="log_sets">Séries efetivas</string>
+    <string name="log_sets_muscle">Séries por músculo</string>
+    <string name="lv_or">ou nível %1$d</string>
+    <string name="lv_level">Nível %1$d</string>
+    <string name="lv_short">Nv %1$d</string>
+    <string name="lv_xp">%1$d / %2$d XP para o nível %3$d</string>
+    <string name="lv_up_title">Nível %1$d!</string>
+    <string name="lv_up_text">%1$s ficou mais forte com cada jejum, treino e copo de água.</string>
+    <string name="lv_up_plain">Cada jejum, treino e copo de água conta.</string>
+    <string name="lv_unlocked">Desbloqueado: %1$s</string>
+    <string name="lv_how">XP: um jejum 10 (+5 no objetivo), um treino 10, um dia com a meta de água 3, um dia com a meta de leitura 3, um hábito 1 (até 5 por dia), cada 5 lances de escadas 1. O nível nunca desce.</string>
+    <string name="rc_title">A tua última semana</string>
+    <string name="rc_fasts">%1$d jejuns, %2$d no objetivo</string>
+    <string name="rc_longest">Jejum mais longo: %1$s</string>
+    <string name="rc_workouts">%1$d treinos, %2$s</string>
+    <string name="rc_water">Meta de água cumprida em %1$d dias</string>
+    <string name="rc_weight">Peso: %1$s</string>
+    <string name="rc_prs">%1$d novos recordes</string>
+    <string name="rc_flights">%1$d lances de escadas</string>
+    <string name="rc_none">Uma semana calma. Esta é nova.</string>
+    <string name="card_recap">Semana passada</string>
+    <string name="meas_title">Medidas do corpo</string>
+    <string name="meas_log">Medir</string>
+    <string name="meas_none">Mede a cintura, ancas e mais para veres mudanças que a balança não mostra.</string>
+    <string name="meas_hint">Mede de manhã, com a fita justa mas sem apertar. Deixa vazio o que saltares.</string>
+    <string-array name="measure_parts">
+        <item>Cintura</item>
+        <item>Ancas</item>
+        <item>Peito</item>
+        <item>Braço</item>
+        <item>Coxa</item>
+        <item>Pescoço</item>
+    </string-array>
+    <string name="delete_last">Apagar a última</string>
+    <string name="stairs_page">Escadas</string>
+    <string name="st_climbed">%1$s subidos até agora</string>
+    <string name="st_week">Esta semana: %1$s, %2$s a subir</string>
+    <string name="st_equals">Isso é %1$s × %2$s</string>
+    <string name="st_next">A subir: %1$s</string>
+    <string name="st_to_go">Faltam %1$s para o topo (%2$s)</string>
+    <string name="st_graph">Lances</string>
+    <string name="st_none">Ainda sem escadas.</string>
+    <string name="st_most">Máximo: %1$d lances</string>
+    <string name="st_ladder">Marcos</string>
+    <string name="st_note">Um lance é cerca de um andar, 3 m.</string>
+    <string-array name="st_periods"><item>Semana</item><item>Mês</item><item>Ano</item></string-array>
+    <string-array name="landmarks">
+        <item>Um prédio de cinco andares</item>
+        <item>Torre de Belém</item>
+        <item>Estátua da Liberdade</item>
+        <item>Big Ben</item>
+        <item>Cristo Rei</item>
+        <item>Torre Eiffel</item>
+        <item>Empire State Building</item>
+        <item>Burj Khalifa</item>
+        <item>Serra da Estrela</item>
+        <item>Montanha do Pico</item>
+        <item>Monte Branco</item>
+        <item>Kilimanjaro</item>
+        <item>Monte Evereste</item>
+        <item>O limite do espaço</item>
+    </string-array>
+    <string-array name="rn_1_35">
+        <item>Um visual mais calmo e limpo em toda a app</item>
+        <item>O ecrã do treino cabe sem deslizar; todas as opções estão no menu ⋮. Um cartão de nova máquina deixa dizer que está ocupada ou que não existe aqui</item>
+        <item>Aquecimento e cardio escolhidos para o teu objetivo, com velocidade da passadeira para o teu nível e corpo</item>
+        <item>Toca num exercício para ver o histórico e o gráfico de 1RM. Notas, discos por lado, avalia cada série Fácil / Boa / Difícil, e descanso próprio por exercício</item>
+        <item>Feito, +30 s e Saltar no ecrã de bloqueio</item>
+        <item>Histórico de treinos com pesquisa, filtros, calendário e números da semana/mês</item>
+        <item>A dois: o lado do par fica com outra cor e segue a vez; voltar desfaz uma pessoa de cada vez</item>
+        <item>Níveis do cavy, resumo semanal, medidas do corpo e uma página de escadas que compara a subida com monumentos</item>
+    </string-array>
+    <string-array name="rn_1_35_1">
+        <item>Depois de um jejum, a notificação da janela de alimentação fica: espera pela primeira refeição (com Registar refeição) e depois faz a contagem</item>
+    </string-array>
+    <string-array name="rn_1_35_2">
+        <item>Se as notificações estiverem desligadas (por exemplo depois de restaurar uma cópia), a app pede para as ligar, para as contagens do jejum e da janela de alimentação voltarem</item>
+    </string-array>
+    <string name="w_closes">fecha às %1$s</string>
+    <string-array name="rn_1_35_3">
+        <item>Os widgets mostram o tempo que falta como \"3h 34m\" e quando fecha a janela de alimentação, atualizados a cada minuto, para estarem certos em qualquer telemóvel</item>
+    </string-array>
+    <string-array name="rn_1_36">
+        <item>A notificação do treino aparece no ecrã de bloqueio, com Feito, +30 s e Saltar</item>
+        <item>Volume do som do descanso em Eu › Exercício; tocar em Fácil aumenta já o peso das séries seguintes</item>
+        <item>Partilhar um treino mostra todos os exercícios e séries, os totais e as séries do teu par</item>
+        <item>Medicamentos: \"Tomei mais cedo…\" e mudar a hora de uma dose tomada</item>
+        <item>Guarda-roupa: novo chapéu de cowboy, muda a cor de chapéus, óculos e cachecóis, as recompensas abrem no item novo; medalhas do mesmo desafio ficam juntas</item>
+        <item>Listas de exercícios mais rápidas; Séries desta semana mostra primeiro os músculos mais treinados; com passo de 1 kg, os pesos sugeridos são quilos inteiros</item>
+    </string-array>
+    <string name="tab_food">Comida</string>
+    <string name="fd_targets">Objetivos</string>
+    <string name="fd_setup_title">Configurar a Comida</string>
+    <string name="fd_setup_note">O porquinho calcula as tuas calorias e proteína diárias a partir do peso, altura, idade, objetivo e treinos.</string>
+    <string name="fd_born">Ano em que nasceste</string>
+    <string name="fd_sex">Corpo</string>
+    <string name="fd_activity">O teu dia</string>
+    <string name="fd_diet">Dieta</string>
+    <string name="fd_own_kcal">As minhas kcal diárias (opcional)</string>
+    <string name="fd_target_line">%1$d kcal · proteína %2$d g · hidratos %3$d g · gordura %4$d g</string>
+    <string name="fd_need_profile">Termina primeiro a configuração da app (altura e objetivo).</string>
+    <string name="fd_adjust_down">O porquinho tirou %1$d kcal: o teu peso não está a mudar como o teu objetivo precisa.</string>
+    <string name="fd_adjust_up">O porquinho juntou %1$d kcal: o teu peso está a mudar mais depressa do que é saudável para o teu objetivo.</string>
+    <string name="fd_left">Faltam %1$d kcal</string>
+    <string name="fd_left_short">kcal em falta</string>
+    <string name="fd_over">%1$d kcal a mais</string>
+    <string name="fd_eaten">%1$d de %2$d kcal</string>
+    <string name="fd_protein">Proteína</string>
+    <string name="fd_carbs">Hidratos</string>
+    <string name="fd_fat">Gordura</string>
+    <string name="fd_unknown">Refeições sem comida registada: %1$d (não contam)</string>
+    <string name="fd_add_food">Juntar comida</string>
+    <string name="fd_ate_out">Comi fora</string>
+    <string name="fd_quick">Adicionar rápido</string>
+    <string name="fd_meal">Refeição</string>
+    <string name="fd_meal_empty">Nenhuma comida registada nesta refeição.</string>
+    <string name="fd_no_meals">Nada comido neste dia.</string>
+    <string name="fd_save_recipe">Guardar como receita</string>
+    <string name="fd_search">Procurar comida</string>
+    <string name="fd_new_food">Nova comida</string>
+    <string name="fd_per100">%1$d kcal / 100 %2$s</string>
+    <string name="fd_added">Juntado: %1$s</string>
+    <string name="fd_grams">Gramas</string>
+    <string name="fd_out_note">Onde / o quê (opcional)</string>
+    <string name="fd_out_kcal">Ou escreve as kcal</string>
+    <string name="fd_name">Nome</string>
+    <string name="fd_per100_head">Por 100 g</string>
+    <string name="fd_portion_g">Uma porção em gramas (opcional)</string>
+    <string name="fd_no_recipes">Guarda uma refeição como receita (⋮ numa refeição) para a registar outra vez com um toque.</string>
+    <string name="fd_nothing">Nada encontrado. Experimenta outra palavra ou junta-a em Os meus.</string>
+    <string name="lic_usda">Valores dos alimentos (calorias, proteína, hidratos, gordura, fibra) da lista de comida</string>
+    <string-array name="fd_unit_names"><item>unidade</item><item>fatia</item><item>colher</item><item>copo</item></string-array>
+    <string-array name="fd_sexes"><item>Masculino</item><item>Feminino</item></string-array>
+    <string-array name="fd_activities"><item>Sobretudo sentado</item><item>Muito de pé</item><item>Trabalho físico</item></string-array>
+    <string-array name="fd_diets"><item>Equilibrada / Mediterrânica</item><item>Pobre em hidratos</item><item>Cetogénica</item><item>Rica em proteína</item><item>Vegetariana</item><item>Vegana</item></string-array>
+    <string-array name="fd_lists"><item>Recentes</item><item>Favoritos</item><item>Os meus</item><item>Receitas</item><item>Todos</item><item>Pratos</item><item>Refeições passadas</item><item>Doces</item><item>Salgados</item><item>Comprados</item></string-array>
+    <string-array name="fd_out_sizes"><item>Pequena (~500 kcal)</item><item>Normal (~800 kcal)</item><item>Grande (~1200 kcal)</item></string-array>
+    <string-array name="rn_1_37">
+        <item>Novo separador Comida: configura uma vez e o porquinho calcula as tuas calorias, proteína, hidratos e gordura diárias a partir do objetivo, corpo, treinos e evolução do peso</item>
+        <item>Junta comida às refeições a partir de 160 alimentos do dia a dia (dados USDA), comidas tuas, receitas ou kcal rápidas</item>
+        <item>\"Comi fora\": regista uma refeição fora como pequena, normal, grande ou com as tuas kcal</item>
+        <item>Cartão Comida no Início com as kcal que faltam hoje</item>
+    </string-array>
+    <string name="fd_add">Adicionar</string>
+    <string name="fd_portion">Quanto</string>
+    <string name="fd_no_past">As refeições que registas com comida aparecem aqui, para as repetires com um toque.</string>
+    <string name="fd_delete_meal">Apagar esta refeição e a sua comida?</string>
+    <string name="feedback">Dar opinião / reportar um erro</string>
+    <string name="fb_send">Enviar</string>
+    <string name="fb_sent">Obrigado! Chegou ao programador.</string>
+    <string name="fb_failed">Não foi possível enviar. Verifica a internet e tenta outra vez.</string>
+    <string name="fb_note">Enviado em privado ao programador, com a versão da app e o modelo do telemóvel. Não precisas de conta.</string>
+    <string name="fb_not_ready">As ideias e os problemas vão para a página pública da app no GitHub (conta grátis). Não escrevas lá dados pessoais. Toca em OK para a abrir.</string>
+    <string name="fb_idea_hint">A tua ideia ou opinião</string>
+    <string name="fb_bug_hint">O que correu mal, e o que fizeste logo antes?</string>
+    <string-array name="fb_kinds"><item>Ideia / opinião</item><item>Erro</item></string-array>
+    <string-array name="rn_1_38">
+        <item>Tocar em Difícil depois de uma série torna já as séries seguintes mais leves</item>
+        <item>Treinos partilhados: um 🏆 em cada série recorde, e um porquinho pequeno para caber o treino todo</item>
+        <item>Comida: editar ou apagar uma refeição no seu ⋮; a boca aberta do porquinho (fome, bocejo) já não mostra o \"w\" por cima</item>
+        <item>Eu › Sobre › Dar opinião / reportar um erro, enviado diretamente ao programador, sem precisar de conta</item>
+    </string-array>
+    <string-array name="rn_1_38_1">
+        <item>Mudar o peso de uma série muda também as séries seguintes, e Fácil ou Difícil sobem ou descem a partir do peso escolhido</item>
+        <item>Opinião / reportar um erro já funciona</item>
+    </string-array>
+    <string name="fd_scan">Ler código de barras</string>
+    <string name="fd_scan_looking">A procurar…</string>
+    <string name="fd_scan_offline">Não foi possível procurar. Verifica a internet e tenta outra vez.</string>
+    <string name="fd_scan_missing">Este código ainda não está no Open Food Facts. Escreve-o a partir do rótulo; a próxima leitura já o encontra.</string>
+    <string name="lic_off">Alimentos embalados: cerca de 16 000 produtos vendidos em Portugal incluídos na app, com cosmética, limpeza e animais do Open Beauty Facts, Open Products Facts e Open Pet Food Facts (essa lista é partilhada com a mesma licença ODbL), mais pelo código de barras ou pela pesquisa online (calorias e macros por 100 g). Nomes traduzidos por computador; o nome da embalagem mantém-se. Preços nas lojas: Open Prices (prices.openfoodfacts.org), ODbL. © contribuidores do Open Food Facts</string>
+    <string-array name="rn_1_39">
+        <item>Comida: lê um código de barras para juntar um alimento embalado (do Open Food Facts)</item>
+        <item>Os alimentos lidos ficam em Os meus alimentos, por isso funcionam sem internet da próxima vez</item>
+    </string-array>
+    <string name="fb_crashes">Os relatórios de falhas deste telemóvel vão junto, para o erro ser mais fácil de encontrar.</string>
+    <string-array name="rn_1_39_1">
+        <item>Menu de baixo: tocar num menu abre sempre o primeiro separador (deslizar continua a ir para o lado de onde vens)</item>
+        <item>Comida: o leitor de código de barras já não fecha a app (a leitura do QR para dois telemóveis também ficou corrigida)</item>
+        <item>Os relatórios de erro levam agora os relatórios de falhas do telemóvel</item>
+        <item>O porquinho substitui o emoji de hamster; os botões Ideia e Erro têm o mesmo tamanho</item>
+    </string-array>
+    <string-array name="rn_1_39_2">
+        <item>Os botões de escolha lado a lado (como Ideia / Erro) têm agora também a mesma altura</item>
+    </string-array>
+    <string name="plan_title">Plano de refeições</string>
+    <string name="plan_none">Uma semana de refeições à medida da tua dieta, objetivo e gostos, com lista de compras.</string>
+    <string name="plan_make">Fazer um plano semanal</string>
+    <string name="plan_new">Novo plano</string>
+    <string name="plan_new_q">Fazer um novo plano para os próximos 7 dias? As mudanças a este e o que marcaste na lista de compras perdem-se.</string>
+    <string name="plan_prefs">Preferências de comida</string>
+    <string name="plan_change">Trocar</string>
+    <string name="plan_out">Como fora</string>
+    <string name="plan_not_out">Não como fora</string>
+    <string name="plan_log">Registar</string>
+    <string name="plan_logged">Registado</string>
+    <string name="plan_min">%1$d min</string>
+    <string name="pf_per_day">Refeições por dia</string>
+    <string name="pf_time">Tempo a cozinhar, no máximo</string>
+    <string name="pf_easy">Só receitas fáceis</string>
+    <string name="pf_budget">Orçamento</string>
+    <string name="pf_cuisines">Cozinhas (nenhuma marcada = todas)</string>
+    <string name="pf_avoid">Não posso comer (alergias, intolerâncias)</string>
+    <string name="pf_dislikes">Alimentos de que não gostas</string>
+    <string name="pf_save">Guardar e fazer o plano</string>
+    <string name="shop_title">Lista de compras</string>
+    <string name="shop_share">Partilhar a lista</string>
+    <string name="shop_have">Em casa</string>
+    <string name="shop_have_btn">Tenho em casa</string>
+    <string name="shop_need">Preciso de comprar</string>
+    <string name="shop_empty">Nada para comprar para o resto do plano.</string>
+    <string name="shop_hint">Para o resto do plano desta semana. Refeições que comes fora ou já registaste ficam de fora.</string>
+    <string-array name="plan_slots"><item>Pequeno-almoço</item><item>Lanche da manhã</item><item>Almoço</item><item>Lanche da tarde</item><item>Jantar</item><item>Ceia</item><item>Lanche</item></string-array>
+    <string-array name="pf_budgets"><item>Barato</item><item>Normal</item><item>Qualquer</item></string-array>
+    <string-array name="pf_cuisine_names"><item>Portuguesa</item><item>Mediterrânica</item><item>Asiática</item><item>Mexicana</item><item>Internacional</item></string-array>
+    <string-array name="pf_allergen_names"><item>Glúten</item><item>Leite</item><item>Ovo</item><item>Peixe</item><item>Marisco</item><item>Frutos secos</item><item>Amendoim</item><item>Soja</item></string-array>
+    <string-array name="shop_groups"><item>Legumes</item><item>Fruta</item><item>Carne</item><item>Peixe e marisco</item><item>Ovos</item><item>Laticínios</item><item>Leguminosas</item><item>Pão, arroz e massa</item><item>Frutos secos e sementes</item><item>Óleos e gorduras</item><item>Doces</item><item>Bebidas</item><item>Comida pronta</item><item>Outros</item></string-array>
+    <string-array name="rn_1_40">
+        <item>Comida: plano semanal de refeições à medida da tua dieta, objetivo diário, alergias, gostos, tempo a cozinhar, orçamento e cozinhas</item>
+        <item>Troca qualquer refeição do plano, marca-a como comer fora, ou regista-a com um toque</item>
+        <item>Lista de compras do plano: marca o que compras, o que já tens em casa, e partilha-a</item>
+    </string-array>
+    <string name="plan_ingredients">Ingredientes</string>
+    <string name="plan_steps">Como fazer</string>
+    <string name="plan_sized">Quantidades à medida do teu objetivo diário.</string>
+    <string name="plan_taste">Sal, pimenta, ervas e especiarias a gosto.</string>
+    <string-array name="plan_skills"><item>Fácil</item><item>Alguma prática</item></string-array>
+    <string-array name="plan_costs"><item>Barato</item><item>Preço normal</item><item>Mais caro</item></string-array>
+    <string-array name="rn_1_41">
+        <item>Plano de refeições: 131 refeições (eram 61), e o almoço e o jantar partilham todos os pratos, por isso a semana varia mesmo</item>
+        <item>Novo plano faz agora um plano diferente; quando as tuas escolhas deixam poucas refeições, alivia-se a cozinha, depois o orçamento e depois o tempo (nunca a dieta, alergias ou gostos)</item>
+        <item>Toca numa refeição do plano para a abrir por inteiro: ingredientes à tua medida e como fazer passo a passo</item>
+    </string-array>
+    <string name="plan_full">Abrir o plano em ecrã inteiro</string>
+    <string name="plan_meals">Refeições que servem</string>
+    <string name="plan_meals_n">%1$d refeições servem</string>
+    <string name="plan_day_kcal">Cerca de %1$d kcal planeadas</string>
+    <string name="plan_swapped">Mudado para ti</string>
+    <string name="plan_swapped_short">mudado para ti</string>
+    <string name="plan_left_out">%1$s fica de fora</string>
+    <string name="pf_count">%1$d refeições servem as tuas escolhas</string>
+    <string name="pf_count_kinds">%1$d pequenos-almoços · %2$d pratos principais · %3$d lanches</string>
+    <string name="pf_count_few">Poucos pratos principais: o plano vai usar também alguns fora da tua cozinha, orçamento ou tempo.</string>
+    <string name="pf_see">Ver</string>
+    <string-array name="plan_kinds"><item>Pequenos-almoços</item><item>Pratos principais (almoço ou jantar)</item><item>Lanches</item></string-array>
+    <string-array name="rn_1_42">
+        <item>Plano de refeições: 177 refeições; um alimento de que não gostas ou não podes comer é trocado por outro parecido (ou um extra pequeno fica de fora) em vez de perderes a refeição</item>
+        <item>As preferências mostram ao vivo quantas refeições servem as tuas escolhas, e “Ver” mostra-as</item>
+        <item>O plano abre em ecrã inteiro: desliza entre dias, com tudo o resto lá</item>
+    </string-array>
+    <string name="pf_meals">Refeições</string>
+    <string name="pf_follow_fast">Seguir os meus horários de jejum</string>
+    <string name="pf_window">Comes das %1$s às %2$s</string>
+    <string-array name="rn_1_43">
+        <item>O plano segue os teus horários de jejum: se jejuas de manhã não há pequeno-almoço, mas há lanche da tarde</item>
+        <item>Escolhe exatamente que refeições queres: pequeno-almoço, lanche da manhã, almoço, lanche da tarde, jantar, ceia</item>
+        <item>212 refeições agora, com mais pratos portugueses, almoços vegetarianos rápidos e lanches</item>
+    </string-array>
+    <string name="fd_picked">Escolhidos: %1$d · %2$d kcal</string>
+    <string name="fd_picked_title">Nesta refeição</string>
+    <string-array name="rn_1_44">
+        <item>Anel do jejum: depois do objetivo só aparecem as marcas da volta atual, na hora certa</item>
+        <item>Juntar comida: um botão mostra o que já escolheste para esta refeição (e deixa tirar)</item>
+        <item>Plano de refeições: quando um alimento é trocado ou fica de fora, o nome e os passos mudam também (sem alimentos de que não gostas no texto)</item>
+    </string-array>
+    <string-array name="rn_1_83">
+        <item>Exercício: o ecrã fica ligado enquanto há um treino a decorrer (Eu > Exercício > Alertas, ligado por omissão)</item>
+    </string-array>
+    <string-array name="rn_1_82">
+        <item>Saiu o módulo da casa de banho (xixi e cocó). Os registos antigos ficam nas cópias de segurança</item>
+    </string-array>
+    <string-array name="rn_1_81">
+        <item>Jogo da corrida: baixar no ar faz cair muito mais depressa</item>
+        <item>Níveis: se já compraste o prémio de um nível, escolhe outro de preço parecido, de graça</item>
+        <item>Início: tocar no cartão do peso abre Progresso > Corpo</item>
+        <item>Mudar um filtro ou pesquisa (comidas, exercícios, registo, refeições) volta ao topo da lista</item>
+    </string-array>
+    <string-array name="rn_1_80">
+        <item>Modo Tamagotchi: Comer agora abre primeiro a refeição (com + Juntar comida); só fica registada ao Guardar, Cancelar não deixa nada</item>
+    </string-array>
+    <string-array name="rn_1_79">
+        <item>Comer (Início): abre a refeição com + Juntar comida; nada fica guardado antes do Guardar, por isso Cancelar deixa tudo como estava</item>
+        <item>Em jejum, o jejum só termina quando guardas a refeição (à hora da refeição); depois aparece como correu, que podes saltar</item>
+        <item>Os avisos do relógio respeitam as horas dos lembretes: fora delas não é enviado nada</item>
+        <item>Calendário de jejuns: saíram os anéis de árvore; o anel do mês (dias com objetivo cumprido / incompleto / sem jejum) passou para o topo</item>
+        <item>Pesos recentes: ao apagar um, aparece Desfazer em baixo</item>
+    </string-array>
+    <string-array name="rn_1_78">
+        <item>Barra de baixo: os nomes compridos (Progresso, Exercício) ficam numa linha, um pouco mais pequenos, em vez de partir</item>
+        <item>Os botões de escolha e o título do plano de refeições encolhem um pouco em vez de partir uma palavra a meio (Sobretudo sentado, Semana, Plano de refeições)</item>
+        <item>As comidas registadas aparecem na língua da app, mesmo que as tenhas escolhido na outra</item>
+    </string-array>
+    <string-array name="rn_1_77">
+        <item>Comida: toca no ponto de uma refeição no prato das kcal para a ver: hora, kcal, proteína / hidratos / gordura e cada alimento</item>
+    </string-array>
+    <string-array name="rn_1_76">
+        <item>Início: em cima aparece a hora a que o jejum começou em vez do objetivo</item>
+        <item>Início: tocar no anel ou no relógio já não abre a hora de início do jejum (edita-a na página do jejum, na linha do tempo ou no Progresso)</item>
+        <item>Relógio de 24 h na Início: toca num círculo para ver o que é e as horas: jejum até agora, o que falta, último jejum, janela para comer, sono da última noite</item>
+        <item>Início: da fase só fica o nome; toca nele para ver o que significa, a próxima fase e Como funciona o jejum</item>
+    </string-array>
+    <string-array name="rn_1_75">
+        <item>Anel e relógio de 24 h na Início: as bebidas próximas são uma só bolinha de água, como na linha do tempo (3 bebidas · 650 ml); abre-a para ver e editar cada uma</item>
+        <item>Organizar um ecrã precisa agora de carregar mais tempo num cartão (cerca de 1,5 s), por isso fazer scroll já não começa a editar sem querer</item>
+    </string-array>
+    <string-array name="rn_1_74">
+        <item>Relógio de 24 h na Início: tocar numa bolinha junta tudo o que registaste perto dessa hora (cerca de 50 min), como no anel: vários copos de água pequenos aparecem juntos numa lista</item>
+    </string-array>
+    <string-array name="rn_1_73">
+        <item>Relógio de 24 h na Início: só a cobaia fica no meio, centrada no relógio (o círculo do fundo já alinha); o tempo em falta e o resto ficam por baixo do relógio, fáceis de ler</item>
+        <item>Relógio de 24 h na Início: números das horas maiores e mais grossos</item>
+        <item>Relógio de 24 h na Início: tocar numa bolinha mostra o que é (água, refeição, treino…) em vez de pedir para mudar o início do jejum</item>
+    </string-array>
+    <string-array name="rn_1_72">
+        <item>Página Coração e stress: depois de Mostrar tudo, Mostrar menos volta aos 5 primeiros</item>
+    </string-array>
+    <string-array name="rn_1_71">
+        <item>Composição corporal: a explicação do ⓘ abre numa janela própria, por isso vê-se mesmo com o cartão comprido</item>
+        <item>Página Coração e stress: o que aconteceu no dia (treinos, sono, jejum) é uma lista por ordem, um por linha, os 5 primeiros e o resto em Mostrar tudo</item>
+    </string-array>
+    <string-array name="rn_1_70">
+        <item>O Progresso volta a ter quatro separadores, todos visíveis: a composição corporal abre pelo seu cartão em Corpo (Ver tudo e a evolução) e logo a seguir a guardar uma captura da balança</item>
+        <item>Coração e stress: Verificar agora mostra que está a verificar e a hora a que verificou, o ritmo mais recente no Health Connect e que app o escreveu, ou que o Health Connect não tem nenhum (a app do relógio não o está a escrever lá), com um botão para abrir o Health Connect</item>
+    </string-array>
+    <string-array name="rn_1_69">
+        <item>Cerca de 6 000 alimentos novos: 135 pratos e salgados portugueses (rissóis, croquetes, pastéis de bacalhau, francesinha, bifana, caldo verde, bola de Berlim, arroz doce…) e produtos dos supermercados portugueses (Continente, Pingo Doce, Lidl, Auchan, Mercadona…), sem precisar de internet</item>
+        <item>Ao escrever um alimento, também procura online no Open Food Facts produtos vendidos em Portugal; o que escolheres fica nos teus alimentos</item>
+        <item>A pesquisa ignora acentos e plurais (rissois = rissóis = rissol) e mostra primeiro os pratos</item>
+        <item>Os códigos de barras dos produtos incluídos funcionam sem internet</item>
+        <item>Novo separador Progresso > Composição: tudo o que a última captura da balança disse, com a mudança desde a anterior, e uma página com a evolução de cada valor; ao guardar uma captura, a app confirma e abre este separador</item>
+    </string-array>
+    <string-array name="rn_1_68">
+        <item>Mais rápida: guardar e redesenhar widgets e notificações passa a ser feito em segundo plano, por isso os toques nunca esperam (tudo continua guardado, também ao fechar a app)</item>
+        <item>Início mais rápido: dicas das refeições cerca de 40 vezes mais rápidas e as cenouras já não são recontadas a cada segundo</item>
+        <item>Previsão do peso: diz quando o peso se está a afastar do objetivo, em vez de pedir mais pesagens</item>
+    </string-array>
+    <string-array name="rn_1_67">
+        <item>Verificação do relógio: o Início avisa quando a app do relógio (Notify, Mi Fitness, Zepp…) pode ser fechada pelo telemóvel à noite, o que para os avisos no relógio e o ritmo cardíaco, com um botão para resolver</item>
+        <item>Coração e stress mostra o ritmo cardíaco mais recente no Health Connect e que app o escreveu, para veres quando a app do relógio parou</item>
+        <item>Prontidão (Início): uma nota de manhã a partir do sono, ritmo em repouso e VFC; nos dias baixos o criador de treinos começa em Cansado</item>
+        <item>Composição corporal: gordura em kg e massa magra em kg como duas linhas das pesagens da balança</item>
+        <item>A tua semana: relatório ao domingo à noite (jejuns, treinos, peso, gordura e massa magra, sono, ritmo em repouso) como notificação e em Progresso &gt; Análise, com Partilhar</item>
+    </string-array>
+    <string-array name="rn_1_66">
+        <item>Capturas da Renpho em português lidas por completo: nomes em duas linhas, &quot;Viceral&quot;, peso sem gordura, músculo esquelético</item>
+        <item>Calorias dos treinos a partir do teu gasto em repouso (MET corrigidos do Compendium 2024): normalmente mais baixas e mais certas para quem pesa mais</item>
+        <item>Cetonas no sangue (Progresso &gt; Jejuns): regista as leituras do medidor e a CavyLife aprende a hora em que TU entras em cetose</item>
+        <item>O Health Connect também atualiza de hora a hora com a app fechada, depois de permitires a leitura em segundo plano</item>
+        <item>Comida: proteína por refeição; Medidas do corpo: relação cintura/altura (saudável abaixo de 0,5)</item>
+        <item>Coração e stress: um aviso quando o ritmo em repouso sobe 5+ bpm durante 3 dias, e uma dica de treino mais leve</item>
+    </string-array>
+    <string-array name="rn_1_65">
+        <item>Composição corporal (Progresso &gt; Corpo): partilha uma captura da Renpho com a CavyLife ou escolhe-a lá; o telemóvel lê todos os números, confirmas e guardas</item>
+        <item>Gordura corporal, massa magra, TMB, ossos e água corporal também vêm do Health Connect (permite-os em Eu &gt; Health Connect &gt; Voltar a ligar e importar de novo)</item>
+        <item>Com a tua gordura corporal: as calorias usam a massa magra (Katch-McArdle), a proteína e a água seguem a massa magra, e a forma do cavy segue a gordura em vez do IMC</item>
+        <item>Coração e stress: já não pede para ligar outra vez quando o relógio ainda não sincronizou hoje, e uma leitura falhada do Health Connect já não impede o ritmo cardíaco de entrar</item>
+        <item>Factos mais certos: quando começa a cetose, calorias extra depois de uma noite curta (385 kcal), cardio em jejum, dica do sono; fontes acrescentadas</item>
+    </string-array>
+    <string-array name="rn_1_64">
+        <item>O labirinto saiu dos mini jogos: ficam a corrida, apanhar os vegetais e os copos</item>
+        <item>Página do treino: toca na linha dos novos recordes para ver cada recorde e o melhor de antes</item>
+        <item>Guarda-roupa: mais fluido, os porquinhos pequenos da grelha já não se mexem todos ao mesmo tempo</item>
+        <item>O animal pixel passa a fazer parte da app principal</item>
+    </string-array>
+    <string-array name="rn_1_63">
+        <item>Novo módulo Coração e stress (Eu → Módulos, desligado até o ligares): batimentos do relógio através do Health Connect, uma linha do dia com zonas de stress e um calendário do mês com o repouso e o stress</item>
+        <item>O stress vem da VFC do relógio quando a dá, senão dos batimentos acima do teu normal acordado (não a treinar nem a dormir)</item>
+        <item>Água: bebidas com poucos minutos de diferença aparecem numa linha; toca para editar ou apagar cada uma (cartão da Início e cronologia)</item>
+    </string-array>
+    <string-array name="rn_1_62">
+        <item>Máquinas do ginásio: os pesos caem em pinos reais, placas de 10 lb até 100 lb e depois 15 lb (ou placas de 15 lb). Muda por máquina no menu ⋮; o cartão mostra o pino e as lb</item>
+        <item>Cada exercício começa com o seu próprio peso; na primeira vez, Fácil ou Difícil mexe-o dois passos</item>
+        <item>Depois da última série: tudo feito pergunta se queres terminar; séries por fazer pergunta se queres voltar a elas</item>
+        <item>Página do treino: toca numa cor do bolo redondo para ver que exercício e série é</item>
+        <item>Medicamentos: um interruptor Obrigatório. Os opcionais (suplementos) têm um lembrete silencioso e nunca contam como falhados</item>
+        <item>Cronologia: mais recente primeiro. Relógio: um botão de teste em Eu → Notificações → Para o relógio</item>
+        <item>Animal pixel: os ícones ficam dentro da concha, a Configuração mostra enquanto navegas e guarda no B, corrida suave, a ajuda do labirinto desaparece quando te mexes</item>
+        <item>As cópias no Drive e na pasta nunca guardam uma app vazia por cima de uma boa cópia</item>
+    </string-array>
+    <string-array name="rn_1_61">
+        <item>Um segredo: toca no Início da barra de baixo 10 vezes depressa e a app toda vira o aparelho de estimação em píxeis do teu porquinho</item>
+        <item>Cuidar é registar: Comer, Beber, Remédios, Pesar, Treinar e mais. Os corações vêm do que registas e descem devagar; o porquinho nunca fica doente nem te pede para comer durante o jejum</item>
+        <item>Ajustes no aparelho: forma e cor da capa (até transparente ou com brilhantes), cor do ecrã, tamanho do píxel, fundo, quais os 8 ícones, bips e vibração. Todos os ecrãs normais abrem em estilo píxel</item>
+        <item>Quatro mini jogos: corrida, apanhar legumes, labirinto de feno e copos, até 10 cenouras por dia. Também na app normal: carrega sem largar no porquinho do Início ou Eu → O teu porquinho → Mini jogos</item>
+        <item>Voltar ao normal: Ajustes → Voltar à app normal, ou toca 10 vezes em Ajustes</item>
+    </string-array>
+    <string-array name="rn_1_60">
+        <item>Exercício: uma teia de músculos no cartão e na página das séries semanais: o anel tracejado é o teu objetivo semanal, a forma cheia é esta semana</item>
+        <item>Jejuns: anéis de árvore, um anel por dia, com a cor de até onde foi cada jejum (cartão da série e calendário)</item>
+        <item>Treinos: cada treino como um bolo redondo, uma fatia por série e uma cor por exercício (cartão do último treino e página do treino)</item>
+    </string-array>
+    <string-array name="rn_1_59">
+        <item>Medicamentos: uma caixa semanal de comprimidos, um compartimento por dia e hora da dose, preenchido quando tomas (pequena no cartão, grande na página)</item>
+        <item>Comida: um prato: a borda enche com as kcal de hoje, o meio mostra proteína, hidratos e gordura, e cada refeição fica na borda à sua hora</item>
+        <item>Peso: um mostrador em meio círculo da primeira pesagem até ao objetivo, com um ponteiro no hoje</item>
+    </string-array>
+    <string-array name="rn_1_58">
+        <item>Relógio de 24 h no Início: toca no pequeno botão do relógio no anel para ver o teu dia à volta de um relógio: o jejum (feito e por fazer), a janela para comer, o sono da noite passada e um ponto para tudo o que fizeste nas últimas 24 h, com um ponteiro no agora</item>
+        <item>Toca outra vez para o anel do jejum. Eu → Aspeto e língua → Anel do Início escolhe com qual o Início começa</item>
+    </string-array>
+    <string-array name="rn_1_57">
+        <item>Nova Linha do tempo: o teu dia todo numa linha: jejuns, refeições, água, medicamentos, açúcar, pesagens, sono, escadas, passos, treinos, casa de banho, cenouras e medalhas</item>
+        <item>Hoje mostra uma linha \"agora\" e, abaixo dela, o que ainda está planeado (plano de refeições, doses, treino de hoje), a tracejado</item>
+        <item>Desliza para baixo para dias anteriores, ou toca no calendário para saltar para uma data. Toca em qualquer coisa para a abrir (muda ou apaga lá)</item>
+        <item>Está num cartão no Início e num separador em Progresso</item>
+    </string-array>
+    <string-array name="rn_1_56">
+        <item>O porquinho faz coisas de porquinho-da-índia: saltos de pipoca, lava-se, fareja, estica-se no chão e mordisca</item>
+        <item>Dorme à noite (23:00 às 06:00), espreguiça-se de manhã e guincha à hora do almoço e do jantar</item>
+        <item>Reage ao que registas: bebe contigo, come da tua refeição, mostra os músculos depois do treino, dança das pipocas quando um jejum chega ao objetivo</item>
+        <item>Quanto mais lhe tocas, mais se zanga: chateado, bate os dentes, incha e fica vermelho, depois vira as costas por 20 s</item>
+        <item>Sons do porquinho (guincho, dentes, ronron): interruptor em Eu → O teu porquinho; sempre calado com o telemóvel em silêncio</item>
+    </string-array>
+    <string-array name="rn_1_55">
+        <item>Novo cartão Casa de banho: regista xixi (com a cor) e cocó (escolhe a imagem, escala de Bristol) com um toque</item>
+        <item>Dicas suaves: xixi escuro quer dizer beber mais (com botão + copo), e quando ir ao médico (sem cocó há 3 dias, vários moles, xixi castanho ou vermelho)</item>
+        <item>Toca no cartão para o gráfico da semana, valores normais e todas as idas (toca numa para mudar ou apagar). Desliga em Eu → Módulos</item>
+        <item>"Para o relógio" tem agora o seu próprio lugar em Eu</item>
+    </string-array>
+    <string-array name="rn_1_54">
+        <item>Para o relógio (Eu → Notificações): tempo de jejum a cada hora e cada fase, lembretes, fim do descanso com a próxima série, e marcos, enviados como notificações normais que vibram para o Notify for Mi Band as passar</item>
+    </string-array>
+    <string-array name="rn_1_53">
+        <item>Novos exercícios "Caminhada, ao ar livre" e "Corrida, ao ar livre": junta-os a qualquer treino, sem passadeira</item>
+        <item>Uma caminhada, corrida ou outro cardio num treino é agora um bloco de 20 min com cronómetro (lembra o teu último tempo), não 3 séries curtas</item>
+        <item>Para caminhar ou correr sozinho, usa Caminhar ou Correr em Exercício → Começar uma atividade: cronómetro ao vivo com kcal</item>
+    </string-array>
+    <string-array name="rn_1_52">
+        <item>Junta uma refeição inteira de uma vez: em "Juntar comida" escolhe Pratos (os pratos da app com fotos, de meia a dupla dose) ou Refeições passadas (repete uma refeição registada com um toque)</item>
+        <item>As receitas continuam em Receitas</item>
+    </string-array>
+    <string-array name="rn_1_51">
+        <item>Sono: toca numa noite no mapa do sono para mudar a hora a que te deitaste e acordaste, ou apagá-la</item>
+        <item>Adiciona uma noite à mão com "Adicionar uma noite"</item>
+        <item>As tuas alterações ganham: o Health Connect já não traz de volta uma noite que editaste ou apagaste</item>
+    </string-array>
+    <string-array name="rn_1_50">
+        <item>Comer agora guarda sempre a refeição, por isso a janela de alimentação começa mesmo que feches a caixa</item>
+        <item>O sono já não conta a dobrar quando duas apps registam a mesma noite, e uma noite meio sincronizada é trocada pela completa</item>
+        <item>Vários ícones no anel: a lista agora desliza</item>
+    </string-array>
+    <string-array name="rn_1_49">
+        <item>O modo sério mantém o aspeto simples</item>
+    </string-array>
+    <string-array name="rn_1_48">
+        <item>Escolhe Dia, Semana, Mês ou Tudo e vê o mínimo, a média, o máximo e o tempo no alvo. A linha agora passa direita por cada medição</item>
+    </string-array>
+    <string-array name="rn_1_47">
+        <item>Treino: remove uma série que não queres fazer: toca em − ao lado de + (tira a última série por fazer), ou carrega sem soltar numa série ainda por fazer</item>
+    </string-array>
+    <string-array name="rn_1_46_2">
+        <item>Mais 55 fotos de refeições, escolhidas à mão: 188 de 212 refeições já têm foto</item>
+    </string-array>
+    <string-array name="rn_1_46_1">
+        <item>Corrigido: a app bloqueava e fechava ao sair do Início (o plano de refeições ficava lento com muitos alimentos de que não gostas)</item>
+    </string-array>
+    <string-array name="rn_1_46">
+        <item>Fotos das refeições: fotos reais de 133 refeições incluídas na página da refeição, nas linhas do plano e na lista de refeições que servem (as outras mostram um ícone de prato)</item>
+        <item>As fotos vêm do Wikimedia Commons com licenças abertas, creditadas em Licenças</item>
+    </string-array>
+    <string-array name="rn_1_45">
+        <item>Pesquisa em português ou inglês em todo o lado (exercícios, alimentos, refeições, equipamento, histórico, Eu), e os resultados mostram também o nome na outra língua</item>
+        <item>“Refeições que servem” tem a sua própria pesquisa (nomes e ingredientes)</item>
+    </string-array>
+    <string name="lic_meal_photos">Fotos das refeições do plano, redimensionadas e cortadas; cada foto com o autor e a licença</string>
+    <string name="stack_menu">Pesos da máquina: %1$s</string>
+    <string name="stack_none">livres</string>
+    <string name="stack_lb">placas de %1$d lb</string>
+    <string name="stack_pin">Pino %1$s · %2$s lb</string>
+    <string name="end_all_done_q">Todas as séries feitas! Terminar o treino?</string>
+    <string name="end_all_done_text">Termina para o guardar e ver como correu.</string>
+    <string name="not_yet">Ainda não</string>
+    <string name="go_back_q">Ainda há séries por fazer</string>
+    <string name="go_back_text">%1$d séries ainda não estão marcadas, a começar por %2$s. Voltar a elas?</string>
+    <string name="go_back">Voltar</string>
+    <string name="slice_set">série %1$d de %2$d</string>
+    <string name="slice_warm">aquecimento %1$d de %2$d</string>
+    <string name="slice_not_done">não feita</string>
+    <string name="slice_hint">Toca numa cor para ver que exercício é.</string>
+    <string name="med_mandatory">Obrigatório</string>
+    <string name="med_mandatory_on">Falhar conta para a série de dias, a caixa de comprimidos e o teu animal.</string>
+    <string name="med_mandatory_off">Opcional (como um suplemento): um lembrete silencioso, nunca conta como falhado.</string>
+    <string name="watch_test">Enviar um teste para o relógio daqui a 10 s</string>
+    <string name="watch_test_title">⌚ Teste do CavyLife</string>
+    <string name="watch_test_text">Se isto vibrar no relógio, está a funcionar.</string>
+    <string name="watch_test_sent">Bloqueia o telemóvel já: muitas apps de relógio só passam notificações com o ecrã desligado. Não chegou nada? Na app do relógio (Mi Fitness, Zepp, Notify, Galaxy Wearable…) liga as notificações do CavyLife, e liga acima o que queres receber no relógio.</string>
+    <string name="watch_test_app">As notificações do CavyLife estão desligadas neste telemóvel.</string>
+    <string name="watch_test_channel">As notificações \"Para o relógio\" estão desligadas nas definições do Android.</string>
+    <string name="open_settings">Abrir definições</string>
+    <string name="tm_hint_preview">A VER · B GUARDAR · C VOLTAR</string>
+    <string name="hr_title">Coração e stress</string>
+    <string name="hr_rest">Em repouso %1$d bpm</string>
+    <string name="hr_stress_is">Stress: %1$s</string>
+    <string name="hr_at">Última leitura às %1$s</string>
+    <string name="hr_none">A app do relógio (Notify for Mi Band, Mi Fitness, Zepp…) escreve os batimentos no Health Connect. Deixa o CavyLife lê-los e aparecem aqui.</string>
+    <string name="hr_connect">Permitir no Health Connect</string>
+    <string name="hr_day">Dia</string>
+    <string name="hr_no_day">Sem batimentos neste dia.</string>
+    <string name="hr_day_line">Repouso %1$d · média %2$d · máximo %3$d bpm</string>
+    <string name="hr_from_hrv">pela tua VFC</string>
+    <string name="hr_from_hr">estimado pelos batimentos</string>
+    <string name="hr_month">Mês</string>
+    <string name="hr_month_note">O número é o batimento em repouso. Toca num dia para ver a linha.</string>
+    <string name="hr_about">Como funciona</string>
+    <string name="hr_about_text">Os batimentos vêm do relógio através do Health Connect, em médias de meia hora. O stress é uma estimativa, não uma medição médica: com a VFC do relógio, abaixo do teu normal quer dizer mais stress; sem ela, batimentos bem acima do teu normal acordado (as tuas últimas 2 semanas) quando não estás a treinar nem a dormir contam como stress. Caminhar ou subir escadas também pode parecer stress.</string>
+    <string-array name="hr_levels"><item>Calmo</item><item>Algum stress</item><item>Muito stress</item></string-array>
+    <string name="drinks_n">%1$d bebidas · %2$d ml</string>
+    <string name="wp_rec_was">(antes: %1$s)</string>
+    <string name="wp_rec_first">(primeira vez)</string>
+    <string name="hr_waiting">Ainda sem leituras novas hoje. A última: %1$s às %2$s, %3$d bpm. A app do relógio envia leituras novas para o Health Connect quando sincroniza.</string>
+    <string name="hr_sync">Verificar agora</string>
+    <string name="comp_share_label">Ler números do corpo</string>
+    <string name="comp_title">Composição corporal</string>
+    <string name="comp_reading">A ler a imagem…</string>
+    <string name="comp_none_read">Não encontrei números nesta imagem. Podes escrevê-los em baixo.</string>
+    <string name="comp_check">Li %1$d valores. Confirma-os com a imagem antes de guardar.</string>
+    <string name="comp_empty">Partilha uma captura da app da balança (Renpho…) com a CavyLife, escolhe uma aqui, ou permite a gordura corporal no Health Connect.</string>
+    <string name="comp_used">Usado nas tuas calorias (Katch-McArdle), proteína, objetivo de água e forma do teu cavy.</string>
+    <string name="comp_info" formatted="false">As balanças inteligentes estimam isto com uma pequena corrente pelos pés (bioimpedância). A gordura corporal pode diferir 3–5 pontos de um DEXA e muda com a água, a comida e o exercício, por isso confia mais na tendência do que numa leitura: pesa-te sempre à mesma hora, de preferência de manhã depois da casa de banho, antes de comer ou beber.\n\nCalorias: com a massa magra, a energia em repouso = 370 + 21,6 × kg de massa magra (Katch-McArdle), mais certa do que fórmulas de altura e idade para pessoas musculadas ou muito magras. A proteína e a água seguem o peso que terias com 20 % de gordura, quando tens mais. Os teus próprios objetivos de kcal e água em Eu continuam a valer.\n\nGordura saudável (adultos 20–39, Gallagher et al. 2000): homens 8–19 %, mulheres 21–32 %, um pouco mais depois dos 40. Gordura visceral 1–9 é saudável nas balanças Renpho e Tanita. Valores com mais de 60 dias não são usados.</string>
+    <string name="comp_read">Ler captura</string>
+    <string name="comp_type">Escrever</string>
+    <string name="comp_healthy">Saudável: %1$s</string>
+    <string-array name="comp_names">
+        <item>Gordura corporal (%)</item>
+        <item>Massa muscular (kg)</item>
+        <item>Massa magra, sem gordura (kg)</item>
+        <item>Músculo esquelético (%)</item>
+        <item>Gordura subcutânea (%)</item>
+        <item>Gordura visceral (nível)</item>
+        <item>Água corporal (%)</item>
+        <item>Massa óssea (kg)</item>
+        <item>Proteína (%)</item>
+        <item>TMB (kcal)</item>
+        <item>Idade metabólica</item>
+    </string-array>
+    <string name="ket_title">Cetonas no sangue</string>
+    <string name="ket_log">Registar</string>
+    <string name="ket_yours">A tua cetose começa por volta das %1$s h de jejum (de %2$d jejuns).</string>
+    <string name="ket_none">Com um medidor de cetonas de picada no dedo, regista uma ou duas leituras nos teus jejuns (por exemplo às 14, 18 e 22 h). A CavyLife aprende a que hora TU entras em cetose.</string>
+    <string name="ket_into">%1$d h de jejum</string>
+    <string name="ket_info">0,5 mmol/L ou mais é cetose leve, 1,5–3 é profunda. Acima de 3 sem diabetes é invulgar num jejum normal; com diabetes pode ser perigoso: segue o teu plano da diabetes.</string>
+    <string name="extip_hr_up">O teu ritmo cardíaco em repouso está mais alto há 3 dias: podes estar cansado, stressado ou a ficar doente. Um dia leve ou de descanso ajuda.</string>
+    <string name="hr_rest_up">Ritmo em repouso %1$d bpm acima há 3 dias: vai com calma hoje.</string>
+    <string name="fd_protein_meal">A proteína funciona melhor repartida: cerca de %1$d g em cada uma de 4 refeições.</string>
+    <string name="meas_whtr">Cintura/altura %1$s</string>
+    <string name="meas_whtr_ok">saudável (abaixo de 0,5)</string>
+    <string name="meas_whtr_up">acima do saudável: objetivo abaixo de 0,5</string>
+    <string name="meas_whtr_high">alto: objetivo abaixo de 0,5</string>
+    <string name="wd_title">A app do relógio pode parar à noite</string>
+    <string name="wd_why">Quando a poupança de bateria do telemóvel fecha a app do relógio, as notificações deixam de chegar ao relógio e o ritmo cardíaco deixa de entrar. Resolve uma vez:</string>
+    <string name="wd_listener">%1$s não consegue ler notificações: liga o acesso às notificações.</string>
+    <string name="wd_battery">%1$s pode ser fechada pela poupança de bateria: abre, Bateria, escolhe Sem restrições (na Xiaomi liga também o Arranque automático).</string>
+    <string name="wd_ok">Consegue ler notificações e funcionar a noite toda.</string>
+    <string name="hr_source">Ritmo cardíaco mais recente no Health Connect: %1$s, de %2$s.</string>
+    <string name="hr_source_old">Nada novo de %1$s há mais de 3 horas: o telemóvel provavelmente fechou-a. Abre-a e põe a Bateria em Sem restrições.</string>
+    <string name="rd_title">Prontidão</string>
+    <string name="rd_sleep">sono %1$d</string>
+    <string name="rd_rest">coração em repouso %1$d</string>
+    <string name="rd_hrv">VFC %1$d</string>
+    <string name="wr_title">A tua semana</string>
+    <string name="wr_fasts">Jejuns: %1$d (%2$d chegaram ao objetivo)</string>
+    <string name="wr_avg_h">%1$s h em média</string>
+    <string name="wr_workouts">Treinos: %1$d, %2$d min</string>
+    <string name="wr_weight">Peso: %1$s kg face à semana anterior</string>
+    <string name="wr_fat_lean">Gordura %1$s kg, massa magra %2$s kg</string>
+    <string name="wr_sleep">Sono: %1$s por noite</string>
+    <string name="wr_rest">Ritmo em repouso: %1$d bpm</string>
+    <string name="nt_weekly">Relatório da semana (domingo à noite)</string>
+    <string name="comp_fat_lean">Desde %3$s: gordura %1$s kg, massa magra %2$s kg</string>
+    <string name="comp_fat_kg">Gordura (kg)</string>
+    <string name="comp_lean_kg">Massa magra, sem gordura (kg)</string>
+    <string-array name="rd_levels">
+        <item>baixa</item>
+        <item>OK</item>
+        <item>boa</item>
+    </string-array>
+    <string-array name="rd_advice">
+        <item>Vai com calma hoje: treino leve ou descanso, e um jejum mais curto está bem.</item>
+        <item>Um dia normal: treina como planeado, mantém o jejum planeado.</item>
+        <item>Bem recuperado: bom dia para um treino forte ou um jejum mais longo.</item>
+    </string-array>
+    <string name="forecast_wrong_way">A este ritmo estás a afastar-te dos %1$s kg. Marca uma das hipóteses em baixo para ver o que mudaria isso.</string>
+    <string name="fd_online_looking">A procurar mais produtos online…</string>
+    <string name="fd_online_head">Mais produtos online (Open Food Facts)</string>
+    <string name="fd_online_off">Sem internet: só a lista da app</string>
+    <string name="fd_src_recipe">Estimativa a partir de uma receita típica (ingredientes das tabelas CIQUAL e USDA).</string>
+    <string name="fd_src_off">Do rótulo, via Open Food Facts.</string>
+    <string name="lic_ciqual">Pratos e ingredientes portugueses: tabela de composição dos alimentos Ciqual 2020 (ANSES).</string>
+    <string name="comp_saved">Guardado: %1$d valores.</string>
+    <string name="comp_read_failed">Não foi possível ler a imagem. Da primeira vez, o telemóvel pode ainda estar a descarregar o leitor de texto: tenta daqui a um minuto (com internet), ou escreve os números em baixo.</string>
+    <string name="comp_last">Última pesagem: %1$s</string>
+    <string name="comp_bmi">IMC</string>
+    <string name="comp_progress">Ver a evolução de cada valor</string>
+    <string name="comp_fat_lean_title">Gordura e massa magra</string>
+    <string name="comp_need_two">São precisas duas pesagens com gordura corporal para as linhas.</string>
+    <string name="comp_since">desde %1$s</string>
+    <string name="comp_history">Todas as pesagens</string>
+    <string name="comp_n_values">%1$d valores</string>
+    <string-array name="comp_sources"><item>Captura da balança</item><item>Health Connect</item><item>Escrito à mão</item></string-array>
+    <string name="comp_see_all">Ver tudo e a evolução</string>
+    <string name="hr_none_in_hc">O Health Connect não tem ritmo cardíaco dos últimos 3 dias, por isso a CavyLife não tem nada para ler. A app do relógio tem de o escrever lá: no Notify for Mi Band, Definições > Health Connect (ou Mi Fitness / Zepp > Health Connect), liga o ritmo cardíaco.</string>
+    <string name="hr_open_hc">Abrir o Health Connect</string>
+    <string name="hr_checking">A verificar…</string>
+    <string name="hr_checked_at">verificado às %1$s</string>
+    <string-array name="hr_event_kinds"><item>Treino</item><item>Sono</item><item>Jejum</item></string-array>
+    <string name="dial_fast_done">Jejum até agora</string>
+    <string name="dial_fast_to_go">Ainda falta para o objetivo</string>
+    <string name="dial_fast_past">O teu último jejum</string>
+    <string name="dial_window">Janela para comer</string>
+    <string name="dial_sleep">Sono da última noite</string>
+    <string name="fast_started_at">Jejum começou %1$s</string>
+    <string name="plate_meal_none">Ainda não registaste nada nesta refeição.</string>
+    <string name="meal_ends_fast">Guardar esta refeição termina o jejum.</string>
+    <string name="meal_total_kcal">Total: %1$d kcal</string>
+    <string name="nt_watch_hours">O relógio só recebe avisos entre as %1$s e as %2$s (as horas dos lembretes em Notificações); fora delas não é enviado nada.</string>
+    <string name="weight_deleted">Peso apagado (%1$s kg)</string>
+    <string name="lv_swap">Já tens este: %1$s. Escolhe outro de graça:</string>
+    <string name="lv_swapped">Escolhido em vez dele: %1$s</string>
+    <string name="es_screen_on">Manter o ecrã ligado durante o treino</string>
+    <string name="fd_ml">Mililitros</string>
+    <string name="rh_title">Leitura</string>
+    <string name="rh_pages_today">páginas hoje</string>
+    <string name="rh_streak">Dias seguidos: %1$d</string>
+    <string name="rh_today">%1$d de %2$d páginas hoje</string>
+    <string name="rh_log_short">Páginas</string>
+    <string name="rh_log">O que leste?</string>
+    <string name="rh_page">página %1$d</string>
+    <string name="rh_page_of">página %1$d de %2$d</string>
+    <string name="rh_when">Quando leste?</string>
+    <string name="rh_new_book">Novo livro</string>
+    <string name="rh_edit_book">Editar livro</string>
+    <string name="rh_by_pages">Páginas lidas</string>
+    <string name="rh_by_page">Página onde estou</string>
+    <string name="rh_too_far">Este livro tem %1$d páginas</string>
+    <string name="rh_book_title">Título</string>
+    <string name="rh_author">Autor (opcional)</string>
+    <string name="rh_total">Páginas do livro (opcional)</string>
+    <string name="rh_start">Página onde ias ao adicionar (opcional)</string>
+    <string name="rh_bad_pages">A página onde vais tem de ser menor que o total do livro.</string>
+    <string name="rh_finished">Terminado</string>
+    <string name="rh_finished_on">Terminado a %1$s</string>
+    <string name="rh_delete_text">Apagar este livro? Os dias em que leste ficam no registo.</string>
+    <string name="rh_books">Livros</string>
+    <string name="rh_none">Adiciona o livro que estás a ler.</string>
+    <string name="rh_graph">Páginas por dia</string>
+    <string name="rh_most">Máximo num dia: %1$d páginas</string>
+    <string name="rh_goal">Objetivo diário (páginas)</string>
+    <plurals name="rh_n_pages"><item quantity="one">%1$d página</item><item quantity="many">%1$d de páginas</item><item quantity="other">%1$d páginas</item></plurals>
+    <string name="rh_more">Mostrar mais</string>
+    <string name="nt_reading">Lembrete de leitura</string>
+    <string name="nt_hints">Avisos com ideias e sugestões</string>
+    <string name="n_read_title">📖 Hora de ler?</string>
+    <string name="n_read_text">Páginas que faltam para o objetivo de hoje: %1$d</string>
+    <string name="cr_title">Desejos</string>
+    <string name="cr_sweet">Doce</string>
+    <string name="cr_salty">Salgado</string>
+    <string name="cr_ask">Comeste, ou passou?</string>
+    <string name="cr_ate">Comi</string>
+    <string name="cr_passed">Passou</string>
+    <string name="cr_counts">comi %1$d, passou %2$d</string>
+    <string name="cr_7">Últimos 7 dias</string>
+    <string name="cr_30">Últimos 30 dias</string>
+    <string name="cr_hour">A maioria aparece entre as %1$s e as %2$s.</string>
+    <string name="cr_note">Toca quando te apetecer doce ou salgado. Com alguns registos vês a que horas acontece mais. Isto não soma calorias: regista o que comeste em Comida.</string>
+    <string name="hi_try">Experimenta</string>
+    <string name="hi_advice">Uma sugestão para ti</string>
+    <string name="hi_go">Abrir</string>
+    <string name="hi_go_try">Experimentar</string>
+    <string name="hi_never">Não mostrar mais</string>
+    <string name="hi_reading_t">Regista a tua leitura</string>
+    <string name="hi_reading">Adiciona um livro, regista as páginas que lês e segue um objetivo diário. Ao abrir, o módulo Leitura fica ligado.</string>
+    <string name="hi_cravings_t">Doce ou salgado?</string>
+    <string name="hi_cravings">Regista um desejo com dois toques e vê a que horas do dia aparecem.</string>
+    <string name="hi_food_t">Regista o que comes</string>
+    <string name="hi_food">Responde a algumas perguntas e recebe calorias e proteína diárias para o teu objetivo.</string>
+    <string name="hi_scan_t">Lê um código de barras</string>
+    <string name="hi_scan">Em Comida, toca em Adicionar alimento e depois no ícone do código de barras para registar um produto.</string>
+    <string name="hi_mealplan_t">Planeia as refeições da semana</string>
+    <string name="hi_mealplan">O separador Comida planeia as refeições e faz a lista de compras.</string>
+    <string name="hi_recipes_t">Guarda uma refeição que repetes</string>
+    <string name="hi_recipes">Toca nos três pontos de uma refeição e guarda-a como receita. Da próxima vez é só um toque.</string>
+    <string name="hi_maker_t">Recebe um treino feito para ti</string>
+    <string name="hi_maker">Escolhe o tempo e o equipamento e a app monta o treino.</string>
+    <string name="hi_routines_t">Guarda um treino como rotina</string>
+    <string name="hi_routines">Treinas com frequência. Guarda um treino como rotina e começa-o com um toque.</string>
+    <string name="hi_stairs_t">Conta as tuas escadas</string>
+    <string name="hi_stairs">Regista os andares que sobes e vê que monumento já alcançaste.</string>
+    <string name="hi_games_t">Joga um mini jogo</string>
+    <string name="hi_games">O teu porquinho tem jogos pequenos e podes ganhar até 10 cenouras por dia.</string>
+    <string name="hi_wardrobe_t">Tens cenouras para gastar</string>
+    <string name="hi_wardrobe">Compra a primeira roupa do teu porquinho no guarda-roupa.</string>
+    <string name="hi_measures_t">Mede a tua cintura</string>
+    <string name="hi_measures">As medidas em Progresso mostram mudanças que a balança não mostra.</string>
+    <string name="hi_health_t">Liga o teu relógio</string>
+    <string name="hi_health">Com o Health Connect, os passos, o sono e os treinos entram sozinhos.</string>
+    <string name="hi_heart_t">Vê a tua frequência cardíaca</string>
+    <string name="hi_heart">Liga o módulo Coração e stress para veres o teu dia com os dados do relógio.</string>
+    <string name="hi_dial_t">Experimenta o relógio de 24 horas</string>
+    <string name="hi_dial">O Início pode mostrar o jejum num relógio com refeições, água e treinos.</string>
+    <string name="hi_backup_t">Protege os teus dados</string>
+    <string name="hi_backup">A cópia automática está desligada. Escolhe uma pasta ou o Google Drive para não perderes o histórico.</string>
+    <string name="hi_water_t">Tens bebido menos água</string>
+    <string name="hi_water">Nos últimos 3 dias ficaste bem abaixo do objetivo de água. Deixa um copo à vista, ou vê se o objetivo te serve.</string>
+    <string name="hi_weigh_t">E se te pesasses?</string>
+    <string name="hi_weigh">O teu último peso tem mais de 2 semanas. Um novo mantém a previsão certa.</string>
+    <string name="hi_move_t">Um treino curto hoje?</string>
+    <string name="hi_move">O teu último treino foi há mais de 5 dias. Até 15 minutos contam.</string>
+    <string name="hi_protein_t">Um pouco mais de proteína</string>
+    <string name="hi_protein">Nos teus últimos 3 dias registados ficaste bem abaixo da proteína. Ovos, iogurte, atum e feijão ajudam.</string>
+    <string name="hi_sweets_t">Uma troca para os doces</string>
+    <string name="hi_sweets">Registaste 4 ou mais doces esta semana. Fruta com iogurte ou um quadrado de chocolate negro podem chegar.</string>
+    <string name="hi_readmore_t">O teu livro está à espera</string>
+    <string name="hi_readmore">Há 3 dias que não registas páginas. Experimenta 5 páginas antes de dormir.</string>
+    <string-array name="rn_1_84">
+        <item>Novo módulo Leitura (Eu > Módulos): livros, páginas por dia, objetivo, lembrete, cenouras e XP</item>
+        <item>As bebidas na Comida passam a estar em ml</item>
+        <item>Mais de 50 novos doces e salgados, com botões Doces e Salgados ao adicionar alimentos</item>
+        <item>Cartão Desejos no Início: regista quando te apetece doce ou salgado e vê quando acontece mais</item>
+        <item>Avisos com ideias e sugestões, no máximo um por dia (desliga em Eu > Notificações)</item>
+        <item>Corrigido: o módulo Coração aparecia como Casa de banho em Eu > Módulos</item>
+    </string-array>
+    <string name="sh_title">Compras</string>
+    <string name="sh_none_short">Nada para comprar</string>
+    <string name="sh_any">Qualquer loja</string>
+    <string name="sh_new_store">Adicionar loja</string>
+    <string name="sh_add">Adicionar produtos</string>
+    <string name="sh_start">Começar compras</string>
+    <string name="sh_where">Onde vais às compras?</string>
+    <string name="sh_other_store">Outra loja</string>
+    <string name="sh_usual">Do costume (%1$d)</string>
+    <string name="sh_from_plan">Do plano de refeições</string>
+    <string name="sh_added_n">%1$d adicionados</string>
+    <string name="sh_clear">Limpar a lista</string>
+    <string name="sh_total">Total</string>
+    <string name="sh_over">Mais %1$s do que tens disponível</string>
+    <string name="sh_ps_left">%1$s no PocketSafe: sobram %2$s</string>
+    <string name="sh_ps_after">%1$s: sobram %2$s de %3$s</string>
+    <string name="sh_ps_at">Valor de %1$s</string>
+    <string name="sh_ps_pick">Comparar com um orçamento do PocketSafe</string>
+    <string name="sh_ps_off">O PocketSafe ainda não partilha nenhum orçamento. No PocketSafe, abre as Definições, depois Partilhar com o CavyLife, e escolhe os orçamentos.</string>
+    <string name="sh_ps_open">Abrir o PocketSafe</string>
+    <string name="sh_ps_none">Não comparar</string>
+    <string name="sh_empty">A tua lista está vazia. Adiciona o que precisas e, se quiseres, escolhe a loja de cada produto.</string>
+    <string name="sh_empty_store">Nada para comprar nesta loja.</string>
+    <string name="sh_cart">No carrinho (%1$d)</string>
+    <string name="sh_finish">Terminar compras</string>
+    <string name="sh_past">Compras anteriores</string>
+    <string name="sh_qty">Quantidade</string>
+    <string name="sh_less">Menos</string>
+    <string name="sh_more">Mais</string>
+    <string name="sh_price">Preço por %1$s</string>
+    <string name="sh_note">Nota</string>
+    <string name="sh_store">Loja</string>
+    <string name="sh_section">Secção</string>
+    <string name="sh_remove">Tirar da lista</string>
+    <string name="sh_search">Procura ou escreve</string>
+    <string name="sh_clear_search">Limpar a pesquisa</string>
+    <string name="sh_again">Do costume</string>
+    <string name="sh_basics">Básicos</string>
+    <string name="sh_add_typed">Adicionar “%1$s”</string>
+    <string name="sh_store_note">Primeiro os produtos que se sabe que há no %1$s. Os outros podem não existir lá.</string>
+    <string name="sh_menu">Mais opções</string>
+    <string name="sh_unpriced">%1$d sem preço</string>
+    <string name="sh_add_price">+ preço</string>
+    <string name="sh_price_any">O preço, em qualquer loja. Escolhe primeiro uma loja para o guardar só para ela.</string>
+    <string name="sh_price_at">Em: %1$s</string>
+    <string name="sh_not_now">Agora não</string>
+    <string name="sh_open_data">dados abertos</string>
+    <string name="sh_cheaper">Mais barato: %1$s, %2$s</string>
+    <string name="sh_fav">Favorito</string>
+    <string name="sh_unknown_code">Código desconhecido: o que é?</string>
+    <string name="sh_tip_title">Antes das compras</string>
+    <string name="sh_tip_over">Esta lista passa em %1$s o que tens disponível no PocketSafe.</string>
+    <string name="sh_tip_over_drop">Esta lista passa em %1$s o que tens disponível no PocketSafe. Podes deixar para outro dia: %2$s.</string>
+    <string name="sh_tip_sweets_lose">Há %1$d doces e snacks na lista. O que há em casa acaba por se comer, e isso pode dificultar a perda de peso. Troca um ou dois por fruta, iogurte natural ou frutos secos sem sal.</string>
+    <string name="sh_tip_sweets">Há %1$d doces e snacks na lista. Talvez possas trocar um ou dois por fruta, iogurte natural ou frutos secos sem sal.</string>
+    <string name="sh_tip_drinks">O álcool e os refrigerantes da lista somam cerca de %1$d kcal, %2$d%% do objetivo de um dia. Água, chá ou versões sem açúcar quase não têm calorias.</string>
+    <string name="sh_tip_noveg">Ainda não há fruta nem legumes na lista.</string>
+    <string name="sh_tip_noprotein">Ainda não há proteína na lista: ovos, peixe, frango, iogurte ou feijão ajudavam a chegar ao objetivo diário.</string>
+    <string name="sh_tip_money">Estas compras vão em %1$s; as tuas costumam andar pelos %2$s.</string>
+    <string name="sh_tip_forgot">Costumas comprar e não está na lista: %1$s.</string>
+    <string name="hi_shopping_t">A tua lista de compras</string>
+    <string name="hi_shopping">Faz uma lista por loja, com milhares de produtos dos supermercados portugueses. Lembra-se do que costumas comprar e de quanto pagaste.</string>
+    <plurals name="sh_left"><item quantity="one">%d produto para comprar</item><item quantity="other">%d produtos para comprar</item></plurals>
+    <plurals name="sh_items"><item quantity="one">%d produto</item><item quantity="other">%d produtos</item></plurals>
+    <plurals name="sh_no_price"><item quantity="one">%d produto sem preço não está contado</item><item quantity="other">%d produtos sem preço não estão contados</item></plurals>
+    <plurals name="sh_clear_q"><item quantity="one">Tirar %d produto da lista?</item><item quantity="other">Tirar %d produtos da lista?</item></plurals>
+    <string-array name="shop_units"><item>un.</item><item>emb.</item><item>kg</item><item>g</item><item>L</item><item>ml</item></string-array>
+    <string-array name="shop_aisles"><item>Fruta</item><item>Legumes</item><item>Pão, arroz e massa</item><item>Carne</item><item>Peixe e marisco</item><item>Ovos</item><item>Laticínios</item><item>Leguminosas</item><item>Frutos secos e sementes</item><item>Azeite e gorduras</item><item>Temperos e molhos</item><item>Doces</item><item>Snacks e refeições prontas</item><item>Bebidas</item><item>Bebé</item><item>Higiene</item><item>Farmácia</item><item>Limpeza</item><item>Papel e película</item><item>Animais</item><item>Casa</item><item>Outros</item></string-array>
+    <string-array name="rn_1_85"><item>Novo módulo Compras: uma lista com a loja de cada produto, por secções, com quantidades, preços e notas. Está no Início e no separador Comida.</item><item>Continente, Pingo Doce, Lidl, Mercadona, Auchan, Aldi, Intermarché, Minipreço, ou qualquer loja que juntes. Na pesquisa, os produtos dessa loja vêm primeiro.</item><item>Mais do dobro dos alimentos: cerca de 14 000, com muitos mais doces, bolachas, chocolates e snacks. As Compras também têm limpeza, higiene, bebé, animais e casa.</item><item>Produtos do costume, leitor de códigos de barras, partilha, e juntar o que falta para o plano de refeições. O que compras aparece primeiro quando registas comida.</item><item>Dicas ao começar as compras: muitos doces, falta de legumes, refrigerantes e álcool, gastar mais do que o costume, ou algo esquecido.</item><item>Se usas o PocketSafe, compara o total com um dos teus orçamentos (precisa do PocketSafe 0.23 ou mais recente).</item><item>Corrigido: muitos produtos Pingo Doce apareciam nos Doces por engano.</item></string-array>
+    <string name="tab_habits">Hábitos</string>
+    <string name="hb_today">Hábitos de hoje</string>
+    <string name="hb_none_short">Ainda não há hábitos</string>
+    <string name="hb_empty">Escolhe um hábito para começar. Um ou dois são mais fáceis de manter do que dez.</string>
+    <string name="hb_nothing_today">Nada para hoje.</string>
+    <string name="hb_not_today">Hoje não</string>
+    <string name="hb_all_done">Tudo feito por hoje 🥕</string>
+    <string name="hb_new">Novo hábito</string>
+    <string name="hb_own">Criar o meu</string>
+    <string name="hb_edit">Editar</string>
+    <string name="hb_name">Nome</string>
+    <string name="hb_done">Feito</string>
+    <string name="hb_missed">Por fazer</string>
+    <string name="hb_day_off">Dia de folga</string>
+    <string name="hb_take_off">Folga hoje (doença, férias)</string>
+    <string name="hb_undo_off">Anular a folga</string>
+    <string name="hb_this_week">%1$d de %2$d esta semana</string>
+    <string name="hb_done_not">Feito ou não</string>
+    <string name="hb_number">Um número</string>
+    <string name="hb_times">Vezes por semana</string>
+    <string name="hb_goal">Objetivo</string>
+    <string name="hb_unit">Unidade</string>
+    <string name="hb_remind">Lembrete</string>
+    <string name="hb_strength">Força do hábito</string>
+    <string name="hb_strength_note">Cresce cada vez que o fazes. Falhar um dia quase não muda nada.</string>
+    <string name="hb_run">Seguidos: %1$s. Melhor: %2$s.</string>
+    <string name="hb_last_weeks">Últimas 5 semanas</string>
+    <string name="hb_tap_day">Toca num dia: feito, folga, por fazer.</string>
+    <string name="hb_delete_q">Apagar este hábito? As cenouras que deu ficam contigo.</string>
+    <string name="hb_try">Experimenta</string>
+    <string name="hb_games">Mini jogos</string>
+    <string name="hb_wardrobe">Guarda-roupa</string>
+    <string name="hb_mind">Mente</string>
+    <string name="hb_breath">Respiração</string>
+    <string name="hb_med">Meditação</string>
+    <string name="hb_mood">Humor</string>
+    <string name="hb_thanks">3 coisas boas</string>
+    <string name="hb_min">min</string>
+    <string name="hb_breath_note">Respira com o círculo. Para se sentires tonturas.</string>
+    <string name="hb_med_note">Senta-te à vontade e segue a respiração. Um som avisa quando acabar.</string>
+    <string name="hb_focus_note">Faz uma só coisa até o tempo acabar e depois faz uma pausa. Continua a contar se saíres desta página.</string>
+    <string name="hb_start">Começar</string>
+    <string name="hb_stop_timer">Parar</string>
+    <string name="hb_break">Pausa de %1$d min</string>
+    <string name="hb_break_now">Hora da pausa</string>
+    <string name="hb_mood_q">Como te sentes agora?</string>
+    <string name="hb_why">Porquê? (opcional)</string>
+    <string name="hb_thanks_q">Três coisas boas de hoje, grandes ou pequenas.</string>
+    <string name="hb_quit">Deixar ou reduzir</string>
+    <string name="hb_quit_none">Tabaco, álcool, doces, café, redes sociais… Conta os dias e o dinheiro poupado.</string>
+    <string name="hb_stop">Deixar</string>
+    <string name="hb_cut">Reduzir</string>
+    <string name="hb_limit">No máximo, por dia</string>
+    <string name="hb_usual">Quantos por dia antes</string>
+    <string name="hb_price">Preço de cada um</string>
+    <string name="hb_limit_today">%1$d de %2$d hoje</string>
+    <string name="hb_best">Melhor: %1$d</string>
+    <string name="hb_saved">%1$s poupados</string>
+    <string name="hb_slip">Recaí</string>
+    <string name="hb_slip_text">Acontece a quase toda a gente. Os dias recomeçam agora; o teu melhor resultado e a poupança ficam.</string>
+    <string name="hb_slip_ok">Recomeçar</string>
+    <string name="hb_one_more">+ 1</string>
+    <string name="hb_focus">Foco</string>
+    <string name="hb_focus_hint">25 minutos numa só coisa, depois 5 de pausa.</string>
+    <string name="hb_focus_today">%1$d min de foco hoje</string>
+    <string name="hb_focus_open">Temporizador de foco</string>
+    <string name="hb_evening">Noite sem telemóvel</string>
+    <string name="n_habit">Está na hora deste hábito</string>
+    <string name="n_timer">O tempo acabou</string>
+    <string name="n_timer_focus">Bom trabalho. Faz uma pausa curta.</string>
+    <string name="n_timer_break">A pausa acabou.</string>
+    <string name="n_timer_calm">Fica mais um momento antes de te levantares.</string>
+    <string name="hi_habits_t">Os teus hábitos</string>
+    <string name="hi_habits">O novo separador Hábitos ajuda-te com tudo o que queres fazer com frequência, com cerca de 40 ideias prontas. O exercício também está lá.</string>
+    <string name="hi_breath_t">Um minuto para respirar</string>
+    <string name="hi_breath">Segue o círculo durante um minuto quando o dia estiver pesado.</string>
+    <plurals name="hb_days"><item quantity="one">%d dia</item><item quantity="other">%d dias</item></plurals>
+    <plurals name="hb_weeks"><item quantity="one">%d semana</item><item quantity="other">%d semanas</item></plurals>
+    <plurals name="hb_free"><item quantity="one">%d dia sem</item><item quantity="other">%d dias sem</item></plurals>
+    <plurals name="hb_within"><item quantity="one">%d dia dentro do limite</item><item quantity="other">%d dias dentro do limite</item></plurals>
+    <plurals name="hb_workouts"><item quantity="one">%d treino esta semana</item><item quantity="other">%d treinos esta semana</item></plurals>
+    <string-array name="hb_quits"><item>🚬|Tabaco</item><item>🍷|Álcool</item><item>🍬|Doces</item><item>☕|Café</item><item>📱|Redes sociais</item></string-array>
+    <string-array name="hb_moods"><item>Mal</item><item>Em baixo</item><item>Normal</item><item>Bem</item><item>Ótimo</item></string-array>
+    <string-array name="hb_breaths"><item>Calma: 4 a inspirar, 6 a expirar</item><item>Quadrada: 4 a inspirar, 4 parado, 4 a expirar, 4 parado</item><item>Dormir: 4 a inspirar, 7 parado, 8 a expirar</item></string-array>
+    <string-array name="hb_breath_steps"><item>Inspira</item><item>Segura</item><item>Expira</item><item>Segura</item></string-array>
+    <string-array name="hb_ideas"><item>\#Saúde</item><item>💧|Copo de água ao acordar|0|</item><item>🥦|Legumes ao almoço e ao jantar|0|</item><item>🍎|Comer fruta|2|peças</item><item>🦷|Escovar os dentes|2|vezes</item><item>🧵|Usar fio dentário|0|</item><item>☀️|Pôr protetor solar|0|</item><item>🛏️|Deitar cedo|0|</item><item>🌤️|Apanhar sol de manhã|10|min</item><item>🍽️|Comer devagar|0|</item><item>\#Movimento</item><item>🚶|Caminhar|20|min</item><item>🤸|Alongar|10|min</item><item>💪|Flexões|20|vezes</item><item>🪜|Ir pelas escadas|0|</item><item>🧍|Levantar da cadeira de hora a hora|0|</item><item>🚲|Andar de bicicleta|0|</item><item>\#Mente</item><item>🧘|Meditar|0|</item><item>🌬️|Respirar com calma|0|</item><item>📖|Ler|20|min</item><item>✍️|Escrever no diário|0|</item><item>🌼|Três coisas boas|0|</item><item>🌳|Estar ao ar livre|30|min</item><item>🎵|Ouvir música com atenção|0|</item><item>\#Casa</item><item>🛌|Fazer a cama|0|</item><item>🧹|Arrumar|10|min</item><item>🍲|Cozinhar em casa|0|</item><item>🥪|Preparar o almoço de amanhã|0|</item><item>🌱|Regar as plantas|0|</item><item>🗑️|Levar o lixo e a reciclagem|0|</item><item>\#Pessoas</item><item>📞|Ligar à família ou a um amigo|0|</item><item>🤗|Dar um abraço|0|</item><item>💌|Dizer obrigado a alguém|0|</item><item>🐾|Brincar com o animal de estimação|0|</item><item>\#Aprender e trabalhar</item><item>🗣️|Praticar uma língua|15|min</item><item>🎸|Tocar um instrumento|0|</item><item>🧠|Aprender algo novo|0|</item><item>📝|Planear o dia|0|</item><item>📥|Tratar do correio|0|</item><item>\#Dinheiro e ecrã</item><item>💶|Apontar as despesas|0|</item><item>🐷|Pôr dinheiro de lado|0|</item><item>📵|Noite sem telemóvel|0|</item><item>📱|Sem telemóvel à mesa|0|</item></string-array>
+    <string-array name="rn_1_92"><item>Tudo segue agora a língua que escolhes, também o que foi guardado na outra: nomes na lista de compras, compras anteriores e hábitos sugeridos</item><item>Quase todos os cerca de 16 000 produtos embalados têm o nome em português e em inglês. O nome da embalagem fica por baixo, em letras pequenas, para o encontrares na prateleira</item><item>Os passos dos exercícios também estão em português, com um botão para ver o original em inglês</item><item>Estas traduções foram feitas por computador: se alguma soar mal, diz-nos em Eu &gt; Feedback</item><item>As datas, o dinheiro e as casas decimais também seguem a língua da app</item><item>Leitura: o botão \"+ Páginas\" só aparece quando estás a ler um livro. Sem livro, pedia um livro novo, que já tem o seu botão</item></string-array>
+    <string-array name="rn_1_91"><item>Compras: o valor no fundo já não passa a 0 € quando pões no carrinho ou adicionas algo sem preço. Conta sempre a lista toda</item><item>Um novo \"i\" ao lado explica o que o valor conta e porque pode não ser exato</item></string-array>
+    <string-array name="rn_1_90"><item>As Compras têm um aspeto novo: escreve diretamente na lista (\"2 leites\") e escolhe das sugestões, ou diz em voz alta</item><item>A lista está em cartões por secção, cada um com o seu total. Muda a quantidade com − e +, desliza para a direita para editar e para a esquerda para tirar (podes anular)</item><item>Na loja: uma barra mostra quantos já estão no carrinho, e o que falta fica em cima</item><item>Ver por secções: os produtos são agora quadrados com imagem e preço</item><item>O que compraste há pouco está no fim da lista: um toque volta a pôr</item><item>O que sobra no PocketSafe está sempre no fundo; na loja conta o que está no carrinho</item></string-array>
+    <string-array name="rn_1_89"><item>O valor do PocketSafe nas Compras agora desce à medida que adicionas produtos e volta a subir quando os tiras</item><item>Se a lista custar mais do que o orçamento tem, diz-te quanto passa</item><item>Ao editar um produto da lista, a loja e a secção são agora menus</item></string-array>
+    <string-array name="rn_1_88"><item>Adicionar produtos tem um aspeto novo: favoritos, o que costumas comprar e depois as secções da loja</item><item>Os produtos mostram o preço, com a loja e a data. Toca nele para pores o teu; o CavyLife lembra-se dele para essa loja</item><item>Preços livres da base de dados Open Prices, atualizados cerca de uma vez por semana (por agora só algumas centenas em Portugal)</item><item>Mais barato noutro sítio? O produto diz onde</item><item>O total está sempre no fundo, com o teu orçamento do PocketSafe</item><item>Ao pôr no carrinho um produto sem preço, a app pergunta-o (podes saltar)</item></string-array>
+    <string-array name="rn_1_87"><item>Corrigido: a água (ou outro registo) podia perder-se numa atualização se um widget ou uma notificação tivesse deixado de responder</item><item>Cada copo fica também escrito no momento em que tocas, e volta se a gravação for interrompida</item><item>Página Hábitos: mantém o dedo num cartão, ou toca em Organizar no fundo, para mover, redimensionar ou esconder os cartões</item></string-array>
+    <string-array name="rn_1_86"><item>O separador Exercício passou a ser Hábitos. O exercício é o primeiro cartão, com tudo como antes; Voltar regressa aos Hábitos e, durante um treino, o separador abre logo o treino.</item><item>Os teus hábitos: feito ou não, um número, ou X vezes por semana, com dias, lembretes e cerca de 40 ideias prontas.</item><item>Força do hábito e dias seguidos. Falhar um dia quase não muda a força, e um dia de folga (doença, férias) não tira nada.</item><item>Mente: respiração guiada, temporizador de meditação, humor e 3 coisas boas.</item><item>Deixar ou reduzir: dias sem, melhor resultado e dinheiro poupado.</item><item>Temporizador de foco (25 + 5 minutos) e uma noite sem telemóvel, com lembrete.</item><item>1 cenoura e 1 XP por hábito (até 5 por dia), e mais 3 cenouras quando fazes todos os hábitos do dia.</item><item>O Início tem um cartão pequeno com os hábitos de hoje.</item></string-array>
+    <string name="sh_box">Escreve: 2 leites, pão…</string>
+    <string name="sh_voice">Falar</string>
+    <string name="sh_no_voice">Este telemóvel não tem escrita por voz.</string>
+    <string name="sh_by_section">Ver por secções</string>
+    <string name="sh_fav_usual">Favoritos e habituais</string>
+    <string name="sh_recent">Comprados há pouco: toca para voltar a pôr</string>
+    <string name="sh_removed">%1$s saiu da lista</string>
+    <string name="sh_stop">Voltar à lista</string>
+    <string name="sh_progress">%1$d de %2$d no carrinho</string>
+    <string name="sh_on_list">%1$d na lista</string>
+    <string name="sh_all_stores">Todas as lojas</string>
+    <string name="sh_tick">No carrinho</string>
+    <string name="sh_info">Sobre este valor</string>
+    <string name="sh_info_text">Este valor só soma os produtos que têm preço. Os que não têm contam como zero até lhes dares um.</string>
+    <string name="sh_info_exact">Pode não ser exato: os preços podem ser antigos ou estar diferentes hoje na loja.</string>
+    <string name="ex_original">Ver o original em inglês</string>
+    <string name="ex_translated">Ver a tradução</string>
+</resources>

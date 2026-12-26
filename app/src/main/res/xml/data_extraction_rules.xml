@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Progress photos stay on the phone, exercise photos are downloaded again when needed (and would break the 25 MB Android backup limit). -->
+<data-extraction-rules>
+    <cloud-backup><exclude domain="file" path="photos/" /><exclude domain="file" path="exercises/" /></cloud-backup>
+    <device-transfer><exclude domain="file" path="photos/" /><exclude domain="file" path="exercises/" /></device-transfer>
+</data-extraction-rules>

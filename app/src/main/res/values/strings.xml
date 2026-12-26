@@ -1,0 +1,2414 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CavyLife</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_progress">Progress</string>
+    <string name="tab_exercise">Exercise</string>
+    <string name="tab_me">Me</string>
+    <string name="coming_soon">Coming in the next update!</string>
+
+    <string name="next">Next</string>
+    <string name="back">Back</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="now">Now</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="two_days_ago">2 days ago</string>
+
+    <string name="ob_welcome">Hi! I\'m your fasting buddy.</string>
+    <string name="ob_language">Which language do you want?</string>
+    <string name="lang_phone">Phone language</string>
+    <string name="ob_main_goal">What\'s your main goal?</string>
+    <string name="ob_extra_goals">Anything else? (optional)</string>
+    <string name="goal_lose">Lose weight</string>
+    <string name="goal_health">Health &amp; energy</string>
+    <string name="goal_discipline">Discipline &amp; habit</string>
+    <string name="goal_muscle">Muscle &amp; fitness</string>
+    <string name="ob_body">About you</string>
+    <string name="height_cm">Height (cm)</string>
+    <string name="weight_kg">Weight (kg)</string>
+    <string name="target_kg">Target weight (kg)</string>
+    <string name="target_kg_optional">Target weight (kg, optional)</string>
+    <string name="err_height">Height should be between 100 and 250 cm.</string>
+    <string name="err_weight">Weight should be between 30 and 300 kg.</string>
+    <string name="err_target">Target should be between 30 and 300 kg.</string>
+    <string name="err_target_needed">Add a target weight for your goal.</string>
+    <string name="ob_experience">Have you fasted before?</string>
+    <string name="exp_new">New to fasting</string>
+    <string name="exp_some">A little</string>
+    <string name="exp_experienced">Yes, often</string>
+    <string name="ob_experience_note">We start gently and adjust from how your fasts go.</string>
+    <string name="ob_start_time">When do you usually stop eating?</string>
+    <string name="ob_start_time_note">I\'ll remind you around this time to start your fast.</string>
+    <string name="ob_cavy">Meet your cavy!</string>
+    <string name="cavy_name">Name</string>
+    <string name="fur_ginger">Ginger</string>
+    <string name="fur_white">White</string>
+    <string name="fur_black_white">Black &amp; white</string>
+    <string name="fur_tricolour">Tricolour</string>
+    <string name="health_title">A quick health note</string>
+    <string name="health_text">CavyLife shows estimates, not medical advice.\n\nTalk to a doctor before fasting if you have diabetes, take blood-pressure or heart medication, are pregnant or breastfeeding, are under 18, are underweight or have had an eating disorder.\n\nStop your fast if you feel dizzy, faint or unwell. Fasts longer than 36 hours should be supervised by a doctor.</string>
+    <string name="ob_understand">I understand</string>
+
+    <string name="fasting_goal">Fasting · %1$s goal</string>
+    <string name="goal_done_overtime">🎉 Goal reached! +%1$s</string>
+    <string name="next_stage_in">Next: %1$s in %2$s</string>
+    <string name="estimate_note">Stages are estimates and vary from person to person.</string>
+    <string name="next_goal">Next fast · %1$s goal</string>
+    <string name="until_next_fast">eating window left</string>
+    <string name="ready">Ready when you are</string>
+    <string name="window_waits">eating window starts when you eat</string>
+    <string name="fast_ongoing">Still going</string>
+    <string name="cavy_eating">%1$s is munching too. Enjoy your meal!</string>
+    <string name="start_fast">Start fast</string>
+    <string name="when_stopped_eating">When did you stop eating?</string>
+    <string name="water_of">%1$s / %2$s L</string>
+    <string name="cavy_thirsty">%1$s is thirsty, drink some water!</string>
+    <string name="hungry">I\'m hungry</string>
+    <string name="hungry_tip">Hunger comes in waves and usually passes in about 20 minutes. Try water or tea!</string>
+    <string name="end_fast">End fast</string>
+    <string name="edit_start">Change start time</string>
+    <string name="edit_start_note">When did this fast start?</string>
+    <string name="when_ended">When did you end it?</string>
+    <string name="how_was_it">How was it?</string>
+    <string name="rate_hunger">Hunger</string>
+    <string name="rate_energy">Energy</string>
+    <string name="rate_mood">Mood</string>
+    <string name="note_optional">Note (optional)</string>
+    <string name="end_now">End now</string>
+    <string name="ended_earlier">Ended earlier…</string>
+    <string name="add_water">How much?</string>
+    <string name="edit_water">Change amount</string>
+    <string name="custom_ml">Amount (ml)</string>
+    <string name="todays_tip">Today\'s tip</string>
+
+    <string name="err_future">That time is in the future.</string>
+    <string name="err_end_before_start">The end can\'t be before the start.</string>
+    <string name="err_overlap">That overlaps another fast.</string>
+    <string name="err_already">You\'re already fasting.</string>
+    <string name="err_not_fasting">You\'re not fasting right now.</string>
+
+    <string name="ch_live">Fast timer</string>
+    <string name="ch_remind">Reminders</string>
+    <string name="add_glass">+ Water</string>
+    <string name="live_text">Goal %1$s · until %2$s</string>
+    <string name="n_goal_title">🎉 Goal reached!</string>
+    <string name="n_goal_text">%1$s is proud of you: %2$s done. End now or keep going.</string>
+    <string name="n_water_title">%1$s is thirsty 💧</string>
+    <string name="n_water_text">Time for a glass of water.</string>
+    <string name="n_window_title">Eating window closes in 30 min</string>
+    <string name="n_window_text">Finish your last meal soon.</string>
+    <string name="n_start_title">Time to start your fast?</string>
+    <string name="n_start_text">Tap to start. You can set when you stopped eating.</string>
+    <string name="n_electro_title">Electrolytes time 🧂</string>
+    <string name="n_electro_text">Past 24 hours: a pinch of salt in water, plus magnesium and potassium, helps you feel better.</string>
+    <string name="widget_small_name">CavyLife timer</string>
+    <string name="widget_wide_name">CavyLife timer + water</string>
+    <string name="widget_small_desc">Your cavy and the fast timer</string>
+    <string name="widget_wide_desc">Timer, stage and a water button</string>
+
+    <string name="me_cavy">Your cavy</string>
+    <string name="me_goals">Goals &amp; body</string>
+    <string name="me_fasting">Fasting plan</string>
+    <string name="me_water">Water</string>
+    <string name="me_notifications">Notifications</string>
+    <string name="me_look">Look &amp; language</string>
+    <string name="me_backup">Backup</string>
+    <string name="me_about">About</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="current_goal">Next fast goal: %1$s</string>
+    <string name="max_fast">Longest fast I may suggest: %1$s</string>
+    <string name="max_fast_note">Never more than 48 hours. A fast you leave running still keeps counting.</string>
+    <string name="usual_start">Usual start: %1$s</string>
+    <string name="glass_size">Glass size (for the + button)</string>
+    <string name="water_target">Daily target</string>
+    <string name="water_auto">Auto · %1$s L</string>
+    <string name="allow_notifications">Allow notifications</string>
+    <string name="nt_start">Start reminder</string>
+    <string name="nt_goal">Goal reached</string>
+    <string name="nt_stages">Each new stage</string>
+    <string name="nt_water">Water reminders</string>
+    <string name="nt_window">Eating window closing</string>
+    <string name="nt_electrolytes">Electrolytes (fasts over 24h)</string>
+    <string name="awake_hours">Reminders between %1$s and %2$s</string>
+    <string name="dark_system">Follow phone</string>
+    <string name="dark_light">Light</string>
+    <string name="dark_dark">Dark</string>
+    <string name="backup_note">Everything stays on your phone. Save a backup to keep your history if you change or reset your phone.</string>
+    <string name="backup_export">Save backup</string>
+    <string name="backup_import">Restore backup</string>
+    <string name="backup_choose_folder">Weekly backup: choose folder</string>
+    <string name="backup_change_folder">Weekly backup: change folder</string>
+    <string name="backup_never">No backup yet</string>
+    <string name="backup_last">Last weekly backup: %1$s</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_failed">Could not save the backup</string>
+    <string name="backup_folder_set">Weekly backups will go to that folder</string>
+    <string name="import_confirm">This replaces all data on this phone with the backup. Continue?</string>
+    <string name="import_replace">Replace</string>
+    <string name="import_done">Backup restored</string>
+    <string name="import_failed">That is not a CavyLife backup. Nothing was changed.</string>
+    <string name="check_updates">Check for updates</string>
+    <string name="up_to_date">You have the latest version</string>
+    <string name="update_available">New version %1$s available</string>
+    <string name="update">Update</string>
+    <string name="downloading">Downloading…</string>
+
+    <string name="err_awake">Reminder hours need at least 2 hours between start and end.</string>
+    <string name="days_ago">%1$d days ago</string>
+    <string name="feel_sleepy">%1$s is asleep… zzz 😴</string>
+    <string name="cavy_sounds">Cavy sounds (wheeks, purrs; quiet when the phone is on silent)</string>
+    <string name="cavy_annoyed">Hey… that tickles. 😒</string>
+    <string name="cavy_puff">%1$s is puffed up and cross! 😡</string>
+    <string name="cavy_ignore">Hmph. %1$s is not talking to you. 🙄</string>
+    <string name="cavy_calm">Okay… friends again. 🙂</string>
+    <string name="cavy_morning">*stretch* Good morning! 🌅</string>
+    <string name="cavy_wheek">Wheek wheek! Is it food time? 🥕</string>
+    <string name="cavy_dance">Goal reached! Popcorn dance! 🎉</string>
+    <string name="cavy_flex">Look at these muscles! 💪</string>
+    <string name="cavy_nom">Nom nom nom 🥬</string>
+    <string name="cavy_glug">Glug glug, cheers! 💧</string>
+    <string name="feel_angry">Hey! Stop poking my nose! 😤</string>
+    <string name="feel_thirsty">%1$s is thirsty! Can we drink some water? 💧</string>
+    <string name="feel_eating">Nom nom! %1$s\'s cheeks are full 🥬</string>
+    <string name="feel_relaxed">%1$s feels relaxed and happy 😊</string>
+    <string name="feel_peekish">Thinking about carrots… but %1$s is fine! 🥕</string>
+    <string name="feel_hungry">Tummy rumbling! We\'re burning fat now 🔥</string>
+    <string name="feel_strong">%1$s feels strong and focused. Ketosis power! ⚡</string>
+    <string name="feel_glowing">%1$s is glowing ✨ Remember water and a pinch of salt.</string>
+    <string name="plan_presets">Pick a plan (fasting : eating hours)</string>
+    <string name="plan_custom">Goal: %1$s</string>
+    <string name="plan_auto">Coach suggestions for my goal</string>
+    <string name="plan_auto_note">Based on how your fasts go: shorter after hard ones, a little longer when it feels easy. It always asks first.</string>
+    <string name="ob_plan">Set up your fasting</string>
+    <string name="grp_you">You</string>
+    <string name="grp_fasting">Fasting</string>
+    <string name="grp_app">App</string>
+    <string name="notif_count">%1$d on</string>
+    <string name="backup_weekly_on">Weekly on</string>
+    <string name="backup_manual">Manual</string>
+    <string name="palette">Colours</string>
+    <string name="dark_mode">Light or dark</string>
+    <string name="pal_hay">Hay &amp; carrot</string>
+    <string name="pal_pastel">Pastel candy</string>
+    <string name="pal_bold">Bold &amp; bright</string>
+    <string name="pal_ocean">Ocean</string>
+    <string name="pal_forest">Forest</string>
+    <string name="pal_berry">Berry</string>
+    <string name="water_added">💧 +%1$d ml · %2$s / %3$s L today</string>
+    <string name="undo">Undo</string>
+    <string-array name="stage_names">
+        <item>Fed</item>
+        <item>Blood sugar dropping</item>
+        <item>Using stored sugar</item>
+        <item>Fat burning</item>
+        <item>Ketones rising</item>
+        <item>Ketosis</item>
+        <item>Autophagy</item>
+        <item>Long fast</item>
+        <item>Extended fast</item>
+    </string-array>
+    <string-array name="stage_desc">
+        <item>Your body is digesting your last meal and using that energy.</item>
+        <item>Insulin and blood sugar are settling back down.</item>
+        <item>Your body is using the sugar stored in your liver (glycogen).</item>
+        <item>Stored sugar is running low, so fat burning ramps up.</item>
+        <item>Your liver starts making ketones from fat, an energy source for your brain. Levels are still low.</item>
+        <item>Ketones usually reach light ketosis (0.5 mmol/L) around now, sooner if you exercised. Fat is now a main fuel.</item>
+        <item>Cells step up their clean-up and recycling process.</item>
+        <item>Past 36 hours: this length should be supervised by a doctor. Keep up water and electrolytes.</item>
+        <item>Past 48 hours: please end your fast unless a doctor is supervising it.</item>
+    </string-array>
+    <string-array name="tips_lose">
+        <item>Weigh yourself at the same time each morning. The trend matters, not single days.</item>
+        <item>Break your fast with protein and veggies to stay full longer.</item>
+        <item>Black coffee, tea and water don\'t break a fast.</item>
+        <item>Sleep well: poor sleep makes hunger much stronger.</item>
+        <item>A walk after your first meal helps keep blood sugar steady.</item>
+    </string-array>
+    <string-array name="tips_health">
+        <item>Finishing your last meal 2–3 hours before bed helps you sleep better.</item>
+        <item>Drink a glass of water as soon as you wake up.</item>
+        <item>Eat colourful plants in your eating window: more variety, more nutrients.</item>
+        <item>Listen to your body: ending a fast early is perfectly fine.</item>
+        <item>A pinch of salt in water can help with headaches on longer fasts.</item>
+    </string-array>
+    <string-array name="tips_discipline">
+        <item>Same start time every day makes fasting feel automatic.</item>
+        <item>Hunger comes in waves. Wait 20 minutes and it usually passes.</item>
+        <item>Plan your first meal before you start fasting.</item>
+        <item>Consistency beats long fasts: small streaks add up.</item>
+        <item>Keep busy during your usual snack times.</item>
+    </string-array>
+    <string-array name="tips_muscle">
+        <item>Get enough protein in your eating window, spread over 2–3 meals.</item>
+        <item>Train near the end of your fast, then eat soon after.</item>
+        <item>Shorter fasts (14–16h) are easier to combine with hard training.</item>
+        <item>Avoid heavy lifting very deep into a long fast.</item>
+        <item>Sleep is when muscles recover. Aim for 7–9 hours.</item>
+    </string-array>
+    <string name="ch_watch">For your watch</string>
+    <string name="nt_watch_head">For your watch</string>
+    <string name="nt_watch_hint">Watch apps like Notify for Mi Band only pass on normal notifications. These send one that buzzes, so it reaches your watch.</string>
+    <string name="nt_watch_fast">Fasting time every hour and each stage</string>
+    <string name="nt_watch_remind">Reminders (water, medicine, sugar, weigh-in)</string>
+    <string name="nt_watch_rest">Rest over and the next set</string>
+    <string name="nt_watch_milestones">Milestones (goal reached, carrots, badges)</string>
+    <string name="n_hour_title">⏱ %1$d h of fasting</string>
+    <string name="n_hour_left">%1$s to your %2$s goal</string>
+    <string name="n_hour_past">Goal reached, %1$s past it</string>
+    <string name="n_next_set">Next: %1$s, set %2$d of %3$d</string>
+    <string name="dial_show_ring">Show the fasting ring</string>
+    <string name="dial_show_clock">Show the 24 h clock</string>
+    <string name="dial_title">Home ring</string>
+    <string name="dial_default">Start with the 24 h clock (fast, eating window, sleep and everything done in the last day)</string>
+    <string name="pill_week">This week</string>
+    <string name="pill_legend">Green taken, amber taken late, red skipped, faded red missed, empty still to come. Today is outlined.</string>
+    <string name="plate_note">The rim fills with today\'s kcal; each dot is a meal at its time of day (tap one to see it).</string>
+    <string-array name="radar_groups"><item>Chest</item><item>Shoulders</item><item>Arms</item><item>Abs</item><item>Back</item><item>Glutes</item><item>Quads</item><item>Hams</item></string-array>
+    <string name="tm_hello">Hi! I live here now ♥</string>
+    <string name="tm_glug">Glug! +%1$d ml · %2$.2f/%3$.1f L</string>
+    <string name="tm_back">Back</string>
+    <string name="tm_i_feed">Feed</string>
+    <string name="tm_i_drink">Drink</string>
+    <string name="tm_i_meds">Meds</string>
+    <string name="tm_i_weigh">Weigh</string>
+    <string name="tm_i_train">Train</string>
+    <string name="tm_i_sleep">Sleep</string>
+    <string name="tm_i_stats">Stats</string>
+    <string name="tm_i_games">Games</string>
+    <string name="tm_i_setup">Setup</string>
+    <string name="tm_i_day">Day</string>
+    <string name="tm_i_sugar">Sugar</string>
+    <string name="tm_hint_list">A MOVE · B OK · C BACK</string>
+    <string name="tm_hint_more">B MORE · C BACK</string>
+    <string name="tm_hint_games">A MOVE · B PLAY · C BACK</string>
+    <string name="tm_hint_pick">A MOVE · B PICK · C BACK</string>
+    <string name="tm_hint_weigh">B LOG · A CHART · C BACK</string>
+    <string name="tm_hint_sleep_off">B DETAILS · A LIGHTS OFF · C BACK</string>
+    <string name="tm_hint_sleep_on">B DETAILS · A LIGHTS ON · C BACK</string>
+    <string name="tm_hint_pages">A PAGE %1$d/%2$d · B MORE · C BACK</string>
+    <string name="tm_food_page">Food page ▸</string>
+    <string name="tm_end_fast">End the fast</string>
+    <string name="tm_fast_ended">Fast done! %1$s ♥</string>
+    <string name="tm_hungry">I am hungry</string>
+    <string name="tm_hungry_ok">Noted. Sip some water ♥</string>
+    <string name="tm_eat_now">Eat now</string>
+    <string name="tm_yum">Yum! Meal saved ♥</string>
+    <string name="tm_start_fast">Start a fast</string>
+    <string name="tm_fast_started">Fast started ☾</string>
+    <string name="tm_feed_title">Feed %1$s</string>
+    <string name="tm_continue_workout">Continue workout ▸</string>
+    <string name="tm_workouts">Workouts ▸</string>
+    <string name="tm_stairs">Took the stairs ▸</string>
+    <string name="tm_steps">Steps %1$d / %2$d</string>
+    <string name="tm_games_title">Games · 🥕 %1$d/10 today</string>
+    <string name="tm_eating">Eating</string>
+    <string name="tm_m_thirsty">%1$s is thirsty!</string>
+    <string name="tm_m_sleepy">Yawn… %1$s is sleepy</string>
+    <string name="tm_m_meds">%1$s has your pill</string>
+    <string name="tm_m_sad">%1$s misses you</string>
+    <string name="tm_m_fasting">Fasting · %1$s is fine</string>
+    <string name="tm_m_ok">%1$s is happy ♥</string>
+    <string name="tm_pill_taken">%1$s taken ♥</string>
+    <string name="tm_pillbox">Pill box</string>
+    <string name="tm_scale">Step on the scale</string>
+    <string name="tm_last_night">Last night</string>
+    <string name="tm_no_sleep">No sleep logged yet</string>
+    <string name="tm_streak">Streak %1$d</string>
+    <string name="tm_fit">Fit</string>
+    <string name="tm_fasts_week">Fasts this week</string>
+    <string name="tm_avg">Average %1$s h</string>
+    <string name="tm_records">Records</string>
+    <string name="tm_rec_fast">Longest fast %1$s</string>
+    <string name="tm_rec_fasts">Fasts %1$d</string>
+    <string name="tm_rec_workouts">Workouts %1$d</string>
+    <string name="tm_rec_badges">Badges %1$d</string>
+    <string name="tm_today">Today</string>
+    <string name="tm_on">On</string>
+    <string name="tm_off">Off</string>
+    <string name="tm_s_shape">Shell shape</string>
+    <string name="tm_s_shell">Shell colour</string>
+    <string name="tm_s_lcd">Screen colour</string>
+    <string name="tm_s_px">Pixel size</string>
+    <string name="tm_s_scene">Background</string>
+    <string name="tm_s_dots">LCD dots</string>
+    <string name="tm_s_icons">Care icons</string>
+    <string name="tm_s_beeps">Beeps</string>
+    <string name="tm_s_buzz">Buzz</string>
+    <string name="tm_s_cavy">My cavy</string>
+    <string name="tm_s_home">Normal Home</string>
+    <string name="tm_s_all">All settings</string>
+    <string name="tm_s_normal">Back to normal app</string>
+    <string name="tm_best">Best</string>
+    <string name="tm_g_runner">A or B jump · C duck</string>
+    <string name="tm_g_over">Oops! %1$d · B again · C quit</string>
+    <string name="tm_g_catch">A left · C right · or drag. Dodge the junk!</string>
+    <string name="tm_g_catch_over">No junk for cavies! %1$d · B again · C quit</string>
+    <string name="tm_g_cups">Where is the treat? A · B · C</string>
+    <string name="tm_g_cups_win">Yum! Any key: next round</string>
+    <string name="tm_g_cups_over">Not there… %1$d rounds · B again · C quit</string>
+    <string name="tm_games_row">Mini games</string>
+    <string name="tm_n_water">%1$s is thirsty! 💧</string>
+    <string name="tm_n_start">%1$s is ready to fast ☾</string>
+    <string name="tm_n_goal">%1$s is so proud! Goal reached ♥</string>
+    <string name="tm_n_stage">%1$s says: new fasting stage ✨</string>
+    <string name="tm_n_window">%1$s says: last bites soon 🍽</string>
+    <string name="tm_n_salt">%1$s wants a pinch of salt 🧂</string>
+    <string name="tm_n_weigh">%1$s wants to hop on the scale ⚖</string>
+    <string name="tm_n_glucose">%1$s asks: how is your sugar? 🩸</string>
+    <string name="tm_n_rest">%1$s says: rest over, next set! 🏋</string>
+    <string name="tm_n_med">%1$s brought your pill box 💊 %2$s</string>
+    <string name="lic_pixel_font">The pixel font of the Tamagotchi mode.</string>
+    <string-array name="tm_games"><item>Runner</item><item>Catch</item><item>Cups</item></string-array>
+    <string-array name="tm_shapes"><item>Egg</item><item>Round</item><item>Square</item></string-array>
+    <string-array name="tm_shells"><item>Pink</item><item>Mint</item><item>Sky</item><item>Lilac</item><item>Black</item><item>Clear</item><item>Glitter</item></string-array>
+    <string-array name="tm_lcds"><item>Green</item><item>Grey</item><item>Blue</item><item>Amber</item><item>Pink</item></string-array>
+    <string-array name="tm_px"><item>Fine</item><item>Medium</item><item>Chunky</item></string-array>
+    <string-array name="tm_scenes"><item>None</item><item>Meadow</item><item>Room</item><item>Night</item></string-array>
+    <string-array name="tm_tkinds"><item>☾ Fast started</item><item>☀ Fast ended</item><item>🍽 Meal</item><item>💧 Water</item><item>💊 Medicine</item><item>🩸 Sugar</item><item>⚖ Weigh-in</item><item>💤 Sleep</item><item>🪜 Stairs</item><item>👟 Steps</item><item>🏋 Workout</item><item>🥕 Carrots</item><item>🏅 Badge</item><item>🚽 Toilet</item><item>🍽 Planned meal</item><item>💊 Dose due</item><item>🏋 Planned workout</item></string-array>
+    <string name="tl_title">Timeline</string>
+    <string name="p_timeline">Timeline</string>
+    <string name="tl_fast_start">Fast started</string>
+    <string name="tl_goal">%1$s goal</string>
+    <string name="tl_fast_end">Fast ended</string>
+    <string name="tl_goal_ok">goal reached ✓</string>
+    <string name="tl_skipped">Skipped</string>
+    <string name="tl_late">Taken late</string>
+    <string name="tl_weigh">Weigh-in</string>
+    <string name="tl_steps">Steps</string>
+    <string name="tl_badge">New badge</string>
+    <string name="tl_due">Due</string>
+    <string name="tl_plan_workout">Planned workout</string>
+    <string name="tl_n_exercises">%1$d exercises</string>
+    <string name="tl_now">Now</string>
+    <string name="tl_jump">Go to a date</string>
+    <string name="tl_nothing">Nothing logged</string>
+    <string name="tl_today_n">%1$d today</string>
+    <string name="tl_open">See the whole timeline ›</string>
+    <string name="nt_weigh">Weekly weigh-in (Monday)</string>
+    <string name="n_weigh_title">Weigh-in day ⚖️</string>
+    <string name="n_weigh_text">%1$s wants to know how you are doing. Step on the scale and log your weight.</string>
+    <string name="p_fasts">Fasts</string>
+    <string name="p_body">Body</string>
+    <string name="p_insights">Insights</string>
+    <string name="streak_now">🔥 %1$d day streak</string>
+    <string name="streak_best">Best: %1$d days</string>
+    <string name="stat_count">Fasts</string>
+    <string name="stat_avg">Average</string>
+    <string name="stat_longest">Longest</string>
+    <string name="stat_goal">Goals hit</string>
+    <string name="heatmap_title">Fasting calendar</string>
+    <string name="legend_goal">Goal reached</string>
+    <string name="legend_short">Under goal</string>
+    <string name="hunger_by_hour">When you tap I am hungry</string>
+    <string name="hunger_most">Most in one hour: %1$d</string>
+    <string name="no_hunger_yet">No hungry taps yet.</string>
+    <string name="history">History</string>
+    <string name="add_past_fast">Add a past fast</string>
+    <string name="edit_fast">Edit fast</string>
+    <string name="add_fast">Add fast</string>
+    <string name="fast_start">Start</string>
+    <string name="fast_end">End</string>
+    <string name="change">Change</string>
+    <string name="delete_fast_q">Delete this fast?</string>
+    <string name="no_fasts_yet">No finished fasts yet. Your history will show up here.</string>
+    <string name="weight">Weight</string>
+    <string name="log_weight">Log weight</string>
+    <string name="weight_invalid">Between 30 and 300 kg</string>
+    <string name="weight_none">No weight logged yet.</string>
+    <string name="goal_date">At this pace you reach %1$s kg around %2$s.</string>
+    <string name="no_goal_date">Log your weight for a few weeks to see when you will reach your target.</string>
+    <string name="start_vs_now">Start vs now</string>
+    <string name="start_label">Start</string>
+    <string name="now_label">Now</string>
+    <string name="photos">Progress photos</string>
+    <string name="photos_note">Photos stay on this phone only. They are not in backups.</string>
+    <string name="take_photo">Camera</string>
+    <string name="pick_photo">Gallery</string>
+    <string name="delete_photo_q">Delete this photo?</string>
+    <string name="hc_import">Import weight from Health Connect</string>
+    <string name="hc_on">Weight from Health Connect is on</string>
+    <string name="hc_missing">Health Connect is not available on this phone.</string>
+    <string name="hc_imported">Weight import done</string>
+    <string name="recent_weights">Recent weights</string>
+    <string name="bmi">BMI %1$s</string>
+    <string name="target_is">Target %1$s kg</string>
+    <string name="coach_title">%1$s has a suggestion</string>
+    <string name="coach_up">Your last fasts went well. Ready to try %1$s?</string>
+    <string name="coach_down">Your last fasts were hard. How about %1$s for a while?</string>
+    <string name="accept">Accept</string>
+    <string name="not_now">Not now</string>
+    <string name="patterns_wait">Your own patterns appear after %1$d fasts over 2 weeks (%2$d so far).</string>
+    <string name="ins_start">You reach your goal %1$d%% of the time when you start before 20:00, and %2$d%% when you start later.</string>
+    <string name="ins_hunger">Hunger hits you most around %1$s. Have water or tea ready then.</string>
+    <string name="ins_energy_long">You rate your energy higher on fasts of 16h or more.</string>
+    <string name="ins_energy_short">You rate your energy higher on fasts under 16h.</string>
+    <string name="ins_weight_down">Your weight is going down about %1$s kg per week.</string>
+    <string name="ins_weight_up">Your weight is going up about %1$s kg per week.</string>
+    <string name="tips_for_goal">Tips for your goal</string>
+    <string name="your_patterns">Your patterns</string>
+    <string name="arrange">Arrange</string>
+    <string name="reset">Reset</string>
+    <string name="card_coach">Coach suggestion</string>
+    <string name="card_water">Water</string>
+    <string name="card_streak">Streak</string>
+    <string name="card_stats">Stats</string>
+    <string name="card_goal">Current goal</string>
+    <string name="hungry_at">Hungry at %1$s</string>
+
+    <!-- Stage 3: exercise -->
+    <string name="e_move">Move</string>
+    <string name="e_workouts">Workouts</string>
+    <string name="e_records">Records</string>
+    <string name="card_quick">Start an activity</string>
+    <string name="card_extip">Tip</string>
+    <string name="card_log">Activity log</string>
+    <string name="card_generator">Make me a workout</string>
+    <string name="card_routines">My routines</string>
+    <string name="card_prs">Personal records</string>
+    <string name="card_cardio">Longest sessions</string>
+    <string name="card_steps_chart">Steps, last 14 days</string>
+    <string name="card_recovery">Recovery map</string>
+    <string name="card_steps">Steps</string>
+    <string name="today_move">%1$d min · ~%2$d kcal</string>
+    <string name="kcal_estimate">Calories are an estimate</string>
+    <string name="kcal_so_far">~%1$d kcal so far</string>
+    <string name="steps_of">👟 %1$d / %2$d steps</string>
+    <string name="steps_done">%1$s is proud: step goal done! 🎉</string>
+    <string name="steps_avg">Average %1$d steps a day · goal %2$d</string>
+    <string name="steps_need_hc">Turn on Health Connect in Progress → Body to see your steps.</string>
+    <string name="step_goal">Daily steps goal</string>
+    <string name="me_steps">Steps</string>
+    <string name="hc_allow_more">Allow steps and workouts from Health Connect</string>
+    <string name="log_activity">Log a past activity</string>
+    <string name="log_empty">Nothing yet. Start something above!</string>
+    <string name="activity_name">Activity name</string>
+    <string name="started_at">Started: %1$s</string>
+    <string name="started">Started</string>
+    <string name="minutes">Minutes</string>
+    <string name="start">Start</string>
+    <string name="close">Close</string>
+    <string name="heart_rate">❤️ average %1$d · max %2$d bpm</string>
+    <string name="extip_long_fast">Long fast: keep it light or moderate today, and drink water with a pinch of salt.</string>
+    <string name="extip_fasted_cardio">Good moment for a walk: easy cardio is comfortable while fasting. Fasted or fed, fat loss ends up about the same, so pick what feels best.</string>
+    <string name="extip_protein">You lifted today: eat plenty of protein in your eating window.</string>
+    <string name="extip_rest_day">Five active days in a row! A rest day helps your muscles grow.</string>
+    <string name="extip_walk">A 10 minute walk after a meal helps keep your blood sugar steady.</string>
+    <string name="place">Place</string>
+    <string name="place_home">Home</string>
+    <string name="place_gym">Gym</string>
+    <string name="add_place">Add a place</string>
+    <string name="edit_place">Edit place</string>
+    <string name="place_name">Name</string>
+    <string name="equipment_here">Equipment there</string>
+    <string name="delete_place">Delete this place</string>
+    <string name="time_available">Time</string>
+    <string name="focus">Focus</string>
+    <string name="generate">Make me a workout ✨</string>
+    <string name="regenerate">Make another</string>
+    <string name="generate_none">No exercises fit. Tick more equipment or pick other muscles.</string>
+    <string name="empty_workout">Free workout</string>
+    <string name="start_workout">Start workout</string>
+    <string name="downloading_photos">Getting photos %1$d / %2$d</string>
+    <string name="photos_failed">Some photos could not be downloaded (offline?). They will load later.</string>
+    <string name="swap">Swap</string>
+    <string name="routines_empty">Finish a workout and tap Save as routine to repeat it later.</string>
+    <string name="routine_name">Routine name</string>
+    <string name="save_routine">Save as routine</string>
+    <string name="pick_exercise">Pick an exercise</string>
+    <string name="search">Search</string>
+    <string name="no_exercises">No exercises found.</string>
+    <string name="prs_empty">Your best sets show up here after your workouts.</string>
+    <string name="cardio_empty">Your longest walks, runs and rides show up here.</string>
+    <string name="best_kg_each">Heaviest set in each workout</string>
+    <string name="best_reps_each">Most reps in each workout</string>
+    <string name="all_ready">Every muscle is rested and ready! 💪</string>
+    <string name="ready_in">%1$s: ready in %2$d&#160;h</string>
+    <string name="muscle_ready">%1$s: ready</string>
+    <string name="front">Front</string>
+    <string name="body_back">Back</string>
+    <string name="finish">Finish</string>
+    <string name="discard_workout">Discard workout</string>
+    <string name="discard_text">Throw this workout away without saving it?</string>
+    <string name="discard">Discard</string>
+    <string name="add_first_exercise">Add your first exercise to begin.</string>
+    <string name="add_exercise">Add exercise</string>
+    <string name="add_set">Set</string>
+    <string name="previous">Previous</string>
+    <string name="last_time">Last time: %1$s</string>
+    <string name="try_today">Try today: %1$s</string>
+    <string name="target_reps">Aim for %1$d to %2$d reps per set</string>
+    <string name="how_to">How to do it</string>
+    <string name="hide_steps">Hide steps</string>
+    <string name="reps">reps</string>
+    <string name="done">Done</string>
+    <string name="resting">Rest</string>
+    <string name="skip">Skip</string>
+    <string name="keep_going">Keep going!</string>
+    <string name="loading_photo">Loading photo…</string>
+    <string name="photo_offline">Photo not downloaded yet (offline?)</string>
+    <string name="new_record">New record! 🏆</string>
+    <string name="feel_trophy">New record! I am so strong! 🏆</string>
+    <string name="well_done">Well done! %1$s is proud</string>
+    <string name="sets_done">%1$d sets in %2$d exercises</string>
+    <string name="cardio_pr">🏆 Your longest session ever!</string>
+    <string name="workout_not_saved">No sets were ticked, so this workout was not saved.</string>
+    <string name="ch_rest">Rest timer</string>
+    <string name="share_sets">%1$d sets</string>
+    <string name="share_prs">%1$d records</string>
+    <string name="item_colour">Change colour</string>
+    <string name="item_colour_reset">Original</string>
+    <string name="ch_workout">Workout in progress</string>
+    <string name="rest_over_title">Rest is over</string>
+    <string name="rest_over_text">Next set! %1$s is cheering for you 💪</string>
+    <string name="widget_ex_name">CavyLife exercise</string>
+    <string name="widget_ex_desc">Start a walk, run or workout in one tap</string>
+    <string name="widget_ex_today">%1$d min · ~%2$d kcal today</string>
+    <string name="widget_ex_hint">Tap a button to start</string>
+    <string name="tap_to_open">Tap to open</string>
+    <string-array name="activities"><item>Walk</item><item>Run</item><item>Bike</item><item>Swim</item><item>Weights</item><item>Yoga / stretch</item><item>HIIT</item><item>Other</item><item>Stairs</item></string-array>
+    <string-array name="intensities"><item>Light</item><item>Moderate</item><item>Hard</item></string-array>
+    <string-array name="focuses"><item>Auto</item><item>Full body</item><item>Upper body</item><item>Lower body</item><item>Chest, shoulders and triceps</item><item>Back and biceps</item><item>Legs</item><item>Pick muscles</item><item>Full body, legs first</item><item>Full body, back first</item><item>Full body, chest and arms first</item></string-array>
+    <string-array name="muscles"><item>Chest</item><item>Shoulders</item><item>Biceps</item><item>Triceps</item><item>Forearms</item><item>Abs</item><item>Lats</item><item>Middle back</item><item>Lower back</item><item>Traps</item><item>Neck</item><item>Quads</item><item>Hamstrings</item><item>Glutes</item><item>Calves</item><item>Adductors</item><item>Abductors</item></string-array>
+    <string-array name="equipment"><item>Body only</item><item>Dumbbells</item><item>Barbell</item><item>EZ curl bar</item><item>Kettlebells</item><item>Cable</item><item>Machines</item><item>Bands</item><item>Medicine ball</item><item>Exercise ball</item><item>Foam roller</item><item>Other</item></string-array>
+
+    <!-- 0.7 -->
+    <string name="widget_ex_big_name">CavyLife exercise (big)</string>
+    <string name="workout_short">Workout</string>
+    <string name="back_again">Press back again to exit</string>
+    <string name="add_activity">Add my own activity</string>
+    <string name="cavy_move">How should the cavy move?</string>
+    <string name="card_own">My own exercises</string>
+    <string name="own_empty">Missing an exercise? Make your own, with a photo if you like.</string>
+    <string name="new_exercise">New exercise</string>
+    <string name="main_muscle">Main muscle</string>
+    <string name="other_muscles">Other muscles (optional)</string>
+    <string name="ex_type">Type</string>
+    <string name="own_steps">Steps, one per line (optional)</string>
+    <string name="add_photo">Add a photo (optional)</string>
+    <string name="photo_added">Photo added ✓ (tap to change)</string>
+    <string name="card_weekly">Sets this week</string>
+    <string name="weekly_note">Research says about %1$d sets per muscle per week makes them grow. Full bars are done!</string>
+    <string name="steps_legend">🔴 under ¼ · 🟠 ¼ · 🟡 ½ · 🟢 ¾ · 💚 goal reached</string>
+    <string name="plan_line">Your plan: %1$d days a week · %2$s</string>
+    <string name="next_focus">Next up: %1$s</string>
+    <string name="days_week">Training days a week</string>
+    <string name="days_n">%1$d days a week</string>
+    <string name="split_full">full body every time</string>
+    <string name="split_ul">upper body / lower body</string>
+    <string name="split_ppl">legs / back / chest and arms</string>
+    <string name="mk_days">How many days a week do you want to train?</string>
+    <string name="mk_days_note">I will plan the week so every muscle gets enough work and enough rest.</string>
+    <string name="mk_split">Plan: %1$s</string>
+    <string name="mk_place">Where are you training today?</string>
+    <string name="mk_items">%1$d items</string>
+    <string name="mk_gear">What is there to use?</string>
+    <string name="mk_gear_note">Tick everything %1$s has. I only pick exercises you can really do.</string>
+    <string name="gear_free">Free weights and bars</string>
+    <string name="gear_machines">Machines and cables</string>
+    <string name="gear_cardio">Cardio machines</string>
+    <string name="mk_time">How much time do you have?</string>
+    <string name="mk_supersets">Supersets</string>
+    <string name="mk_supersets_note">Two exercises back to back, then rest. Fits more in less time.</string>
+    <string name="mk_focus">What should we train?</string>
+    <string name="mk_auto_note">Auto follows your weekly plan (next: %1$s) and skips tired muscles.</string>
+    <string name="mk_feel">How do you feel today?</string>
+    <string name="mk_extras">Warm-up and cool-down</string>
+    <string name="mk_warmup">Warm-up</string>
+    <string name="mk_warmup_note">5 to 8 easy minutes of cardio, then lighter sets before the first big lift.</string>
+    <string name="mk_cooldown">Cool-down stretches</string>
+    <string name="mk_cooldown_note">A few 30 second stretches for the muscles you trained.</string>
+    <string name="mk_avoid">Anything sore today?</string>
+    <string name="mk_avoid_note">I will leave out exercises that load it. Leave empty if all is fine.</string>
+    <string name="mk_summary">%1$d exercises · about %2$d min</string>
+    <string name="mk_muscles">Main muscles: %1$s</string>
+    <string name="mk_equipment">You will need: %1$s</string>
+    <string name="why_plan">%1$s is next in your weekly plan, and those muscles are rested.</string>
+    <string name="why_rested">Some muscles still need rest, so today is %1$s: they are the freshest.</string>
+    <string name="why_chosen">You picked %1$s. Let us go!</string>
+    <string name="why_muscles">Just the muscles you picked.</string>
+    <string name="warm_up">Warm-up</string>
+    <string name="cool_down">Cool-down</string>
+    <string name="superset_n">Superset %1$d</string>
+    <string name="superset_hint">no rest until the partner exercise</string>
+    <string name="plus_warm_sets"> (+%1$d warm-up)</string>
+    <string name="warm_sets_hint">W sets are light warm-up sets: half and three quarters of your weight.</string>
+    <string name="target_secs">Hold for about %1$d seconds</string>
+    <string name="favourite">Favourite</string>
+    <string name="never_show">Never show this exercise</string>
+    <string name="unhide_all">Show %1$d hidden exercises again</string>
+    <string name="end_rest_q">End the rest early?</string>
+    <string name="end_rest_text">Your muscles are still recovering. Start the next set now anyway?</string>
+    <string name="end_rest">Yes, go!</string>
+    <string name="keep_resting">Keep resting</string>
+    <string name="drank_glass">💧 I drank a glass (+%1$d ml)</string>
+    <string name="water_logged">💧 Added to today</string>
+    <string name="me_exercise">Exercise</string>
+    <string name="me_reset">Reset the app</string>
+    <string name="reset_note">Choose what to erase. This cannot be undone, so save a backup first if you may want it back.</string>
+    <string name="reset_backup_first">Save a backup first</string>
+    <string name="reset_button">Erase</string>
+    <string name="reset_sure">Erase these for good?</string>
+    <string name="reset_type">Type RESET to confirm</string>
+    <string-array name="feelings"><item>😴 Tired: a lighter workout</item><item>🙂 Normal</item><item>🤩 Full of energy: a bit more</item></string-array>
+    <string-array name="avoid_areas"><item>Knees</item><item>Lower back</item><item>Shoulders</item><item>Wrists</item><item>Neck</item></string-array>
+    <string-array name="ex_types"><item>Multi-joint</item><item>Single muscle</item><item>Timed hold</item></string-array>
+    <string-array name="reset_parts"><item>Fasts and hunger taps</item><item>Water</item><item>Weight</item><item>Workouts, routines, places, own exercises</item><item>Photos (progress and exercise)</item><item>Settings</item><item>Everything (back to the first start)</item></string-array>
+    <string-array name="gear"><item>Body weight</item><item>Dumbbells</item><item>Barbell</item><item>Squat rack</item><item>Bench</item><item>EZ bar</item><item>Kettlebells</item><item>Bands</item><item>Pull-up bar</item><item>Dip bars</item><item>Cable station</item><item>Lat pulldown</item><item>Row machine</item><item>Chest press machine</item><item>Shoulder press machine</item><item>Pec deck</item><item>Leg press</item><item>Hack squat</item><item>Leg curl</item><item>Leg extension</item><item>Hip abductor / adductor</item><item>Calf machine</item><item>Smith machine</item><item>Glute / hip thrust machine</item><item>Other machines</item><item>Medicine ball</item><item>Exercise ball</item><item>Foam roller</item><item>Treadmill</item><item>Exercise bike</item><item>Rowing machine</item><item>Elliptical</item><item>Stair climber</item><item>Other (stones, sleds…)</item><item>Plate-loaded machines</item><item>Landmine / T-bar</item><item>Belt squat machine</item><item>Assisted pull-up / dip machine</item><item>Rotary torso machine</item><item>Preacher bench</item><item>GHD (glute-ham developer)</item><item>Reverse hyper</item><item>45° back extension bench</item><item>Seated calf machine</item><item>Cable rope</item><item>Cable V-bar</item><item>Cable single handle</item><item>Cable ankle strap</item><item>Suspension straps (TRX) / rings</item><item>Sliders</item><item>Ab wheel</item><item>Sandbag</item><item>Battle ropes</item><item>Plyo box / step</item><item>Sled / prowler</item></string-array>
+
+    <!-- 0.8 -->
+    <string name="body_share">Body weight exercise: you lift about %1$d%% of your %2$s kg ≈ %3$s. Add extra kg only if you wear a weight.</string>
+    <string name="kg">kg</string>
+    <string name="kg_extra">kg extra</string>
+    <string name="what_buttons">What do the buttons do?</string>
+    <string name="buttons_help">❤️ Favourite: I will pick this exercise more often.\n🔄 Change: swap it for another one for the same muscle, just this time or forever (never show it again).\n🗑️ Remove: take it out of this workout.\n\nHidden exercises can be shown again in Me → Exercise.</string>
+    <string name="mk_exercises">Exercises</string>
+    <string name="change_q">Change this exercise</string>
+    <string name="change_text">Pick another exercise for the same muscle. Should this one ever come back?</string>
+    <string name="change_once">Just this time</string>
+    <string name="change_never">Never show again</string>
+    <string name="remove_q">Remove this exercise from the workout?</string>
+    <string name="remove_exercise">Remove exercise</string>
+    <string name="remove_set">Remove set</string>
+    <string name="remove_set_q">Remove this set?</string>
+    <string name="remake_q">Make a new one?</string>
+    <string name="remake_text">This workout will be replaced by a new one.</string>
+    <string name="remake_week_text">The whole week will be planned again (done workouts stay done).</string>
+    <string name="mk_which_days">Which days do you want to train?</string>
+    <string name="mk_only_today">Just one workout for today</string>
+    <string name="mk_week_title">Your week</string>
+    <string name="mk_week_note">Tap a day to see and change its workout.</string>
+    <string name="start_day">Start %1$s</string>
+    <string name="next_up">Next</string>
+    <string name="this_week">This week</string>
+    <string name="plan_week">Plan my week</string>
+    <string name="replan_week">Make my week again ✨</string>
+    <string name="one_workout">Just one workout today</string>
+    <string name="drank_water">💧 I drank water (+%1$d ml)</string>
+    <string name="skip_rest_q">Skip the rest?</string>
+    <string name="finish_q">Finish the workout?</string>
+    <string name="finish_undone">%1$d sets are not ticked. Finish anyway? They will not be saved.</string>
+    <string name="keep_going_btn">Keep going</string>
+    <string name="eat_now">🥬 Eat now</string>
+    <string name="eat_short">Eat</string>
+    <string name="drink_short">Drink</string>
+    <string name="eat_end_fast_q">End your fast?</string>
+    <string name="eat_end_fast_text">You have been fasting for %1$s. End the fast and log a meal?</string>
+    <string name="end_and_eat">End fast and eat</string>
+    <string name="edit_meal">Meal</string>
+    <string name="meal_at">At %1$s (tap to change)</string>
+    <string name="meal_time">Meal time</string>
+    <string name="meal_note">What did you eat? (optional)</string>
+    <string name="meal_logged">Meal logged at %1$s. Enjoy! 🥬</string>
+    <string name="eating_window_short">🥬 eating</string>
+    <string name="widget_eat_name">CavyLife eat and drink</string>
+    <string name="widget_eat_desc">Log a meal or a drink in one tap</string>
+    <string name="card_mealtips">Fasting and your meals</string>
+    <string name="mt_late">You ate after the eating window closed %1$d times this week. A %2$s fast may fit your day better.</string>
+    <string name="mt_unused">You only use about %1$d h of your eating window. Ready to try %2$s?</string>
+    <string name="mt_first">You usually have your first meal at %1$s. Starting your fast around %2$s would fit you better.</string>
+    <string name="mt_start">You often start the fast about %1$d min after your last meal. When you tap Start fast, it now starts from your last meal.</string>
+    <string name="mt_snacks">Yesterday you ate %1$d times. Fewer, bigger meals keep you full for longer.</string>
+    <string name="mt_try">Try %1$s</string>
+    <string name="mt_set_start">Set my usual start to %1$s</string>
+    <string-array name="meal_sizes"><item>Snack</item><item>Meal</item><item>Big meal</item></string-array>
+
+    <!-- 0.9 -->
+    <string name="pick_same_muscle">Same muscle, other exercise</string>
+    <string name="pick_for_me">🎲 Pick one for me</string>
+    <string name="next_q">Go to the next exercise?</string>
+    <string name="next_undone">%1$d sets are not ticked yet.</string>
+    <string name="stay">Stay</string>
+    <string name="tile_sets">%1$d sets</string>
+    <string name="tile_hr">%1$d / %2$d bpm</string>
+    <string name="muscles_worked">Muscles worked 💪</string>
+    <string name="week_progress">%1$d of %2$d workouts done</string>
+    <string name="next_day">next: %1$s</string>
+    <string name="show_all_n">Show all (%1$d)</string>
+    <string name="show_less">Show less</string>
+
+    <!-- 0.10 -->
+    <string name="split_emph">full body, a different area first each day</string>
+    <string name="mk_split_q">How should the week be split?</string>
+    <string name="mk_split_note">Each day trains different muscles, so they rest in between.</string>
+    <string name="split_star">⭐ Recommended for your number of days. Training only some muscles per day adds a set per exercise so each muscle still gets about 10 hard sets a week.</string>
+    <string name="library">Exercise library 📚</string>
+    <string name="library_note">See and search every exercise, with photos and how-to</string>
+    <string name="lib_count">%1$d exercises</string>
+    <string name="lib_also">Also: %1$s</string>
+    <string name="lib_best">Best: %1$s</string>
+    <string name="lib_hidden">Hidden: the workout maker will not pick it.</string>
+    <string name="add_to_workout">Add to my workout</string>
+    <string name="tap_full_screen">Tap the photo to see it full screen</string>
+    <string name="pos_start">Start</string>
+    <string name="pos_end">End</string>
+    <string name="untick">Not done yet</string>
+    <string name="extra">extra</string>
+    <string name="more">More</string>
+    <string name="es_places">Places and equipment</string>
+    <string name="es_defaults">Workout defaults</string>
+    <string name="es_rest">Rest between sets</string>
+    <string name="es_rest_short">Shorter</string>
+    <string name="es_rest_normal">Normal</string>
+    <string name="es_rest_long">Longer</string>
+    <string name="es_alerts">Alerts and units</string>
+    <string name="es_rest_sound">Sound when rest ends</string>
+    <string name="es_rest_vibrate">Vibrate when rest ends</string>
+    <string name="es_workout_notif">Workout notification</string>
+    <string name="es_units">Exercise weights in</string>
+    <string name="es_favs">Favourite exercises ❤️</string>
+    <string name="es_hidden">Hidden exercises</string>
+    <string name="es_show_again">Show again</string>
+    <string name="es_weights">Remembered weights</string>
+    <string name="es_none">None yet</string>
+    <string name="pick_one">Pick one</string>
+    <string name="pick_any">Pick any</string>
+    <string name="grp_exercise">Exercise</string>
+    <string name="es_week">Week and split</string>
+    <string name="es_lists">My lists</string>
+    <string name="es_alerts_only">Alerts</string>
+    <string name="es_minutes">Minutes for a new workout</string>
+    <string name="es_pick_days">Pick at least 2 training days first.</string>
+    <string name="lib_muscle">Muscle</string>
+    <string name="lib_gear">Equipment</string>
+    <string name="lib_any">Any</string>
+
+    <!-- Stage 4 -->
+    <string-array name="item_names"><item>Party hat</item><item>Beanie</item><item>Chef hat</item><item>Flower crown</item><item>Cowboy hat</item><item>Witch hat</item><item>Crown</item><item>Glasses</item><item>Sunglasses</item><item>Monocle</item><item>Star glasses</item><item>Bow tie</item><item>Scarf</item><item>Bandana</item><item>Pearls</item><item>Medal</item><item>Meadow</item><item>Kitchen</item><item>Beach</item><item>Space</item><item>Hay house</item><item>Ball</item><item>Carrot pillow</item><item>Tunnel</item><item>Bird friend</item><item>Santa hat</item><item>Reindeer antlers</item><item>Pumpkin hat</item><item>Bunny ears</item><item>Snowy day</item><item>Autumn leaves</item><item>Cap</item><item>Sweatband</item><item>Whistle</item><item>Mini dumbbell</item><item>Gym</item><item>Stopwatch</item><item>Strawberry hat</item><item>Lettuce scarf</item><item>Bell collar</item><item>Cucumber</item><item>Flower field</item><item>Rainbow glasses</item><item>Top hat</item><item>Ear bow</item><item>Heart glasses</item><item>Gold chain</item><item>Castle</item><item>Teddy bear</item></string-array>
+    <string-array name="badge_names"><item>First fast</item><item>10 fasts</item><item>50 fasts</item><item>3 days in a row</item><item>A whole week</item><item>A whole month</item><item>100 hours</item><item>500 hours</item><item>First workout</item><item>10 workouts</item><item>25 workouts</item><item>100 workouts</item><item>First record</item><item>10 records</item><item>Hydrated week</item><item>Hydrated month</item><item>Walker week</item><item>Walker month</item><item>Weigh-in habit</item><item>100 fasts</item><item>250 fasts</item><item>1000 hours</item><item>Two months</item><item>100 days in a row</item><item>250 workouts</item><item>Hydrated champion</item><item>Explorer</item><item>Good sleeper week</item><item>Good sleeper month</item><item>First kilo</item><item>5 kilos lighter</item><item>10 kilos lighter</item><item>50 meals</item><item>A whole day</item><item>Day and a half</item><item>Early bird</item><item>Poke master</item><item>Regular visitor</item><item>Fashion lover</item><item>VIP</item><item>Show off</item><item>On time for a week</item><item>Workout buddies</item><item>10 together</item><item>4 weeks together</item><item>100 flights</item><item>Skyscraper</item></string-array>
+    <string-array name="slot_names"><item>Hats</item><item>Face</item><item>Neck</item><item>Scenes</item><item>Toys and friends</item></string-array>
+    <string name="badges">Badges</string>
+    <string name="goal_fasts">Reach your fasting goal %1$d times</string>
+    <string name="goal_streak">Reach your fasting goal %1$d days in a row</string>
+    <string name="goal_hours">Fast %1$d hours in total</string>
+    <string name="goal_workouts">Finish %1$d workouts</string>
+    <string name="goal_prs">Beat your record %1$d times</string>
+    <string name="goal_water">Reach your water goal on %1$d days</string>
+    <string name="goal_steps">Reach your step goal on %1$d days</string>
+    <string name="goal_meds">Take your medicines on time %1$d days in a row</string>
+    <string name="goal_weigh">Log your weight %1$d times</string>
+    <string name="wardrobe">Wardrobe 👒</string>
+    <string name="open_wardrobe">👒 Open the wardrobe</string>
+    <string name="trying_on">Trying it on</string>
+    <string name="wearing">Wearing</string>
+    <string name="tap_to_wear">Tap to wear</string>
+    <string name="buy_q">Buy it for %1$d 🥕? You have %2$d 🥕.</string>
+    <string name="need_more">You need %1$d more 🥕. Fast, move and drink water to earn them!</string>
+    <string name="buy_wear">Buy and wear</string>
+    <string name="earned">Earned</string>
+    <string name="earned_on">Earned on %1$s</string>
+    <string name="new_badge">New badge! 🎉</string>
+    <string name="new_badges">%1$d new badges! 🎉</string>
+    <string name="unlocked_item">Unlocked: %1$s</string>
+    <string name="yay">Yay!</string>
+    <string name="licences">Licences and privacy</string>
+    <string name="privacy_title">🔒 Your data stays with you</string>
+    <string name="privacy_text">Everything you log is kept only on this phone (and in the backups you choose). Health Connect is only read, never written. The app only goes online to download exercise photos, to check for updates and, if you turn it on, to save a copy to your own Google Drive.</string>
+    <string name="lic_exdb">The exercises, their steps and photos. The steps in Portuguese were translated by computer.</string>
+    <string name="lic_androidx">The building blocks of the app.</string>
+    <string name="lic_compose">Screens, buttons and icons.</string>
+    <string name="lic_health">Reading weight, workouts and steps.</string>
+    <string name="lic_kotlin">The language the app is written in.</string>
+    <string name="lic_licence">Licence: %1$s</string>
+    <string name="lic_read">Read the licence</string>
+    <string name="lic_site">Website</string>
+    <string name="left_to_goal">left</string>
+    <string name="past_goal">past the goal ✓</string>
+    <string name="fasted_for">Fasting for %1$s</string>
+    <string name="resume_fast">Resume last fast</string>
+    <string name="fast_ended">Fast ended</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="search_settings">Search settings</string>
+    <string name="no_results">Nothing found</string>
+    <string name="main_swipe">Swipe between main tabs</string>
+    <string name="main_swipe_note">Screens with their own tabs (Progress, Exercise) swipe those first; at the last one you go to the next main tab.</string>
+    <string name="hc_title">Health Connect</string>
+    <string name="hc_reconnect">Reconnect and import again</string>
+    <string name="hc_reconnect_note">Asks for the permissions again, then reads the last year of weight, workouts and steps again. Your own entries and edits are kept.</string>
+    <string name="hc_importing">Importing…</string>
+    <string name="hc_reimported">Done: data imported again.</string>
+    <string name="hc_failed">Could not reach Health Connect.</string>
+    <string name="es_rest_tone">Sound</string>
+    <string name="es_rest_volume">Volume: %1$d%% (of the media volume)</string>
+    <string name="es_rest_warn">Ticks 3-2-1 before the rest ends</string>
+    <string name="play">Play</string>
+    <string name="es_w_step">Weight step (%1$s)</string>
+    <string name="es_input">Tap a number to set it with</string>
+    <string name="es_keypad">Keypad</string>
+    <string name="es_wheel">Wheel</string>
+    <string name="photos_all">Exercise photos</string>
+    <string name="photos_all_btn">Download all photos (%1$d, about %2$d MB)</string>
+    <string name="photos_all_done">All exercise photos are on the phone.</string>
+    <string name="carrots_now">You have %1$d carrots now</string>
+    <string name="you_could_buy">You could buy</string>
+    <string name="save_up_for">Save up for</string>
+    <string name="n_more">%1$d more 🥕</string>
+    <string name="carrot_history">Carrot history</string>
+    <string name="carrot_history_empty">No carrots yet. Finish a fast or a workout to earn some.</string>
+    <string name="earlier">Earlier</string>
+    <string-array name="rest_tones"><item>Beep</item><item>Double beep</item><item>Cavy wheek</item><item>Phone sound</item></string-array>
+    <string-array name="coin_reasons"><item>⏳ Fast reached its goal</item><item>🔥 Streak bonus</item><item>🏋️ Workout done</item><item>💧 Water goal</item><item>👟 Step goal</item><item>⚖️ Weight logged</item><item>💞 Workout together</item><item>🤝 Team goal</item><item>🪜 Stairs goal</item><item>🎮 Mini games</item><item>📖 Reading goal</item><item>✅ Habit done</item><item>🌟 All habits of the day</item></string-array>
+    <string name="routine_imported">Saved as a routine: %1$s</string>
+    <string name="routine_bad">This file is not a CavyLife workout.</string>
+    <string name="choose">Choose</string>
+    <string name="see_all">See all (%1$d)</string>
+    <string name="join_q">These %1$d entries are close together. Join them into one workout?</string>
+    <string name="no_thanks">No</string>
+    <string name="join">Join</string>
+    <string name="n_selected">%1$d selected</string>
+    <string name="deleted_n">Deleted %1$d</string>
+    <string name="log_hint">Tap an entry to see, edit, share or delete it. Long-press to select several and join them.</string>
+    <string name="from_hc">Imported from Health Connect (changes stay on this phone).</string>
+    <string name="share">Share</string>
+    <string name="share_picture">Picture</string>
+    <string name="share_text">Text</string>
+    <string name="share_file">File for CavyLife</string>
+    <string name="share_file_note">A friend opens it with CavyLife and it is saved as a routine.</string>
+    <string name="edit_entry">Edit entry</string>
+    <string name="exercises">Exercises</string>
+    <string name="no_machine_q">Why? If the machine is missing or taken, say so:</string>
+    <string name="not_at_place">Not at %1$s: take it off the equipment</string>
+    <string name="machine_busy">Taken right now: swap for today</string>
+    <string name="just_remove">Just remove it</string>
+    <string name="weight_title">Weight (%1$s)</string>
+    <string name="seconds_title">Seconds</string>
+    <string name="forecast_date">Forecast: %1$s kg around %2$s</string>
+    <string name="forecast_range">Likely between %1$s and %2$s</string>
+    <string name="forecast_pace">Pace: %1$s kg a week</string>
+    <string name="forecast_what_if">What if, every week…</string>
+    <string name="wi_fast">+1 fast of 16h</string>
+    <string name="wi_workout">+1 workout</string>
+    <string name="forecast_note">An estimate from your weight trend, fasts and workouts. Bodies vary.</string>
+    <string name="lic_wger">Photos of gym machines and extra machine and cable exercises, from the wger open exercise database. Shared under Creative Commons BY-SA.</string>
+    <string name="dupes_q">These %1$d entries are exactly the same (%2$s). Keep only one?</string>
+    <string name="keep_both">Keep both</string>
+    <string name="keep_one">Keep one</string>
+    <string name="joined">Joined into one workout</string>
+    <string name="split">Split</string>
+    <string name="delete_entries_q">Delete %1$d from the log?</string>
+    <string name="share_tall">Tall (story)</string>
+    <string name="share_square">Square</string>
+    <string name="share_footer">Made with CavyLife</string>
+    <string name="ch_download">Downloads</string>
+    <string name="photos_downloading">Downloading exercise photos</string>
+    <string name="buy_for">Buy for 🥕 %1$d</string>
+    <string name="hc_removed">Removed imports</string>
+    <string name="hc_removed_note">Health Connect sessions from the last year that the app skips: ones you deleted, or joined before 1.2 (that join did not keep the original). Bring back the ones you want.</string>
+    <string name="hc_removed_none">Nothing removed.</string>
+    <string name="bring_back">Bring back</string>
+    <string name="moods">Moods</string>
+    <string name="mood_relaxed">Not fasting, or in the first 8 hours of a fast.</string>
+    <string name="mood_peekish">8 to 12 hours into a fast: the sugar stores are running low. A carrot appears in the thought bubble.</string>
+    <string name="mood_hungry">12 to 16 hours: fat burning starts. Every few seconds the belly gives a little shake, like a rumbling tummy.</string>
+    <string name="mood_strong">16 to 36 hours: ketosis. Focused eyebrows and a flame.</string>
+    <string name="mood_glowing">Over 36 hours: a warm glow around the cavy. Remember water and salt.</string>
+    <string name="mood_eating">Up to 20 minutes after you log a meal: full cheeks, slowly emptying.</string>
+    <string name="mood_thirsty">You are behind on water for this time of day. The ears droop until you drink.</string>
+    <string name="mood_workout">During a workout: a headband on.</string>
+    <string name="mood_trophy">Right after a new personal record in a workout.</string>
+    <string name="mood_angry">Poke the nose again and again: 3 pokes annoyed, 6 teeth chatter, 9 puffs up red, 12 turns its back for 20 s. A 5 s pause calms it down.</string>
+    <string name="mood_sleepy">Night (23:00 to 06:00): asleep. Pokes wake it up… a bit.</string>
+    <string name="gear_extras">Plate-loaded and gym extras</string>
+    <string name="gear_attach">Cable attachments</string>
+    <string name="gear_func">Home and functional</string>
+    <string name="lic_wm">Photo of the assisted pull-up and dip machine.</string>
+    <string name="lic_ptinto">Photos of the landmine press, row and squat, sandbag clean and squat, kettlebell overhead extension and battle ropes.</string>
+    <string name="ex_photo_add">📷 Add your photo</string>
+    <string name="ex_photo_change">📷 Change your photo</string>
+    <string name="ex_photo_remove">Remove my photo</string>
+    <string name="mk_week_sets">Hard sets this week after this workout (target %1$d per muscle):</string>
+    <string name="mk_deload">Lighter week: every 5th week has fewer sets and a bit less weight, so tiredness clears and you come back stronger.</string>
+    <string name="sleep_title">Sleep</string>
+    <string name="sleep_none">No sleep yet. Track sleep with your watch or phone, then allow Sleep in Health Connect (Me &gt; Health Connect &gt; Reconnect).</string>
+    <string name="sleep_last">Last night: %1$s</string>
+    <string name="sleep_times">In bed %1$s · up %2$s</string>
+    <string name="sleep_avg">7-night average: %1$s</string>
+    <string name="sleep_short">Rough night: workouts start easier today (one set less).</string>
+    <string name="sleep_short_fast">Rough night: hunger is often higher today. Drink water, keep busy; workouts start easier.</string>
+    <string name="sleep_short_workout">You slept %1$d h %2$02d min last night: Tired is a good pick today.</string>
+    <string name="lic_font">The letters of the whole app.</string>
+    <string name="lic_pixabay">Photo of the kettlebell halo.</string>
+    <string name="sleep_map">Sleep map</string>
+    <string name="sleep_tap_map">Tap for the sleep map</string>
+    <string name="sleep_map_avg">Average: %1$d h %2$02d min over %3$d nights</string>
+    <string name="sleep_regular">Regular bedtimes (they vary about %1$d min). Keep it up: a steady rhythm helps sleep quality.</string>
+    <string name="sleep_irregular">Bedtimes vary about %1$d min. A steadier rhythm (within 30 min) usually means better sleep.</string>
+    <string name="sleep_edit">Edit sleep</string>
+    <string name="sleep_add">Add a night</string>
+    <string name="sleep_bed">Went to bed</string>
+    <string name="sleep_wake">Woke up</string>
+    <string name="sleep_delete_q">Delete this night?</string>
+    <string name="sleep_own_note">Your changes stay when Health Connect syncs again. Stages (deep, REM) are only kept for nights from your watch.</string>
+    <string name="sleep_tap_edit">Tap a night to change or delete it.</string>
+    <string name="sleep_legend">The line shows the hours slept each day, counted on the day you woke up (naps and day sleep included; a night that crosses midnight counts once). Days with no data are skipped. Green 7 h or more, amber 6 to 7 h, red under 6 h. Data from Health Connect.</string>
+    <string name="sleep_info_title">How sleep affects the rest</string>
+    <string name="sleep_info">Fasting: after a short night (under 6 h), hunger is usually higher; in studies people ate about 385 kcal more the next day (Al Khatib et al. 2017). CavyLife shows a heads-up on Home during a fast after a short night.\n\nWorkouts: short sleep lowers the quality of big lifts and slows recovery. After a night under 6 h, the workout maker starts on Tired (one set less per exercise).\n\nWeight: losing weight while sleeping little tends to lose more muscle and less fat, so the weight goal is easier with 7 to 9 h.\n\nWhere it comes from: your watch or phone writes sleep to Health Connect; CavyLife only reads it (Me &gt; Health Connect &gt; Reconnect to allow it).</string>
+    <string name="fur_nelito">Domino (white and black)</string>
+    <string name="fur_oscar">Toffee (fluffy tricolour)</string>
+    <string name="cavy_3d">3D look</string>
+    <string name="fx_shade">Soft shading</string>
+    <string name="fx_shadow">Ground shadow</string>
+    <string name="fx_shine">Highlights and rim light</string>
+    <string name="fx_tilt">Tilt with the phone</string>
+    <string name="fx_moves">3D moves (head turns, spin hops, munching)</string>
+    <string name="vip_off">VIP off. Back to normal.</string>
+    <string name="vip_title">You are now a VIP!</string>
+    <string name="vip_thanks">Meet Domino and Toffee, two of the CavyLife cavies. Thank you for using the app, for every fast, every glass of water and every workout. They would give you a happy wheek!</string>
+    <string name="vip_unlocked">Every wardrobe item is unlocked</string>
+    <string name="vip_yay">Wheek wheek!</string>
+    <string name="eat_live_title">Eating window</string>
+    <string name="eat_live_text">Closes at %1$s</string>
+    <string name="log_meal">Log meal</string>
+    <string name="nt_eat_live">Eating window countdown</string>
+    <string name="wmap_title">Weight change map</string>
+    <string name="wmap_info_title">Why weight goes up and down</string>
+    <string name="wmap_none">Log your weight on at least two different days to see the map.</string>
+    <string name="wmap_line">Weight, last %1$d days</string>
+    <string name="wmap_weeks">Weekly average</string>
+    <string name="wmap_week_of">Week of %1$s</string>
+    <string name="wmap_legend">Dots are your weigh-ins, the line is the average of the last 7 days (it smooths out water swings), the dashed line is the forecast pace. Tap a dot for its value.</string>
+    <string name="wmap_info">Day-to-day weight can move 1 to 2 kg without any change in fat. Most of it is water: salty or carb-rich meals hold water (each gram of stored carbs keeps about 3 g of water), a fast or a low-carb day lets it go. Food still in your gut, hormones, a hard workout and poor sleep all add to it.
+
+So look at the weekly totals and the trend, not single days. For the most even numbers, weigh in the morning, after the toilet and before eating or drinking.</string>
+    <string name="goal_sleep">Sleep 7 hours or more on %1$d nights</string>
+    <string name="goal_lost">Lose %1$d kg from your first weigh-in</string>
+    <string name="goal_meals">Log %1$d meals</string>
+    <string name="goal_long">Finish a fast of %1$d hours</string>
+    <string name="goal_early">Finish a workout before 8:00</string>
+    <string name="goal_pokes">Poke your cavy %1$d times</string>
+    <string name="goal_opens">Open the app on %1$d days</string>
+    <string name="goal_tried">Try on %1$d wardrobe items</string>
+    <string name="goal_vip">Find the VIP easter egg</string>
+    <string name="goal_shares">Share %1$d workouts</string>
+    <string name="hint_pokes">Your cavy has a very pokeable nose…</string>
+    <string name="hint_opens">Keep coming back to visit</string>
+    <string name="hint_tried">Every outfit deserves a try</string>
+    <string name="hint_vip">Something is hiding near About, in Me…</string>
+    <string name="hint_shares">Show your workouts to your friends</string>
+    <string name="secret_badge">Secret badge</string>
+    <string name="make_cavy">Make your cavy</string>
+    <string name="mk_reset">Reset</string>
+    <string name="mk_breed">Breed</string>
+    <string name="mk_coat">Coat</string>
+    <string name="mk_own">Own colours</string>
+    <string name="mk_fur">Fur</string>
+    <string name="mk_patch">Patches</string>
+    <string name="mk_patch2">Second patches</string>
+    <string name="mk_none">None</string>
+    <string name="mk_auto">Auto</string>
+    <string name="mk_eyes">Eyes</string>
+    <string name="mk_ears">Ears</string>
+    <string name="mk_nose">Nose</string>
+    <string name="mk_size">Body size</string>
+    <string name="mk_size_auto">From BMI</string>
+    <string name="mk_size_note">If you pick a size, your cavy no longer follows your BMI. Pick From BMI to go back.</string>
+    <string-array name="breed_names"><item>American</item><item>Abyssinian</item><item>Teddy</item><item>Peruvian</item><item>Texel</item><item>Coronet</item><item>White-crested</item><item>Skinny</item></string-array>
+    <string-array name="eye_names"><item>Black</item><item>Brown</item><item>Ruby</item></string-array>
+    <string-array name="size_names"><item>Slim</item><item>Lean</item><item>Middle</item><item>Round</item><item>Chubby</item></string-array>
+    <string-array name="size3_names"><item>Small</item><item>Normal</item><item>Big</item></string-array>
+    <string-array name="ear_shapes"><item>Round</item><item>Pointy</item><item>Long</item></string-array>
+    <string-array name="cavy_colours"><item>White</item><item>Cream</item><item>Buff</item><item>Golden</item><item>Ginger</item><item>Red</item><item>Chocolate</item><item>Agouti</item><item>Lilac</item><item>Slate</item><item>Black</item></string-array>
+    <string name="mk_shape">Shape</string>
+    <string name="mk_position">Position</string>
+    <string name="mk_left_down">Left ear down</string>
+    <string name="mk_right_down">Right ear down</string>
+    <string name="mk_left_ear">Left ear</string>
+    <string name="mk_right_ear">Right ear</string>
+    <string-array name="ear_positions"><item>Up</item><item>One up, one down</item><item>Floppy</item></string-array>
+    <string name="mk_ear_size">Size</string>
+    <string name="part_main_goal">Main goal</string>
+    <string name="part_extra_goals">Other goals</string>
+    <string name="part_body">Body</string>
+    <string name="part_language">Language</string>
+    <string name="day_no_fast">%1$s: no fast</string>
+    <string name="legend_less">less</string>
+    <string name="legend_more">more</string>
+    <string name="forecast_sure">%1$s, from %2$d weigh-ins. It gets better with each one.</string>
+    <string-array name="forecast_sure"><item>Rough guess</item><item>Fair estimate</item><item>Good estimate</item></string-array>
+    <string-array name="what_ifs"><item>Fast 2h longer each day</item><item>One more workout a week</item><item>Eat a bit less (a snack less a day)</item></string-array>
+    <string name="next_7_days">Next 7 days</string>
+    <string name="more_q">Exercise done! What next?</string>
+    <string name="one_more_set">One more set</string>
+    <string name="water_late">Close to bed time: %1$s says small sips now, you will sleep better.</string>
+    <string name="share_app">Share app</string>
+    <string name="share_app_text">Try CavyLife, a cute guinea-pig fasting app: %1$s</string>
+    <string name="cal_done">Goal reached</string>
+    <string name="cal_short">Fasted, short of goal</string>
+    <string name="cal_none">No fast</string>
+    <string name="cal_running">%1$s: fasting now, %2$s so far</string>
+    <string-array name="module_names"><item>Water</item><item>Weight and body</item><item>Sleep</item><item>Exercise</item><item>Meals</item><item>Wardrobe and carrots</item><item>Coach</item><item>Medicine</item><item>Training together</item><item>Diabetic mode</item><item>Food</item><item>Heart and stress</item><item>Reading</item><item>Shopping</item><item>Habits</item></string-array>
+    <string-array name="module_notes"><item>Water target, glass, reminders</item><item>Weight log, forecast, body shape, photos</item><item>Sleep from Health Connect, sleep map</item><item>Exercise in the Habits tab, workouts, steps</item><item>Meal tips and meal log</item><item>Carrot coins, badges, outfits</item><item>Suggestions to change your fasting goal</item><item>Doses, reminders, refills</item><item>Workouts with a partner on one phone, challenges</item><item>Blood sugar log and fasting safety for diabetes (off unless you turn it on)</item><item>Food tab: what you eat, calories and protein for your goal</item><item>Heart rate and a stress estimate from your watch through Health Connect (off unless you turn it on)</item><item>Pages read per book, a daily goal and a reminder (off unless you turn it on)</item><item>Shopping list by shop, prices, usual items</item><item>Your own habits, things to quit, calm moments, focus timer</item></string-array>
+    <string name="me_modules">Modules</string>
+    <string name="modules_note">Turn off what you do not use. Your data stays; switch a module back on any time.</string>
+    <string name="modules_on">%1$d of %2$d on</string>
+    <string name="ob_modules">Pick your modules</string>
+    <string name="sleep_poor_workout">Your sleep scored %1$d/100 last night: Tired is a good pick today.</string>
+    <string name="sleep_quality">Quality %1$d/100</string>
+    <string name="sleep_rate_q">How did you sleep?</string>
+    <string name="sleep_stages">Deep %1$s · REM %2$s · Light %3$s · Awake %4$s</string>
+    <string name="sleep_quality_info">The quality score (0-100) comes from your watch sleep stages: time asleep, time awake in bed, deep sleep (about 15 %% or more is good) and REM (about 20 %% or more). Your morning rating counts too: both are averaged. Under 50, or under 6 h, counts as a rough night.</string>
+    <string name="med_title">Medicine</string>
+    <string name="med_manage">Manage</string>
+    <string name="med_none">Add your medicines to get a reminder for each dose.</string>
+    <string name="med_none_today">No doses today.</string>
+    <string name="med_add">Add medicine</string>
+    <string name="med_edit">Edit medicine</string>
+    <string name="med_time">Time for %1$s</string>
+    <string name="med_taken">Taken</string>
+    <string name="med_snooze">Snooze 10 min</string>
+    <string name="med_skip">Skip</string>
+    <string name="med_taken_earlier">Taken earlier…</string>
+    <string name="med_change_time">Change time</string>
+    <string name="med_when_taken">When did you take %1$s?</string>
+    <string name="med_skipped">skipped</string>
+    <string name="med_with_food">with food</string>
+    <string name="med_empty">empty stomach</string>
+    <string name="med_any">any time</string>
+    <string name="med_refill">%1$d days of pills left</string>
+    <string name="med_refill_card">%1$s: about %2$d days of pills left, time to refill.</string>
+    <string name="med_streak">%1$d days in a row on time</string>
+    <string name="med_food_clash">Take with food, but you are fasting until %1$s.</string>
+    <string name="med_empty_clash">Empty stomach: keep it at least 30 min before or 2 h after a meal.</string>
+    <string name="med_list">Your medicines</string>
+    <string name="med_history">History</string>
+    <string name="med_history_none">No doses yet.</string>
+    <string name="med_every_day">every day</string>
+    <string name="med_pills_left">%1$d left</string>
+    <string name="med_name">Name</string>
+    <string name="med_dose">Dose (e.g. 1 pill, 10 mg)</string>
+    <string name="med_times">Times</string>
+    <string name="med_add_time">Add time</string>
+    <string name="med_days">Days</string>
+    <string name="med_food_q">Take it</string>
+    <string name="med_pills">Pills left</string>
+    <string name="med_per_dose">Per dose</string>
+    <string name="med_delete_q">Delete %1$s?</string>
+    <string name="med_delete_note">Its history stays.</string>
+    <string name="med_next">NEXT · %1$s</string>
+    <string name="med_all_done">All done for today ✅</string>
+    <string name="med_refill_title">Time to refill</string>
+    <string name="med_move_today">Only today, at %1$s</string>
+    <string name="med_move_always">Every day at %1$s</string>
+    <string name="med_moved_today">%1$s moved to %2$s today</string>
+    <string name="med_moved_always">%1$s is now at %2$s every day</string>
+    <string name="gear_all">All</string>
+    <string name="gear_none">None</string>
+    <string name="save_for_later">Save for later</string>
+    <string name="next_week">Next week</string>
+    <string name="start_now">Start now</string>
+    <string-array name="extips_general">
+        <item>A 10 minute walk after a meal helps keep your blood sugar steady.</item>
+        <item>Warm up for 5 minutes before lifting: your joints will thank you.</item>
+        <item>Muscles recover and grow best with enough sleep: aim for 7 to 9 hours.</item>
+        <item>Drink water during your workout, even when fasting.</item>
+        <item>Add a little weight or one more rep each week to keep getting stronger.</item>
+        <item>Stretch after training, while your muscles are warm.</item>
+        <item>Take the stairs: small moves add up over the day.</item>
+        <item>Slow down the lowering part of each rep for more muscle work.</item>
+    </string-array>
+    <string name="mk_tap_body">Tap the muscles you want to train (tap again to remove):</string>
+    <string name="wk_today_done">Today workout is done ✓</string>
+    <string name="wk_rest_day">Rest day today 😴</string>
+    <string name="wk_no_plan">No plan yet</string>
+    <string name="wk_no_plan_note">Make your week and the cavy plans each day for you.</string>
+    <string name="wk_next">Next: %1$s · %2$s ›</string>
+    <string name="wk_hide_week">Hide the week</string>
+    <string name="wk_see_week">See the week</string>
+    <string name="card_last">Last workout</string>
+    <string name="wk_last_line">%1$d sets · %2$d min</string>
+    <string name="wk_on_target">%1$d of %2$d muscles on target</string>
+    <string name="wk_recovering">%1$d muscles still recovering</string>
+    <string name="wk_rec_note">How rested each muscle is after your workouts. Tap a muscle for details.</string>
+    <string name="wk_rested">Rested</string>
+    <string name="wk_recovering_short">Recovering</string>
+    <string name="wk_just_trained">Just trained</string>
+    <string name="wk_never">Not trained yet.</string>
+    <string name="wk_last_trained">Last trained %1$s:</string>
+    <string name="wk_sets">%1$d sets</string>
+    <string name="wk_ready_now">Ready to train now</string>
+    <string name="wk_make_for_these">Make a workout for these</string>
+    <string name="wk_last7">Last 7 days</string>
+    <string name="wk_rest">Rest</string>
+    <string name="wk_sets_note">Hard sets per muscle this week (target %1$d). Tap a muscle for its weeks and exercises.</string>
+    <string name="wk_used">Exercises used (last 4 weeks): %1$s</string>
+    <string name="wk_trend">Total sets each week</string>
+    <string name="wk_add">What to add this week</string>
+    <string name="wk_for_goal">For your goal</string>
+    <string name="wk_make_routine">Make a routine with these</string>
+    <string name="wk_routine_saved">Saved to My routines: %1$s</string>
+    <string name="card_stats_ex">Weekly sets and recovery</string>
+    <string name="card_tiles">Library and lists</string>
+    <string-array name="wk_goal_why">
+        <item>To lose weight, the big muscles burn the most: legs, glutes and back.</item>
+        <item>For health, strong legs, glutes, back and core keep you moving well and protect your posture.</item>
+        <item>For a steady habit, keep the whole body balanced, a little of everything.</item>
+        <item>To build muscle, give the main movers enough sets each week.</item>
+    </string-array>
+    <string name="arrange_move">Drag to move</string>
+    <string name="arrange_hint">Hold a card to move it. Drag its corner to make it full, half or small.</string>
+    <string name="arrange_empty">Nothing to show right now. It appears when there is something.</string>
+    <string name="arrange_resize">Drag to resize</string>
+    <string name="arrange_hide">Show or hide</string>
+    <string name="size_full">Full</string>
+    <string name="size_half">Half</string>
+    <string name="size_compact">Small</string>
+    <string name="size_open">Open</string>
+    <string name="size_fold">Fold</string>
+    <string name="wp_when">When</string>
+    <string name="wp_where">Where</string>
+    <string name="wp_effort">Effort</string>
+    <string name="wp_sets_volume">%1$d sets · %2$s kg lifted in total</string>
+    <string name="wp_records">%1$d new personal records</string>
+    <string name="wp_muscles">Muscles worked</string>
+    <string name="wp_exercises">Exercises</string>
+    <string name="prs_all">All personal records</string>
+    <string name="glasses_today">%1$d drinks today</string>
+    <string name="taken_of">%1$d of %2$d taken today</string>
+    <string name="last_weighed">Weighed %1$s</string>
+    <string name="cs_title">%1$s is watching your fasts</string>
+    <string name="cs_off">Coach suggestions are off. Turn them on in Me → Fasting plan.</string>
+    <string name="cs_no_fasts">Finish your first fast and %1$s starts learning what suits you.</string>
+    <string name="cs_struggled">Your last fast was hard. If the next one is too, I will suggest an easier goal.</string>
+    <string name="cs_at_max">You are at your longest fast (%1$s). Keep it steady.</string>
+    <string name="cs_wait">You just moved up. I will look again from %1$s.</string>
+    <string name="cs_building">Comfortable fasts at %2$s: %1$d of 3. After 3, I may suggest %3$s.</string>
+    <string name="ms_none">Tap Eat now when you eat. After a few days I can tell how your fasting fits your meals.</string>
+    <string name="ms_fits">Your meals fit your plan 👍</string>
+    <string name="ms_meals">%1$d meals logged in the last 7 days</string>
+    <string name="ms_first">First meal usually at %1$s</string>
+    <string name="ms_window">You eat over about %1$s of your %2$s window</string>
+    <string name="steps_week_avg">7-day average: %1$s</string>
+    <string name="steps_goal_days">Goal reached on %1$d of %2$d days</string>
+    <string name="weight_to_go">%1$s kg to your target</string>
+    <string name="goal_window">Eating window: %1$s</string>
+    <string name="goal_fasts_at">%1$d fasts at this goal</string>
+    <string name="cavy_eating_plain">Enjoy your meal!</string>
+    <string name="cavy_thirsty_plain">Time to drink some water.</string>
+    <string name="water_late_plain">Close to bed time: small sips now help you sleep better.</string>
+    <string name="steps_done_plain">Step goal done!</string>
+    <string name="cs_no_fasts_plain">Finish your first fast and the coach starts learning what suits you.</string>
+    <string name="cs_title_plain">Coach</string>
+    <string name="coach_title_plain">Coach suggestion</string>
+    <string name="well_done_plain">Well done!</string>
+    <string name="rest_over_text_plain">Next set!</string>
+    <string name="n_goal_text_plain">%1$s done. End now or keep going.</string>
+    <string name="n_water_title_plain">Time to drink water</string>
+    <string name="serious_mode">Serious mode</string>
+    <string name="serious_on">Serious mode on</string>
+    <string name="serious_off">Back to cavy mode</string>
+    <string name="serious_note">For using the app in public: no cavy, no animations, calm colours and plain words. Carrots and badges are still earned and show up when you turn it off.</string>
+    <string name="serious_auto">Turn on during workouts</string>
+    <string name="serious_auto_note">Serious while a workout is running, back to normal when it ends.</string>
+    <string name="cardio_week">%1$d this week · %2$d min</string>
+    <string name="cardio_last">Last: %1$s</string>
+    <string name="med_days_left">Pills for %1$d more days</string>
+    <string name="med_week_taken">Taken %1$d times in the last 7 days</string>
+    <string name="card_trend">Weight trend</string>
+    <string name="trend_wait">Log your weight on two different days to see the trend.</string>
+    <string name="train_together">Train together</string>
+    <string name="cp_who">Who is training with you?</string>
+    <string name="cp_add">Add someone</string>
+    <string name="cp_how">How do you want to start?</string>
+    <string name="cp_plan">Plan for today</string>
+    <string name="cp_maker">Let the cavy make one</string>
+    <string name="cp_routine">From a routine</string>
+    <string name="cp_free">Free workout</string>
+    <string name="cp_history">History</string>
+    <string name="cp_name">Name</string>
+    <string name="cp_kg">Body weight (kg)</string>
+    <string name="cp_new">New training partner</string>
+    <string name="cp_edit">Edit partner</string>
+    <string name="cp_exp_new">Beginner</string>
+    <string name="cp_exp_some">Some training</string>
+    <string name="cp_exp_exp">Experienced</string>
+    <string name="cp_you">You</string>
+    <string name="cp_your_turn">Your turn</string>
+    <string name="cp_their_turn">Their turn</string>
+    <string name="cp_with">With %1$s</string>
+    <string name="cp_none">No workouts together yet.</string>
+    <string name="cp_workouts">%1$d workouts together</string>
+    <string name="cr_lifted">You %1$s kg · %2$s %3$s kg</string>
+    <string name="cr_team_yes">Team goal: every set done by both!</string>
+    <string name="cr_team_no">Team goal: not every set done this time</string>
+    <string name="cr_duel">Last-set duel: you %1$d – %2$d %3$s</string>
+    <string name="cr_better">Beat your last time: you %1$d · %2$s %3$d</string>
+    <string name="cr_total">Together: %1$s kg</string>
+    <string name="cr_total_last">Together: %1$s kg (last time %2$s kg)</string>
+    <string name="cr_streak">%1$d weeks in a row training together</string>
+    <string name="goal_couples">Do %1$d workouts together</string>
+    <string name="goal_couple_weeks">Train together %1$d weeks in a row</string>
+    <string name="n_group">%d from CavyLife</string>
+    <string name="whats_new">What is new</string>
+    <string-array name="rn_1_29">
+        <item>New: this What is new note after each update (also in Me, About)</item>
+        <item>Tap the menu you are on to jump back to the top</item>
+        <item>Notifications fold into one group when there are several</item>
+        <item>Share app link works again</item>
+        <item>Fixes: cut buttons in Portuguese, Toffee ears and name, full water glass</item>
+    </string-array>
+    <string-array name="rn_1_28">
+        <item>Train together on one phone: partners take turns, the partner set is your rest</item>
+        <item>Each partner keeps their own weights, records and history</item>
+        <item>Challenges, couple streak, carrots and badges</item>
+    </string-array>
+    <string-array name="rn_1_27">
+        <item>The rest of the screens in the new look</item>
+        <item>Buttons wrap instead of cutting words</item>
+    </string-array>
+    <string-array name="rn_1_26">
+        <item>New cosy look: new letters, title bands and drawn icons</item>
+        <item>Serious mode: no cavy or animations, for the gym</item>
+        <item>Body weight split into weight now, trend and recent</item>
+        <item>Workouts is the first Exercise tab</item>
+    </string-array>
+    <string name="mk_item">1 item</string>
+    <string name="goal_stairs">Climb %1$d flights of stairs</string>
+    <string name="stairs_title">Took the stairs</string>
+    <string name="stairs_ask">How many flights?</string>
+    <string name="stairs_hint">A flight is one floor, about 10 to 12 steps.</string>
+    <string name="stairs_flights">%1$d flights</string>
+    <string name="stairs_flight">1 flight</string>
+    <string name="stairs_today">%1$d of %2$d flights today</string>
+    <string name="stairs_goal">Daily stairs goal (flights)</string>
+    <string name="stairs_logged">%1$d flights of stairs logged</string>
+    <string name="card_stairs">Stairs</string>
+    <string name="ring_open">Open</string>
+    <string name="es_machine_rest">Extra rest when changing exercise</string>
+    <string name="es_machine_rest_hint">Time to walk to the next machine, added to the rest after the last set of an exercise.</string>
+    <string name="same_muscle">Same muscle</string>
+    <string-array name="rn_1_30">
+        <item>Took the stairs: log flights from Home, Move, the exercise widget or the notification. Daily goal, calories, carrots and badges</item>
+        <item>The Home ring shows what you did: workouts, stairs, medicine, meals, hunger and water. Tap one to see it or open it</item>
+        <item>Extra rest when you move to the next exercise (Me, Workout defaults)</item>
+        <item>Swapping an exercise can now pick any muscle</item>
+    </string-array>
+    <string name="med_warning">Timing warning</string>
+    <string-array name="rn_1_30_1">
+        <item>Calmer round ring; what you did sits on a dotted track inside it</item>
+        <item>Tidier medicine card: Taken right next to the name</item>
+    </string-array>
+    <string name="ring_pick">Which one?</string>
+    <string name="gl_title">Blood sugar</string>
+    <string name="gl_log">Log blood sugar</string>
+    <string name="gl_log_short">Log sugar</string>
+    <string name="gl_value">Blood sugar</string>
+    <string name="gl_ketones">Blood ketones (optional)</string>
+    <string name="gl_none">No readings yet. Log one with your meter or sensor.</string>
+    <string name="gl_next">Next check at %1$s</string>
+    <string name="gl_feel_low">I feel low (shaky, sweaty, dizzy)</string>
+    <string name="gl_chart">Readings</string>
+    <string name="gl_history">All readings</string>
+    <string name="gl_day">Day</string>
+    <string name="gl_week">Week</string>
+    <string name="gl_month">Month</string>
+    <string name="gl_all">All</string>
+    <string name="gl_below">Below 70</string>
+    <string name="gl_in">70–180</string>
+    <string name="gl_above">Above 180</string>
+    <string name="gl_in_short">in range</string>
+    <string name="gl_none_range">No readings in this time.</string>
+    <string name="gl_stats">Lowest %1$d · average %2$d · highest %3$d mg/dL\n%4$d%% in 70–180 (green) · readings: %5$d</string>
+    <string name="gl_range_note">Ask your care team for your own target range.</string>
+    <string name="gl_ask_fast_start">Starting a fast: check your sugar first.</string>
+    <string name="gl_ask_fast_end">Ending your fast: how is your sugar?</string>
+    <string name="gl_ask_workout_start">Exercise can lower your sugar: check it before you start.</string>
+    <string name="gl_ask_workout_end">Workout done: check your sugar.</string>
+    <string name="gl_ask_meal">About 2 hours after your meal: check your sugar.</string>
+    <string name="gl_sglt2">You take an SGLT2 medicine (-gliflozin). On fasts longer than overnight, ketoacidosis can happen even with normal sugar. Talk to your doctor before longer fasts and check ketones.</string>
+    <string name="gl_n_title">Time to check your blood sugar</string>
+    <string name="gl_n_text">You are fasting. Log a reading to stay safe.</string>
+    <string name="gw_low_t">Low sugar: break your fast now</string>
+    <string name="gw_low_nofast_t">Low sugar: treat it now</string>
+    <string name="gw_urgent_low_t">Very low sugar: act now</string>
+    <string name="gw_high_t">High sugar: break your fast</string>
+    <string name="gw_ketones_t">Check your ketones</string>
+    <string name="gw_recheck_t">Getting low: check again soon</string>
+    <string name="gw_ket_amber_t">Ketones are up: end your fast</string>
+    <string name="gw_ket_red_t">High ketones: call your doctor now</string>
+    <string name="gw_ket_urgent_t">Very high ketones: get emergency help</string>
+    <string name="gw_symptoms">Feeling shaky, sweaty, dizzy, confused or unwell during a fast means you should break it, whatever the number.</string>
+    <string name="gw_low_steps">Eat or drink 15 g of fast sugar (glucose tablets, half a glass of juice or regular soda, or 1 tablespoon of sugar or honey). Check again in 15 minutes and repeat until you are above 100 mg/dL. Then eat a meal or snack.</string>
+    <string name="gw_urgent_low">Below 54 mg/dL is serious. Tell someone near you. If you were given glucagon, someone can use it. If you cannot swallow safely or feel like passing out, call 112. Tell your doctor about this low.</string>
+    <string name="gw_high">Above 300 mg/dL while fasting: break the fast, drink water, and check again in 1 to 2 hours. Contact your care team if it stays high.</string>
+    <string name="gw_ketones">Your sugar is 240 mg/dL or more. Check your blood or urine ketones and log them here.</string>
+    <string name="gw_recheck">Between 70 and 90 mg/dL while fasting: check again within 1 hour. Break the fast if it drops below 70 or you feel unwell.</string>
+    <string name="gw_ket_amber">Ketones from 0.6 to 1.5 mmol/L: end the fast, drink water, follow your sick-day plan and contact your care team.</string>
+    <string name="gw_ket_red">Ketones of 1.5 mmol/L or more mean a serious risk of ketoacidosis. End the fast and call your doctor now.</string>
+    <string name="gw_ket_urgent">Ketones of 3.0 mmol/L or more, vomiting or hard breathing: go to emergency care or call 112.</string>
+    <string name="gw_not_doctor">CavyLife is not a medical device and does not replace your doctor. Never change insulin or medicine doses without your care team.</string>
+    <string name="gw_end_fast">End fast now</string>
+    <string name="gw_call">Call 112</string>
+    <string name="gw_fast_note">Stopped for blood sugar safety</string>
+    <string name="dm_title">Diabetes</string>
+    <string name="dm_setup_title">Diabetic mode</string>
+    <string name="dm_doctor_note">Fasting with diabetes should be agreed with your doctor, especially with type 1, insulin or sulfonylureas, pregnancy, kidney disease, or past severe lows or ketoacidosis. CavyLife helps you log and warns you, but it is not medical advice.</string>
+    <string name="dm_type_q">Which type do you have?</string>
+    <string name="dm_type1">Type 1</string>
+    <string name="dm_type2">Type 2 or prediabetes</string>
+    <string name="dm_meds_q">Do you take any of these?</string>
+    <string name="dm_understand">I understand</string>
+    <string name="dm_not_now">Not now</string>
+    <string name="dm_cap">Longest fast</string>
+    <string name="dm_cap_auto">Automatic (%1$dh)</string>
+    <string name="dm_cap_note">Fasts stop at this length while diabetic mode is on. Ask your doctor what is safe for you.</string>
+    <string name="dm_prompts">Ask me for a reading</string>
+    <string name="dm_checks_note">While fasting you get a check reminder every %1$d hours (in your awake hours), and sooner after a low or high reading.</string>
+    <string name="dm_hc">Read blood sugar from Health Connect</string>
+    <string name="dm_hc_note">Only if your meter or sensor app writes to Health Connect. Everything works with typing readings in.</string>
+    <string name="med_insulin">This is insulin</string>
+    <string name="med_insulin_fast">Insulin while fasting can cause lows: check your sugar and follow your doctor plan.</string>
+    <string name="meal_carbs">Carbs (optional)</string>
+    <string-array name="dm_meds"><item>Insulin</item><item>Sulfonylurea (e.g. gliclazide, glimepiride)</item><item>SGLT2 inhibitor (e.g. dapagliflozin, empagliflozin)</item></string-array>
+    <string-array name="dm_prompts"><item>When a fast starts and ends</item><item>Before and after workouts</item><item>2 hours after meals</item></string-array>
+    <string-array name="rn_1_31">
+        <item>The ring icons now sit on the ring in its colours; where they overlap, a tap lets you pick one</item>
+    </string-array>
+    <string name="cp_together">Together</string>
+    <string name="cp_turns">Take turns</string>
+    <string name="cp_together_now">You and %1$s at the same time</string>
+    <string name="cp_training_title">Partner training</string>
+    <string name="cp_n_together">%1$d workouts together</string>
+    <string name="cp_main_title">Main partner</string>
+    <string name="cp_main_pick">Pick your main training partner</string>
+    <string name="cp_streak_weeks">%1$d weeks in a row</string>
+    <string name="cp_lifted_together">%1$s lifted together</string>
+    <string name="cp_duels">Duels %1$d : %2$d</string>
+    <string name="cp_last_together">Last: %1$s</string>
+    <string name="cp_stats">Together</string>
+    <string name="cp_s_workouts">Workouts together</string>
+    <string name="cp_s_minutes">Time together</string>
+    <string name="cp_s_streak">Weeks in a row</string>
+    <string name="cp_s_lifted">Lifted together</string>
+    <string name="cp_s_duels">Last-set duels (you : them)</string>
+    <string name="cp_s_team">Team goals reached</string>
+    <string name="cp_s_improved">Beat your last time (you : them)</string>
+    <string name="cp_s_last">Last workout together</string>
+    <string name="cp_their_records">Their records and history</string>
+    <string name="cp_main_change">Main partner</string>
+    <string name="cp_one_together">1 workout together</string>
+    <string name="cp_streak_week">This week together</string>
+    <string-array name="rn_1_32">
+        <item>Train together: each exercise can be done at the same time (Together) or taking turns; cardio starts as Together</item>
+        <item>New Workouts cards: Partner training (every workout with a partner) and Main partner (your stats together)</item>
+    </string-array>
+    <string name="pick_date">Pick a date</string>
+    <string name="stairs_when">When</string>
+    <string-array name="rn_1_32_1">
+        <item>Adding or editing a fast: pick any date from a calendar</item>
+        <item>Editing stairs: change only when and how many flights</item>
+    </string-array>
+    <string name="drive_title">Google Drive</string>
+    <string name="drive_auto">Save to Google Drive automatically</string>
+    <string name="drive_note">Saves your data (and progress photos) in a hidden CavyLife folder in your own Drive, about a minute after each change. Only this app can see it. On a new phone, choose Restore from Google Drive when you start.</string>
+    <string name="drive_sync_now">Save now</string>
+    <string name="drive_restore">Restore</string>
+    <string name="drive_restore_setup">Restore from Google Drive</string>
+    <string name="drive_restore_q">Restore from Google Drive?</string>
+    <string name="drive_restore_text">Everything on this phone is replaced by what is saved in your Drive.</string>
+    <string name="drive_restored">Restored from Google Drive.</string>
+    <string name="drive_nothing">Nothing saved in this Google account yet.</string>
+    <string name="drive_saved">Saved to Google Drive.</string>
+    <string name="drive_cancelled">Google sign-in was cancelled.</string>
+    <string name="drive_error">Google Drive problem: %1$s</string>
+    <string name="drive_signin">Google access ran out: turn the switch off and on again.</string>
+    <string name="drive_last">Last saved %1$s</string>
+    <string name="lic_gms">Lets you allow CavyLife to use its own hidden folder in your Google Drive, finds the other phone for two-phone workouts and reads the pairing QR.</string>
+    <string-array name="rn_1_33">
+        <item>Google Drive auto-save (Me, Backup): your data and progress photos in a hidden folder of your own Drive, restored on a new phone from the first setup screen</item>
+    </string-array>
+    <string-array name="rn_1_33_1">
+        <item>Add or edit a fast in the history as \"Still going\", for a fast you forgot to start</item>
+        <item>The eating window now starts at your first meal after a fast</item>
+    </string-array>
+    <string name="tp_title">Two phones</string>
+    <string name="tp_show_qr">Show my QR</string>
+    <string name="tp_scan">Scan their QR</string>
+    <string name="tp_your_name">Your name (shown on the other phone)</string>
+    <string name="tp_both">We both control</string>
+    <string name="tp_i_lead">I lead</string>
+    <string name="tp_scan_hint">On the other phone: Train together, then Scan their QR</string>
+    <string name="tp_searching">Looking for the other phone…</string>
+    <string name="tp_connected">Connected to %1$s</string>
+    <string name="tp_wait_start">Waiting for %1$s to start the workout</string>
+    <string name="tp_busy">Finish or discard your own workout to join</string>
+    <string name="tp_lost">%1$s is out of reach, trying again…</string>
+    <string name="tp_led">%1$s leads this workout</string>
+    <string name="tp_stop">Disconnect</string>
+    <string name="tp_partner_edits">Partner can change the workout</string>
+    <string name="tp_bad_qr">That is not a CavyLife QR</string>
+    <string name="tp_scan_failed">The QR scanner did not open. Check that Google Play services is up to date.</string>
+    <string name="tp_perm">CavyLife needs Nearby devices to find the other phone</string>
+    <string name="lic_zxing">Draws the QR code that pairs two phones.</string>
+    <string-array name="rn_1_34">
+        <item>Two phones: train together with each person on their own phone. One shows a QR in Train together, the other scans it. No internet needed</item>
+        <item>Choose \"We both control\" or \"I lead\". If the phones lose each other, both keep going and reconnect by themselves</item>
+        <item>The other person is saved as your partner, and the workout is saved on both phones</item>
+    </string-array>
+    <string name="cardio_part">Cardio</string>
+    <string name="mk_cardio">Cardio part</string>
+    <string name="mk_cardio_note">10 to 15 minutes of cardio. For losing weight, health and discipline it comes first; for muscle it comes after the weights, so you lift fresh.</string>
+    <string name="mk_cardio_on">Warm-up and cardio on</string>
+    <string-array name="cardio_names">
+        <item>Walk</item>
+        <item>Jog</item>
+        <item>Run</item>
+        <item>Bike</item>
+        <item>Rower</item>
+        <item>Elliptical</item>
+        <item>Stairs</item>
+    </string-array>
+    <string name="more_right">More to the right</string>
+    <string name="more_left">More to the left</string>
+    <string name="next_machine">Next machine</string>
+    <string name="machine_ready">Ready, let\'s go</string>
+    <string name="machine_busy_short">Busy now</string>
+    <string name="machine_not_here">Not at this gym</string>
+    <string name="cp_their_side">%1$s\'s side</string>
+    <string name="cp_back_to_me">Back to me</string>
+    <string name="exh_title">History</string>
+    <string name="exh_none">No sessions with this exercise yet.</string>
+    <string name="exh_1rm">Estimated 1-rep max</string>
+    <string name="exh_best">Best set</string>
+    <string name="exh_sessions">Sessions</string>
+    <string name="exh_graph">Estimated 1-rep max over time</string>
+    <string name="exh_note">Note</string>
+    <string name="exh_note_hint">Seat at 4, narrow grip…</string>
+    <string name="plates_line">Bar %1$s + each side: %2$s</string>
+    <string name="effort_q">How was that set?</string>
+    <string-array name="efforts">
+        <item>Easy</item>
+        <item>Good</item>
+        <item>Hard</item>
+    </string-array>
+    <string name="n_next">next: %1$s</string>
+    <string name="vs_last">%1$s vs last time</string>
+    <string name="vs_same">= same as last time</string>
+    <string-array name="log_views">
+        <item>List</item>
+        <item>Calendar</item>
+        <item>Stats</item>
+    </string-array>
+    <string-array name="log_kinds">
+        <item>All</item>
+        <item>Gym</item>
+        <item>Couples</item>
+        <item>Cardio</item>
+        <item>Stairs</item>
+        <item>Other</item>
+    </string-array>
+    <string name="log_search">Search a workout or exercise</string>
+    <string name="log_none_found">Nothing here.</string>
+    <string name="log_no_day">No workouts this day.</string>
+    <string name="log_this_month">This month</string>
+    <string name="log_vs_week">Compared with last week</string>
+    <string name="log_vs_month">Compared with last month</string>
+    <string name="log_workouts">Workouts</string>
+    <string name="log_time">Time</string>
+    <string name="log_lifted">Lifted</string>
+    <string name="log_sets">Working sets</string>
+    <string name="log_sets_muscle">Sets per muscle</string>
+    <string name="lv_or">or level %1$d</string>
+    <string name="lv_level">Level %1$d</string>
+    <string name="lv_short">Lv %1$d</string>
+    <string name="lv_xp">%1$d / %2$d XP to level %3$d</string>
+    <string name="lv_up_title">Level %1$d!</string>
+    <string name="lv_up_text">%1$s grew stronger with every fast, workout and glass of water.</string>
+    <string name="lv_up_plain">Every fast, workout and glass of water counts.</string>
+    <string name="lv_unlocked">Unlocked: %1$s</string>
+    <string name="lv_how">XP: a fast 10 (+5 at its goal), a workout 10, a day at your water goal 3, a day at your reading goal 3, a habit 1 (up to 5 a day), every 5 flights of stairs 1. Levels never go down.</string>
+    <string name="rc_title">Your last week</string>
+    <string name="rc_fasts">%1$d fasts, %2$d at goal</string>
+    <string name="rc_longest">Longest fast: %1$s</string>
+    <string name="rc_workouts">%1$d workouts, %2$s</string>
+    <string name="rc_water">Water goal reached on %1$d days</string>
+    <string name="rc_weight">Weight: %1$s</string>
+    <string name="rc_prs">%1$d new records</string>
+    <string name="rc_flights">%1$d flights of stairs</string>
+    <string name="rc_none">A quiet week. This one is new.</string>
+    <string name="card_recap">Last week</string>
+    <string name="meas_title">Body measurements</string>
+    <string name="meas_log">Measure</string>
+    <string name="meas_none">Measure your waist, hips and more to see changes the scale misses.</string>
+    <string name="meas_hint">Measure in the morning, tape snug but not tight. Leave empty what you skip.</string>
+    <string-array name="measure_parts">
+        <item>Waist</item>
+        <item>Hips</item>
+        <item>Chest</item>
+        <item>Arm</item>
+        <item>Thigh</item>
+        <item>Neck</item>
+    </string-array>
+    <string name="delete_last">Delete last</string>
+    <string name="stairs_page">Stairs</string>
+    <string name="st_climbed">%1$s climbed so far</string>
+    <string name="st_week">This week: %1$s, %2$s up</string>
+    <string name="st_equals">That\'s %1$s × %2$s</string>
+    <string name="st_next">Climbing: %1$s</string>
+    <string name="st_to_go">%1$s to go to the top (%2$s)</string>
+    <string name="st_graph">Flights</string>
+    <string name="st_none">No stairs yet.</string>
+    <string name="st_most">Most: %1$d flights</string>
+    <string name="st_ladder">Landmarks</string>
+    <string name="st_note">One flight is about one storey, 3 m (10 ft).</string>
+    <string-array name="st_periods"><item>Week</item><item>Month</item><item>Year</item></string-array>
+    <string-array name="landmarks">
+        <item>A five-storey building</item>
+        <item>Belém Tower</item>
+        <item>Statue of Liberty</item>
+        <item>Big Ben</item>
+        <item>Cristo Rei</item>
+        <item>Eiffel Tower</item>
+        <item>Empire State Building</item>
+        <item>Burj Khalifa</item>
+        <item>Serra da Estrela</item>
+        <item>Mount Pico</item>
+        <item>Mont Blanc</item>
+        <item>Kilimanjaro</item>
+        <item>Mount Everest</item>
+        <item>The edge of space</item>
+    </string-array>
+    <string-array name="rn_1_35">
+        <item>A calmer, cleaner look across the app</item>
+        <item>The workout screen fits without scrolling; every option is in the ⋮ menu. A new-machine card lets you say a machine is busy or not here</item>
+        <item>Warm-up and cardio picked for your goal, with a treadmill speed for your level and build</item>
+        <item>Tap an exercise for its history and 1-rep-max graph. Add notes, see plates per side, rate each set Easy / Good / Hard, and keep your own rest per exercise</item>
+        <item>Done, +30 s and Skip right from the lock screen</item>
+        <item>Workout history with search, filters, a calendar and week/month stats</item>
+        <item>Couples: your partner\'s side is tinted and follows the turn; back undoes one person at a time</item>
+        <item>Cavy levels, a weekly recap, body measurements, and a stairs page that compares your climb to landmarks</item>
+    </string-array>
+    <string-array name="rn_1_35_1">
+        <item>After a fast, the eating-window notification stays: it waits for your first meal (with Log meal), then counts down</item>
+    </string-array>
+    <string-array name="rn_1_35_2">
+        <item>If notifications are off (for example after restoring a backup), the app asks to turn them on, so the fasting and eating-window countdowns show again</item>
+    </string-array>
+    <string name="w_closes">closes %1$s</string>
+    <string-array name="rn_1_35_3">
+        <item>Widgets show the time left as \"3h 34m\" and when the eating window closes, refreshed every minute, so they are right on every phone</item>
+    </string-array>
+    <string-array name="rn_1_36">
+        <item>The workout notification shows on the lock screen, with Done, +30 s and Skip</item>
+        <item>Rest sound volume slider in Me › Exercise; tapping Easy makes the next sets heavier right away</item>
+        <item>Sharing a workout shows every exercise and set, the totals and your partner\'s sets</item>
+        <item>Medicines: \"Taken earlier…\" and change the time of a taken dose</item>
+        <item>Wardrobe: new cowboy hat, change the colour of hats, glasses and scarves, rewards open on the new item; badges of the same challenge are together</item>
+        <item>Faster exercise lists; Sets this week shows the most trained muscles first; with a 1 kg weight step, suggested weights are whole kilos</item>
+    </string-array>
+    <string name="tab_food">Food</string>
+    <string name="fd_targets">Targets</string>
+    <string name="fd_setup_title">Set up Food</string>
+    <string name="fd_setup_note">The cavy works out your daily calories and protein from your weight, height, age, goal and workouts.</string>
+    <string name="fd_born">Year you were born</string>
+    <string name="fd_sex">Body</string>
+    <string name="fd_activity">Your day</string>
+    <string name="fd_diet">Diet</string>
+    <string name="fd_own_kcal">My own daily kcal (optional)</string>
+    <string name="fd_target_line">%1$d kcal · protein %2$d g · carbs %3$d g · fat %4$d g</string>
+    <string name="fd_need_profile">Finish the app setup first (height and goal).</string>
+    <string name="fd_adjust_down">The cavy took away %1$d kcal: your weight is not moving the way your goal needs.</string>
+    <string name="fd_adjust_up">The cavy added %1$d kcal: your weight is moving faster than is healthy for your goal.</string>
+    <string name="fd_left">%1$d kcal left</string>
+    <string name="fd_left_short">kcal left</string>
+    <string name="fd_over">%1$d kcal over</string>
+    <string name="fd_eaten">%1$d of %2$d kcal</string>
+    <string name="fd_protein">Protein</string>
+    <string name="fd_carbs">Carbs</string>
+    <string name="fd_fat">Fat</string>
+    <string name="fd_unknown">Meals with no food logged: %1$d (not counted)</string>
+    <string name="fd_add_food">Add food</string>
+    <string name="fd_ate_out">Ate out</string>
+    <string name="fd_quick">Quick add</string>
+    <string name="fd_meal">Meal</string>
+    <string name="fd_meal_empty">No food logged in this meal.</string>
+    <string name="fd_no_meals">Nothing eaten this day.</string>
+    <string name="fd_save_recipe">Save as recipe</string>
+    <string name="fd_search">Search foods</string>
+    <string name="fd_new_food">New food</string>
+    <string name="fd_per100">%1$d kcal / 100 %2$s</string>
+    <string name="fd_added">Added: %1$s</string>
+    <string name="fd_grams">Grams</string>
+    <string name="fd_out_note">Where / what (optional)</string>
+    <string name="fd_out_kcal">Or type the kcal</string>
+    <string name="fd_name">Name</string>
+    <string name="fd_per100_head">Per 100 g</string>
+    <string name="fd_portion_g">One portion in grams (optional)</string>
+    <string name="fd_no_recipes">Save a meal as a recipe (⋮ on a meal) to log it again with one tap.</string>
+    <string name="fd_nothing">Nothing found. Try another word, or add it in My foods.</string>
+    <string name="lic_usda">Food values (calories, protein, carbs, fat, fibre) of the food list</string>
+    <string-array name="fd_unit_names"><item>piece</item><item>slice</item><item>spoon</item><item>glass</item></string-array>
+    <string-array name="fd_sexes"><item>Male</item><item>Female</item></string-array>
+    <string-array name="fd_activities"><item>Mostly sitting</item><item>On my feet</item><item>Physical work</item></string-array>
+    <string-array name="fd_diets"><item>Balanced / Mediterranean</item><item>Low-carb</item><item>Keto</item><item>High protein</item><item>Vegetarian</item><item>Vegan</item></string-array>
+    <string-array name="fd_lists"><item>Recent</item><item>Favourites</item><item>My foods</item><item>Recipes</item><item>All</item><item>Meals</item><item>Past meals</item><item>Sweets</item><item>Salty</item><item>Bought</item></string-array>
+    <string-array name="fd_out_sizes"><item>Small (~500 kcal)</item><item>Normal (~800 kcal)</item><item>Big (~1200 kcal)</item></string-array>
+    <string-array name="rn_1_37">
+        <item>New Food tab: set it up once and the cavy works out your daily calories, protein, carbs and fat from your goal, body, workouts and weight trend</item>
+        <item>Add foods to your meals from a list of 160 everyday foods (USDA data), your own foods, recipes or quick kcal</item>
+        <item>\"Ate out\": log a restaurant meal as small, normal, big or your own kcal</item>
+        <item>Food card on Home with the kcal left today</item>
+    </string-array>
+    <string name="fd_add">Add</string>
+    <string name="fd_portion">How much</string>
+    <string name="fd_no_past">Meals you log with foods show here, to eat them again with one tap.</string>
+    <string name="fd_delete_meal">Delete this meal and its foods?</string>
+    <string name="feedback">Give feedback / report a bug</string>
+    <string name="fb_send">Send</string>
+    <string name="fb_sent">Thank you! It reached the developer.</string>
+    <string name="fb_failed">Could not send it. Check the internet and try again.</string>
+    <string name="fb_note">Sent privately to the developer, with the app version and phone model. No account needed.</string>
+    <string name="fb_not_ready">Ideas and problems go to the app\'s public page on GitHub (free account). Don\'t write personal data there. Tap OK to open it.</string>
+    <string name="fb_idea_hint">Your idea or opinion</string>
+    <string name="fb_bug_hint">What went wrong, and what did you do just before?</string>
+    <string-array name="fb_kinds"><item>Idea / opinion</item><item>Bug</item></string-array>
+    <string-array name="rn_1_38">
+        <item>Tapping Hard after a set makes the next sets lighter right away</item>
+        <item>Shared workouts: a 🏆 after every record set, and a small cavy so the whole workout fits</item>
+        <item>Food: edit or delete a meal from its ⋮; the cavy\'s open mouth (hungry, yawning) no longer shows the \"w\" over it</item>
+        <item>Me › About › Give feedback / report a bug, sent straight to the developer, no account needed</item>
+    </string-array>
+    <string-array name="rn_1_38_1">
+        <item>Changing a set\'s weight also changes the sets after it, and Easy or Hard then go up or down from the weight you chose</item>
+        <item>Feedback / report a bug now works</item>
+    </string-array>
+    <string name="fd_scan">Scan a barcode</string>
+    <string name="fd_scan_looking">Looking it up…</string>
+    <string name="fd_scan_offline">Could not look it up. Check the internet and try again.</string>
+    <string name="fd_scan_missing">This barcode is not in Open Food Facts yet. Type it from the label; the next scan finds it.</string>
+    <string name="lic_off">Packaged foods: about 16,000 products sold in Portugal built into the app, with cosmetics, cleaning and pet items from Open Beauty Facts, Open Products Facts and Open Pet Food Facts (that list is shared under the same ODbL licence), more by barcode or online search (calories and macros per 100 g). Names translated by computer; the name on the packet is kept. Shop prices: Open Prices (prices.openfoodfacts.org), ODbL. © Open Food Facts contributors</string>
+    <string-array name="rn_1_39">
+        <item>Food: scan a barcode to add a packaged food (from Open Food Facts)</item>
+        <item>Scanned foods are kept in My foods, so they work offline next time</item>
+    </string-array>
+    <string name="fb_crashes">Crash reports from this phone are sent with it, so the bug is easier to find.</string>
+    <string-array name="rn_1_39_1">
+        <item>Bottom menu: tapping a menu always opens its first tab (swiping still lands on the side you came from)</item>
+        <item>Food: the barcode scanner no longer closes the app (the two-phone QR scan is fixed too)</item>
+        <item>Bug reports now include crash reports from your phone</item>
+        <item>The cavy replaces the hamster emoji; Idea and Bug buttons are the same size</item>
+    </string-array>
+    <string-array name="rn_1_39_2">
+        <item>Side-by-side choice buttons (like Idea / Bug) are now the same height too</item>
+    </string-array>
+    <string name="plan_title">Meal plan</string>
+    <string name="plan_none">A week of meals that fit your diet, target and taste, with a shopping list.</string>
+    <string name="plan_make">Make a week plan</string>
+    <string name="plan_new">New plan</string>
+    <string name="plan_new_q">Make a new plan for the next 7 days? Changes to this one and the shopping list ticks are lost.</string>
+    <string name="plan_prefs">Food preferences</string>
+    <string name="plan_change">Change</string>
+    <string name="plan_out">Eating out</string>
+    <string name="plan_not_out">Not eating out</string>
+    <string name="plan_log">Log it</string>
+    <string name="plan_logged">Logged</string>
+    <string name="plan_min">%1$d min</string>
+    <string name="pf_per_day">Meals a day</string>
+    <string name="pf_time">Cooking time, at most</string>
+    <string name="pf_easy">Easy recipes only</string>
+    <string name="pf_budget">Budget</string>
+    <string name="pf_cuisines">Cuisines (none ticked = all)</string>
+    <string name="pf_avoid">Can\'t eat (allergies, intolerances)</string>
+    <string name="pf_dislikes">Foods you don\'t like</string>
+    <string name="pf_save">Save and make the plan</string>
+    <string name="shop_title">Shopping list</string>
+    <string name="shop_share">Share the list</string>
+    <string name="shop_have">At home</string>
+    <string name="shop_have_btn">I have it at home</string>
+    <string name="shop_need">I need to buy it</string>
+    <string name="shop_empty">Nothing to buy for the rest of the plan.</string>
+    <string name="shop_hint">For the rest of this week\'s plan. Meals you eat out or already logged are left off.</string>
+    <string-array name="plan_slots"><item>Breakfast</item><item>Morning snack</item><item>Lunch</item><item>Afternoon snack</item><item>Dinner</item><item>Evening snack</item><item>Snack</item></string-array>
+    <string-array name="pf_budgets"><item>Cheap</item><item>Normal</item><item>Any</item></string-array>
+    <string-array name="pf_cuisine_names"><item>Portuguese</item><item>Mediterranean</item><item>Asian</item><item>Mexican</item><item>International</item></string-array>
+    <string-array name="pf_allergen_names"><item>Gluten</item><item>Milk</item><item>Egg</item><item>Fish</item><item>Shellfish</item><item>Tree nuts</item><item>Peanuts</item><item>Soy</item></string-array>
+    <string-array name="shop_groups"><item>Vegetables</item><item>Fruit</item><item>Meat</item><item>Fish and seafood</item><item>Eggs</item><item>Dairy</item><item>Beans and pulses</item><item>Bread, rice and pasta</item><item>Nuts and seeds</item><item>Oils and fats</item><item>Sweets</item><item>Drinks</item><item>Ready food</item><item>Other</item></string-array>
+    <string-array name="rn_1_40">
+        <item>Food: a week meal plan that fits your diet, daily target, allergies, dislikes, cooking time, budget and cuisines</item>
+        <item>Change any planned meal, mark it as eating out, or log it with one tap</item>
+        <item>Shopping list for the plan: tick what you buy, mark what you have at home, share it</item>
+    </string-array>
+    <string name="plan_ingredients">Ingredients</string>
+    <string name="plan_steps">How to make it</string>
+    <string name="plan_sized">Amounts sized for your daily target.</string>
+    <string name="plan_taste">Salt, pepper, herbs and spices to taste.</string>
+    <string-array name="plan_skills"><item>Easy</item><item>Some cooking</item></string-array>
+    <string-array name="plan_costs"><item>Cheap</item><item>Normal price</item><item>Pricier</item></string-array>
+    <string-array name="rn_1_41">
+        <item>Meal plan: 131 meals (was 61), and lunch and dinner share all the main meals, so the week really varies</item>
+        <item>New plan now makes a different plan; when your choices leave too few meals, cuisine, then budget, then time are relaxed (never diet, allergies or dislikes)</item>
+        <item>Tap a planned meal to open it in full: ingredients sized for you and step-by-step how to make it</item>
+    </string-array>
+    <string name="plan_full">Open the plan full screen</string>
+    <string name="plan_meals">Meals that fit</string>
+    <string name="plan_meals_n">%1$d meals fit</string>
+    <string name="plan_day_kcal">About %1$d kcal planned</string>
+    <string name="plan_swapped">Changed for you</string>
+    <string name="plan_swapped_short">changed for you</string>
+    <string name="plan_left_out">%1$s left out</string>
+    <string name="pf_count">%1$d meals fit your choices</string>
+    <string name="pf_count_kinds">%1$d breakfasts · %2$d main meals · %3$d snacks</string>
+    <string name="pf_count_few">Few main meals: the plan will also use some outside your cuisine, budget or time.</string>
+    <string name="pf_see">See them</string>
+    <string-array name="plan_kinds"><item>Breakfasts</item><item>Main meals (lunch or dinner)</item><item>Snacks</item></string-array>
+    <string-array name="rn_1_42">
+        <item>Meal plan: 177 meals; a food you don\'t like or can\'t eat is swapped for a similar one (or a small extra is left out) instead of losing the whole meal</item>
+        <item>Preferences show live how many meals fit your choices, and “See them” lists them</item>
+        <item>The plan opens full screen: swipe between days, with everything else still there</item>
+    </string-array>
+    <string name="pf_meals">Meals</string>
+    <string name="pf_follow_fast">Follow my fasting times</string>
+    <string name="pf_window">You eat from %1$s to %2$s</string>
+    <string-array name="rn_1_43">
+        <item>Meal plan follows your fasting times: fasting in the morning means no breakfast, but an afternoon snack</item>
+        <item>Choose exactly which meals you want: breakfast, morning snack, lunch, afternoon snack, dinner, evening snack</item>
+        <item>212 meals now, with more Portuguese dishes, quick vegetarian lunches and snacks</item>
+    </string-array>
+    <string name="fd_picked">Picked: %1$d · %2$d kcal</string>
+    <string name="fd_picked_title">In this meal</string>
+    <string-array name="rn_1_44">
+        <item>Fasting ring: past your goal, only the badges of the current lap show, so they sit at the right time</item>
+        <item>Adding food: a button shows what you already picked for this meal (and lets you remove it)</item>
+        <item>Meal plan: when a food is swapped or left out, the meal name and steps change too (no more foods you don\'t like in the text)</item>
+    </string-array>
+    <string-array name="rn_1_83">
+        <item>Exercise: the screen stays on while a workout runs (Me > Exercise > Alerts, on by default)</item>
+    </string-array>
+    <string-array name="rn_1_82">
+        <item>Removed the bathroom (pee and poop) module. Old entries stay in your backups</item>
+    </string-array>
+    <string-array name="rn_1_81">
+        <item>Runner game: ducking while in the air drops you down fast</item>
+        <item>Levels: if you already bought a level gift, pick another item of about the same price for free</item>
+        <item>Home: tap the weight card to open Progress > Body</item>
+        <item>Changing a filter or search (foods, exercises, activity log, meals) goes back to the top of the list</item>
+    </string-array>
+    <string-array name="rn_1_80">
+        <item>Pet mode: Eat now opens the meal (with + Add food) first; the meal is logged only on Save, Cancel leaves nothing</item>
+    </string-array>
+    <string-array name="rn_1_79">
+        <item>Eat (Home): opens the meal with + Add food; nothing is saved until Save, so Cancel leaves everything as it was</item>
+        <item>While fasting, the fast ends only when you save the meal (at the meal\'s time); then how it went, which you can skip</item>
+        <item>Watch alerts keep your reminder hours: outside them nothing is sent</item>
+        <item>Fasts calendar: the tree rings are gone; the month\'s ring (days with the goal reached / short / no fast) is now at the top</item>
+        <item>Recent weights: deleting one shows Undo at the bottom</item>
+    </string-array>
+    <string-array name="rn_1_78">
+        <item>Bottom bar: long names (Progresso, Exercício) stay on one line, a little smaller, instead of breaking</item>
+        <item>Choice buttons and the meal plan title shrink a little instead of breaking a word in the middle (Sobretudo sentado, Semana, Plano de refeições)</item>
+        <item>Foods you logged show in the app\'s language now, even if you picked them in the other one</item>
+    </string-array>
+    <string-array name="rn_1_77">
+        <item>Food: tap a meal\'s dot on the kcal plate to see that meal: time, kcal, protein / carbs / fat and each food</item>
+    </string-array>
+    <string-array name="rn_1_76">
+        <item>Home: the top shows when the fast started instead of the goal</item>
+        <item>Home: tapping the ring or the clock no longer opens the fast start time (edit it from the fast\'s page in the timeline or Progress)</item>
+        <item>Home 24 h clock: tap a circle to see what it is and its times: fast so far, still to go, last fast, eating window, last night\'s sleep</item>
+        <item>Home: under the stage only its name stays; tap it for what it means, the next stage and How fasting works</item>
+    </string-array>
+    <string-array name="rn_1_75">
+        <item>Home ring and 24 h clock: drinks close together are one water dot, like in the timeline (3 drinks · 650 ml); open it to see and edit each drink</item>
+        <item>Arranging a screen now needs a longer hold on a card (about 1.5 s), so scrolling no longer starts it by mistake</item>
+    </string-array>
+    <string-array name="rn_1_74">
+        <item>Home 24 h clock: tapping a dot groups everything logged close in time (about 50 min), like the ring: several small drinks come up together in one list</item>
+    </string-array>
+    <string-array name="rn_1_73">
+        <item>Home 24 h clock: only the cavy sits in the middle, centred on the clock (its background circle lines up now); the time left and the rest are below the clock, easy to read</item>
+        <item>Home 24 h clock: bigger, bolder hour numbers</item>
+        <item>Home 24 h clock: tapping a dot shows what it is (water, meal, workout…) instead of asking to change the fast start</item>
+    </string-array>
+    <string-array name="rn_1_72">
+        <item>Heart &amp; stress page: after Show all, Show less goes back to the first 5</item>
+    </string-array>
+    <string-array name="rn_1_71">
+        <item>Body composition: the ⓘ explanation opens in its own window, so it shows even when the card is long</item>
+        <item>Heart &amp; stress page: what happened that day (workouts, sleep, fast) is a list in time order, one per line, the first 5 and the rest under Show all</item>
+    </string-array>
+    <string-array name="rn_1_70">
+        <item>Progress has its four tabs again, all visible: body composition opens from its card in Body (See everything and the progress), and right after saving a scale screenshot</item>
+        <item>Heart &amp; stress: Check again now shows that it is checking and the time it checked, the newest heart rate in Health Connect and which app wrote it, or that Health Connect has none (then the watch app is not writing it there), with a button to open Health Connect</item>
+    </string-array>
+    <string-array name="rn_1_69">
+        <item>About 6,000 more foods: 135 Portuguese dishes and snacks (rissóis, croquetes, pastéis de bacalhau, francesinha, bifana, caldo verde, bola de Berlim, arroz doce…) and products from Portuguese supermarkets (Continente, Pingo Doce, Lidl, Auchan, Mercadona…), working without internet</item>
+        <item>Typing a food also searches Open Food Facts online for products sold in Portugal; a product you pick stays in your foods</item>
+        <item>Search ignores accents and plurals (rissois = rissóis = rissol) and shows dishes first</item>
+        <item>Scanned barcodes of built-in products work offline</item>
+        <item>New Progress > Composition tab: everything your last scale screenshot said, with the change since the one before, and a page with the progress of each value; after saving a screenshot it says so and opens this tab</item>
+    </string-array>
+    <string-array name="rn_1_68">
+        <item>Snappier: saving and redrawing widgets and notifications now happen in the background, so taps never wait (everything is still saved, also when you close the app)</item>
+        <item>Faster Home: meal tips about 40 times quicker and the carrot count no longer recounted every second</item>
+        <item>Weight forecast: says so when the weight is moving away from the target, instead of asking for more weigh-ins</item>
+    </string-array>
+    <string-array name="rn_1_67">
+        <item>Watch check: Home warns when your watch app (Notify, Mi Fitness, Zepp…) can be closed by the phone at night, which stops both watch alerts and heart rate, with a button to fix it</item>
+        <item>Heart &amp; stress shows the newest heart rate in Health Connect and which app wrote it, so you can see when the watch app stopped</item>
+        <item>Readiness (Home): one morning score from sleep, resting heart rate and HRV; low days start the workout maker on Tired</item>
+        <item>Body composition: fat kg and lean kg as two lines from your scale weigh-ins</item>
+        <item>Your week: a Sunday evening report (fasts, workouts, weight, fat and lean, sleep, resting heart rate) as a notification and in Progress &gt; Insights, with Share</item>
+    </string-array>
+    <string-array name="rn_1_66">
+        <item>Renpho screenshots in Portuguese read fully: labels over two lines, &quot;Viceral&quot;, fat-free weight, skeletal muscle</item>
+        <item>Workout calories from your own resting burn (Compendium 2024 corrected METs): usually lower and closer for heavier people</item>
+        <item>Blood ketones (Progress &gt; Fasts): log meter readings and CavyLife learns the hour YOU reach ketosis</item>
+        <item>Health Connect also updates every hour with the app closed, once you allow reading in the background</item>
+        <item>Food: protein per meal; Body measurements: waist-to-height ratio (healthy under 0.5)</item>
+        <item>Heart &amp; stress: a heads-up when your resting heart rate is up 5+ bpm for 3 days, and a lighter workout tip</item>
+    </string-array>
+    <string-array name="rn_1_65">
+        <item>Body composition (Progress &gt; Body): share a Renpho screenshot to CavyLife or pick it there; the phone reads every number, you check them and save</item>
+        <item>Body fat, lean mass, BMR, bone and body water also come in from Health Connect (allow them in Me &gt; Health Connect &gt; Reconnect and import again)</item>
+        <item>With your body fat known: calories use your lean mass (Katch-McArdle), protein and water go by your lean mass, and the cavy shape follows body fat instead of BMI</item>
+        <item>Heart &amp; stress: no longer asks to connect again when the watch simply has not synced yet today, and one failing Health Connect read no longer stops heart rate from coming in</item>
+        <item>More accurate facts: ketosis timing, extra calories after a short night (385 kcal), fasted cardio, sleep tip; sources added</item>
+    </string-array>
+    <string-array name="rn_1_64">
+        <item>The hay maze is gone from the mini games: runner, catch the veggies and cups stay</item>
+        <item>Workout page: tap the new personal records line to see each record and the best before it</item>
+        <item>Wardrobe: smoother, the small cavies in the grid no longer all move at once</item>
+        <item>The pixel pet is now part of the main app</item>
+    </string-array>
+    <string-array name="rn_1_63">
+        <item>New module Heart and stress (Me → Modules, off until you turn it on): heart rate from your watch through Health Connect, a day line with stress zones and a month calendar of resting heart rate and stress</item>
+        <item>Stress comes from your watch\'s HRV when it gives one, else from heart rate above your own usual awake rate (not while training or asleep)</item>
+        <item>Water: drinks a few minutes apart show as one line; tap it to edit or delete each drink (Home card and timeline)</item>
+    </string-array>
+    <string-array name="rn_1_62">
+        <item>Gym machines: weights land on real pins, 10 lb plates to 100 lb then 15 lb (or 15 lb plates). Change it per machine in the ⋮ menu; the card shows the pin and its lb</item>
+        <item>Each exercise starts with its own weight; the first time, Easy or Hard moves it two steps</item>
+        <item>After the last set: all done asks to end the workout; sets left asks to go back to them</item>
+        <item>Workout page: tap a colour of the round cake to see which exercise and set it is</item>
+        <item>Medicine: a Must take switch. Optional ones (supplements) get one quiet reminder and never count as missed</item>
+        <item>Timeline: newest first. Watch: a test button in Me → Notifications → For your watch</item>
+        <item>Pixel pet: icons stay inside the shell, Setup previews as you browse and saves on B, smooth runner, the maze help goes away once you move</item>
+        <item>Drive and folder backups never save an empty app over a good backup</item>
+    </string-array>
+    <string-array name="rn_1_61">
+        <item>A secret: tap Home in the bottom bar 10 times quickly and the whole app turns into your cavy\'s pixel pet device</item>
+        <item>Caring is logging: Feed, Drink, Meds, Weigh, Train and more. The hearts come from what you log and drop gently; your cavy is never sick and never pushes you to eat while fasting</item>
+        <item>Setup on the device: shell shape and colour (even clear or glitter), screen colour, pixel size, background, which 8 icons, beeps and buzz. Every normal screen opens in pixel style</item>
+        <item>Four mini games: runner, catch the veggies, hay maze and cups, up to 10 carrots a day. Also from the normal app: long-press the Home cavy or Me → Your cavy → Mini games</item>
+        <item>Back to normal: Setup → Back to normal app, or tap Setup 10 times</item>
+    </string-array>
+    <string-array name="rn_1_60">
+        <item>Exercise: a muscle web on the weekly sets card and page: the dashed ring is your weekly target, the filled shape is this week</item>
+        <item>Fasts: tree rings, one ring a day, coloured by how far each fast went (streak card and calendar)</item>
+        <item>Workouts: each workout as a round cake, one slice per set and one colour per exercise (last workout card and the workout page)</item>
+    </string-array>
+    <string-array name="rn_1_59">
+        <item>Medicine: a weekly pill box, one compartment per day and dose time, filled in as you take them (small on the card, big on the medicine page)</item>
+        <item>Food: a plate: the rim fills with today\'s kcal, the middle shows protein, carbs and fat, and each meal sits on the rim at its time</item>
+        <item>Weight: a half-circle gauge from your first weigh-in to your goal, with a needle at today</item>
+    </string-array>
+    <string-array name="rn_1_58">
+        <item>24 h clock on Home: tap the small clock button on the ring to see your whole day round a clock: the fast (done and still to go), the eating window, last night\'s sleep and a dot for everything done in the last 24 h, with a hand at now</item>
+        <item>Tap the button again for the fasting ring. Me → Look &amp; language → Home ring picks which one Home starts with</item>
+    </string-array>
+    <string-array name="rn_1_57">
+        <item>New Timeline: your whole day in one line: fasts, meals, water, medicine, sugar, weigh-ins, sleep, stairs, steps, workouts, toilet, carrots and badges</item>
+        <item>Today shows a \"now\" line and, below it, what is still planned (meal plan, doses, today\'s workout), dashed</item>
+        <item>Scroll down for earlier days, or tap the calendar to jump to a date. Tap anything to open it (change or delete it there)</item>
+        <item>Find it as a card on Home and as a tab in Progress</item>
+    </string-array>
+    <string-array name="rn_1_56">
+        <item>The cavy does guinea pig things: popcorning, grooming, sniffing about, flopping flat and nibbling</item>
+        <item>It sleeps at night (23:00 to 06:00), stretches in the morning and wheeks at lunch and dinner time</item>
+        <item>It reacts to what you log: drinks with you, munches on your meal, flexes after a workout, popcorn dance when a fast reaches its goal</item>
+        <item>Poke it more and it gets crosser: annoyed, teeth chatter, puffed up and red, then it turns its back for 20 s</item>
+        <item>Cavy sounds (wheek, chatter, purr): switch in Me → Your cavy; always quiet when the phone is on silent</item>
+    </string-array>
+    <string-array name="rn_1_55">
+        <item>New Toilet card: log pee (with its colour) and poop (pick the picture, Bristol scale) in one tap</item>
+        <item>Gentle hints: dark pee means drink more (with a + glass button), and when to see a doctor (no poop for 3 days, several loose ones, brown or red pee)</item>
+        <item>Tap the card for the week chart, normal ranges and every visit (tap one to change or delete it). Turn it off in Me → Modules</item>
+        <item>"For your watch" now has its own place in Me</item>
+    </string-array>
+    <string-array name="rn_1_54">
+        <item>For your watch (Me → Notifications): fasting time every hour and each stage, reminders, rest over with the next set, and milestones, sent as normal notifications that buzz so Notify for Mi Band passes them on</item>
+    </string-array>
+    <string-array name="rn_1_53">
+        <item>New exercises "Walking, Outdoor" and "Running, Outdoor": add them to any workout, no treadmill needed</item>
+        <item>A walk, run or other cardio added to a workout is now one 20 min block with a timer (it remembers your last time), not 3 short sets</item>
+        <item>For a walk or run on its own, use Walk or Run in Exercise → Start an activity: a live timer with kcal</item>
+    </string-array>
+    <string-array name="rn_1_52">
+        <item>Add a whole meal at once: in "Add food" pick Meals (the built-in meals with photos, half to double portion) or Past meals (eat a logged meal again with one tap)</item>
+        <item>Recipes are still there, under Recipes</item>
+    </string-array>
+    <string-array name="rn_1_51">
+        <item>Sleep: tap a night in the sleep map to change when you went to bed and woke up, or delete it</item>
+        <item>Add a night by hand with "Add a night"</item>
+        <item>Your changes win: Health Connect no longer brings back a night you edited or deleted</item>
+    </string-array>
+    <string-array name="rn_1_50">
+        <item>Eat now always saves the meal, so the eating window starts even if you close the meal box</item>
+        <item>Sleep no longer counts twice when two apps record the same night, and a half-synced night is replaced by the full one</item>
+        <item>Several badges on the ring: the list now scrolls</item>
+    </string-array>
+    <string-array name="rn_1_49">
+        <item>Serious mode keeps the plain look</item>
+    </string-array>
+    <string-array name="rn_1_48">
+        <item>Pick Day, Week, Month or All, and see lowest, average, highest and time in range. The line now goes straight through every reading</item>
+    </string-array>
+    <string-array name="rn_1_47">
+        <item>Workout: remove a set you don\'t want to do: tap − next to + (takes off the last set still to do), or long-press any set not done yet</item>
+    </string-array>
+    <string-array name="rn_1_46_2">
+        <item>55 more meal photos, hand-picked: 188 of 212 meals now have one</item>
+    </string-array>
+    <string-array name="rn_1_46_1">
+        <item>Fixed: the app froze and closed when leaving Home (the meal plan was slow with many disliked foods)</item>
+    </string-array>
+    <string-array name="rn_1_46">
+        <item>Meal photos: real photos of 133 built-in meals in the meal page, plan rows and the meals that fit list (others show a plate icon)</item>
+        <item>Photos come from Wikimedia Commons under open licences, credited in Licences</item>
+    </string-array>
+    <string-array name="rn_1_45">
+        <item>Search in English or Portuguese everywhere (exercises, foods, meals, gear, workout history, Me), and results show the name in the other language too</item>
+        <item>“Meals that fit” has its own search (names and ingredients)</item>
+    </string-array>
+    <string name="lic_meal_photos">Photos of the meal plan\'s meals, resized and cropped; every photo with its author and licence</string>
+    <string name="stack_menu">Machine weights: %1$s</string>
+    <string name="stack_none">free</string>
+    <string name="stack_lb">%1$d lb plates</string>
+    <string name="stack_pin">Pin %1$s · %2$s lb</string>
+    <string name="end_all_done_q">All sets done! End the workout?</string>
+    <string name="end_all_done_text">Finish to save it and see how it went.</string>
+    <string name="not_yet">Not yet</string>
+    <string name="go_back_q">Sets still to do</string>
+    <string name="go_back_text">%1$d sets aren\'t ticked yet, starting with %2$s. Go back to them?</string>
+    <string name="go_back">Go back</string>
+    <string name="slice_set">set %1$d of %2$d</string>
+    <string name="slice_warm">warm-up %1$d of %2$d</string>
+    <string name="slice_not_done">not done</string>
+    <string name="slice_hint">Tap a colour to see which exercise it is.</string>
+    <string name="med_mandatory">Must take</string>
+    <string name="med_mandatory_on">Missing it counts in the streak, the pill box and your pet.</string>
+    <string name="med_mandatory_off">Optional (like a supplement): one quiet reminder, never counts as missed.</string>
+    <string name="watch_test">Send a test to my watch in 10 s</string>
+    <string name="watch_test_title">⌚ CavyLife test</string>
+    <string name="watch_test_text">If this buzzes on your watch, it works.</string>
+    <string name="watch_test_sent">Lock the phone now: many watch apps only pass notifications on when the screen is off. Nothing came? In your watch app (Mi Fitness, Zepp, Notify, Galaxy Wearable…) turn on notifications for CavyLife, and turn on the switches above for what you want on the watch.</string>
+    <string name="watch_test_app">Notifications are off for CavyLife on this phone.</string>
+    <string name="watch_test_channel">The \"For your watch\" notifications are turned off in Android settings.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="tm_hint_preview">A LOOK · B SAVE · C BACK</string>
+    <string name="hr_title">Heart and stress</string>
+    <string name="hr_rest">Resting %1$d bpm</string>
+    <string name="hr_stress_is">Stress: %1$s</string>
+    <string name="hr_at">Last reading at %1$s</string>
+    <string name="hr_none">Your watch app (Notify for Mi Band, Mi Fitness, Zepp…) writes heart rate to Health Connect. Allow CavyLife to read it and it shows here.</string>
+    <string name="hr_connect">Allow in Health Connect</string>
+    <string name="hr_day">Day</string>
+    <string name="hr_no_day">No heart rate this day.</string>
+    <string name="hr_day_line">Resting %1$d · average %2$d · highest %3$d bpm</string>
+    <string name="hr_from_hrv">from your HRV</string>
+    <string name="hr_from_hr">estimated from heart rate</string>
+    <string name="hr_month">Month</string>
+    <string name="hr_month_note">The number is the resting heart rate. Tap a day to see its line.</string>
+    <string name="hr_about">How it works</string>
+    <string name="hr_about_text">Heart rate comes from your watch through Health Connect, as half-hour averages. Stress is an estimate, not a medical reading: with HRV from the watch, lower than your own normal means more stress; without it, heart rate well above your usual awake rate (your own 2-week normal) while you are not training or asleep counts as stress. Walking or climbing stairs can look like stress too.</string>
+    <string-array name="hr_levels"><item>Calm</item><item>Some stress</item><item>High stress</item></string-array>
+    <string name="drinks_n">%1$d drinks · %2$d ml</string>
+    <string name="wp_rec_was">(before: %1$s)</string>
+    <string name="wp_rec_first">(first time)</string>
+    <string name="hr_waiting">No new reading yet today. Last one: %1$s at %2$s, %3$d bpm. Your watch app sends new readings to Health Connect when it syncs.</string>
+    <string name="hr_sync">Check again now</string>
+    <string name="comp_share_label">Read body numbers</string>
+    <string name="comp_title">Body composition</string>
+    <string name="comp_reading">Reading the picture…</string>
+    <string name="comp_none_read">No numbers found in this picture. You can type them below.</string>
+    <string name="comp_check">Read %1$d values. Check them against the picture before saving.</string>
+    <string name="comp_empty">Share a screenshot from your scale app (Renpho…) to CavyLife, pick one here, or allow body fat in Health Connect.</string>
+    <string name="comp_used">Used for your calories (Katch-McArdle), protein, water goal and your cavy\'s shape.</string>
+    <string name="comp_info" formatted="false">Smart scales estimate these with a tiny current through your feet (bioimpedance). Body fat can be off by 3–5 points from a DEXA scan and shifts with water, food and exercise, so trust the trend more than one reading: weigh at the same time, best in the morning after the toilet, before eating or drinking.\n\nCalories: with lean mass known, resting energy = 370 + 21.6 × lean kg (Katch-McArdle), which is closer than height-and-age formulas for muscular or very lean people. Protein and water go by the weight you would have at 20 % body fat when you carry more. Your own kcal and water targets in Me still win.\n\nHealthy body fat (adults 20–39, Gallagher et al. 2000): men 8–19 %, women 21–32 %, a little higher after 40. Visceral fat 1–9 is healthy on Renpho and Tanita scales. Values older than 60 days are not used.</string>
+    <string name="comp_read">Read screenshot</string>
+    <string name="comp_type">Type</string>
+    <string name="comp_healthy">Healthy: %1$s</string>
+    <string-array name="comp_names">
+        <item>Body fat (%)</item>
+        <item>Muscle mass (kg)</item>
+        <item>Lean mass, fat-free (kg)</item>
+        <item>Skeletal muscle (%)</item>
+        <item>Subcutaneous fat (%)</item>
+        <item>Visceral fat (level)</item>
+        <item>Body water (%)</item>
+        <item>Bone mass (kg)</item>
+        <item>Protein (%)</item>
+        <item>BMR (kcal)</item>
+        <item>Metabolic age</item>
+    </string-array>
+    <string name="ket_title">Blood ketones</string>
+    <string name="ket_log">Log</string>
+    <string name="ket_yours">Your ketosis starts at about %1$s h of fasting (from %2$d fasts).</string>
+    <string name="ket_none">With a finger-prick ketone meter, log a reading or two during your fasts (for example at 14, 18 and 22 h). CavyLife then learns at which hour YOU reach ketosis.</string>
+    <string name="ket_into">%1$d h into the fast</string>
+    <string name="ket_info">0.5 mmol/L or more is light ketosis, 1.5–3 is deep. Above 3 without diabetes is unusual on a normal fast; with diabetes it can be dangerous: follow your diabetes plan.</string>
+    <string name="extip_hr_up">Your resting heart rate has been up for 3 days: you may be tired, stressed or getting ill. A light day or a rest day helps.</string>
+    <string name="hr_rest_up">Resting heart rate up %1$d bpm for 3 days: take it easier today.</string>
+    <string name="fd_protein_meal">Protein works best spread out: about %1$d g in each of 4 meals.</string>
+    <string name="meas_whtr">Waist-to-height %1$s</string>
+    <string name="meas_whtr_ok">healthy (under 0.5)</string>
+    <string name="meas_whtr_up">higher than healthy: aim under 0.5</string>
+    <string name="meas_whtr_high">high: aim under 0.5</string>
+    <string name="wd_title">Your watch app may stop at night</string>
+    <string name="wd_why">When the phone\'s battery saver closes the watch app, notifications stop reaching the watch and heart rate stops coming in. Fix it once:</string>
+    <string name="wd_listener">%1$s cannot read notifications: turn on its notification access.</string>
+    <string name="wd_battery">%1$s can be closed by battery saving: open it, Battery, choose Unrestricted (on Xiaomi also turn on Autostart).</string>
+    <string name="wd_ok">Can read notifications and run all night.</string>
+    <string name="hr_source">Newest heart rate in Health Connect: %1$s, from %2$s.</string>
+    <string name="hr_source_old">Nothing new from %1$s for over 3 hours: the phone probably closed it. Open it and set Battery to Unrestricted.</string>
+    <string name="rd_title">Readiness</string>
+    <string name="rd_sleep">sleep %1$d</string>
+    <string name="rd_rest">resting heart %1$d</string>
+    <string name="rd_hrv">HRV %1$d</string>
+    <string name="wr_title">Your week</string>
+    <string name="wr_fasts">Fasts: %1$d (%2$d reached the goal)</string>
+    <string name="wr_avg_h">%1$s h on average</string>
+    <string name="wr_workouts">Workouts: %1$d, %2$d min</string>
+    <string name="wr_weight">Weight: %1$s kg against the week before</string>
+    <string name="wr_fat_lean">Fat %1$s kg, lean %2$s kg</string>
+    <string name="wr_sleep">Sleep: %1$s a night</string>
+    <string name="wr_rest">Resting heart rate: %1$d bpm</string>
+    <string name="nt_weekly">Week report (Sunday evening)</string>
+    <string name="comp_fat_lean">Since %3$s: fat %1$s kg, lean %2$s kg</string>
+    <string name="comp_fat_kg">Fat (kg)</string>
+    <string name="comp_lean_kg">Lean, fat-free (kg)</string>
+    <string-array name="rd_levels">
+        <item>low</item>
+        <item>OK</item>
+        <item>good</item>
+    </string-array>
+    <string-array name="rd_advice">
+        <item>Go easy today: a light workout or a rest day, and a shorter fast is fine.</item>
+        <item>A normal day: train as planned, keep the fast you planned.</item>
+        <item>Well recovered: a good day for a hard workout or a longer fast.</item>
+    </string-array>
+    <string name="forecast_wrong_way">At this pace you are moving away from %1$s kg. Tick a what-if below to see what would turn it around.</string>
+    <string name="fd_online_looking">Looking online for more products…</string>
+    <string name="fd_online_head">More products online (Open Food Facts)</string>
+    <string name="fd_online_off">No internet: only the built-in list</string>
+    <string name="fd_src_recipe">Estimate from a typical recipe (ingredients from the CIQUAL and USDA tables).</string>
+    <string name="fd_src_off">From the label, via Open Food Facts.</string>
+    <string name="lic_ciqual">Portuguese dishes and ingredients: ANSES Ciqual French food composition table 2020.</string>
+    <string name="comp_saved">Saved: %1$d values.</string>
+    <string name="comp_read_failed">The picture could not be read. The first time, the phone may still be downloading its text reader: try again in a minute (with internet), or type the numbers below.</string>
+    <string name="comp_last">Last weigh-in: %1$s</string>
+    <string name="comp_bmi">BMI</string>
+    <string name="comp_progress">See the progress of each value</string>
+    <string name="comp_fat_lean_title">Fat and lean mass</string>
+    <string name="comp_need_two">Two weigh-ins with body fat are needed for the lines.</string>
+    <string name="comp_since">since %1$s</string>
+    <string name="comp_history">All weigh-ins</string>
+    <string name="comp_n_values">%1$d values</string>
+    <string-array name="comp_sources"><item>Scale screenshot</item><item>Health Connect</item><item>Typed</item></string-array>
+    <string name="comp_see_all">See everything and the progress</string>
+    <string name="hr_none_in_hc">Health Connect has no heart rate from the last 3 days, so there is nothing for CavyLife to read. Your watch app has to write it there: in Notify for Mi Band, Settings > Health Connect (or Mi Fitness / Zepp > Health Connect), turn on heart rate.</string>
+    <string name="hr_open_hc">Open Health Connect</string>
+    <string name="hr_checking">Checking…</string>
+    <string name="hr_checked_at">checked at %1$s</string>
+    <string-array name="hr_event_kinds"><item>Workout</item><item>Sleep</item><item>Fast</item></string-array>
+    <string name="dial_fast_done">Fast so far</string>
+    <string name="dial_fast_to_go">Still to go to your goal</string>
+    <string name="dial_fast_past">Your last fast</string>
+    <string name="dial_window">Eating window</string>
+    <string name="dial_sleep">Last night\'s sleep</string>
+    <string name="fast_started_at">Fast started %1$s</string>
+    <string name="plate_meal_none">Nothing logged in this meal yet.</string>
+    <string name="meal_ends_fast">Saving this meal ends your fast.</string>
+    <string name="meal_total_kcal">Total: %1$d kcal</string>
+    <string name="nt_watch_hours">The watch only gets alerts between %1$s and %2$s (your reminder hours in Notifications); outside them nothing is sent.</string>
+    <string name="weight_deleted">Weight deleted (%1$s kg)</string>
+    <string name="lv_swap">You already have this: %1$s. Pick another for free:</string>
+    <string name="lv_swapped">Picked instead: %1$s</string>
+    <string name="es_screen_on">Keep the screen on during a workout</string>
+    <string name="fd_ml">Millilitres</string>
+    <string name="rh_title">Reading</string>
+    <string name="rh_pages_today">pages today</string>
+    <string name="rh_streak">Days in a row: %1$d</string>
+    <string name="rh_today">%1$d of %2$d pages today</string>
+    <string name="rh_log_short">Pages</string>
+    <string name="rh_log">What did you read?</string>
+    <string name="rh_page">page %1$d</string>
+    <string name="rh_page_of">page %1$d of %2$d</string>
+    <string name="rh_when">When did you read?</string>
+    <string name="rh_new_book">New book</string>
+    <string name="rh_edit_book">Edit book</string>
+    <string name="rh_by_pages">Pages read</string>
+    <string name="rh_by_page">Page I am on</string>
+    <string name="rh_too_far">This book has %1$d pages</string>
+    <string name="rh_book_title">Title</string>
+    <string name="rh_author">Author (optional)</string>
+    <string name="rh_total">Pages in the book (optional)</string>
+    <string name="rh_start">Page you were on when you added it (optional)</string>
+    <string name="rh_bad_pages">The page you are on must be below the book\'s total.</string>
+    <string name="rh_finished">Finished</string>
+    <string name="rh_finished_on">Finished on %1$s</string>
+    <string name="rh_delete_text">Delete this book? The days you read stay in your log.</string>
+    <string name="rh_books">Books</string>
+    <string name="rh_none">Add the book you are reading now.</string>
+    <string name="rh_graph">Pages per day</string>
+    <string name="rh_most">Most in a day: %1$d pages</string>
+    <string name="rh_goal">Daily goal (pages)</string>
+    <plurals name="rh_n_pages"><item quantity="one">%1$d page</item><item quantity="other">%1$d pages</item></plurals>
+    <string name="rh_more">Show more</string>
+    <string name="nt_reading">Reading reminder</string>
+    <string name="nt_hints">Popups with ideas and tips</string>
+    <string name="n_read_title">📖 Time to read?</string>
+    <string name="n_read_text">Pages left for today\'s goal: %1$d</string>
+    <string name="cr_title">Cravings</string>
+    <string name="cr_sweet">Sweet</string>
+    <string name="cr_salty">Salty</string>
+    <string name="cr_ask">Did you eat it, or did it pass?</string>
+    <string name="cr_ate">I ate it</string>
+    <string name="cr_passed">It passed</string>
+    <string name="cr_counts">ate %1$d, passed %2$d</string>
+    <string name="cr_7">Last 7 days</string>
+    <string name="cr_30">Last 30 days</string>
+    <string name="cr_hour">Most come between %1$s and %2$s.</string>
+    <string name="cr_note">Tap when you want something sweet or salty. After a few entries you can see when it happens most. This does not add calories: log what you ate in Food.</string>
+    <string name="hi_try">Try this</string>
+    <string name="hi_advice">A suggestion for you</string>
+    <string name="hi_go">Open</string>
+    <string name="hi_go_try">Try it</string>
+    <string name="hi_never">Don\'t show this again</string>
+    <string name="hi_reading_t">Track your reading</string>
+    <string name="hi_reading">Add a book, log the pages you read and keep a daily goal. Opening it switches the Reading module on.</string>
+    <string name="hi_cravings_t">Sweet or salty?</string>
+    <string name="hi_cravings">Log a craving with two taps and see at what time of day they come.</string>
+    <string name="hi_food_t">Log what you eat</string>
+    <string name="hi_food">Answer a few questions and get daily calories and protein for your goal.</string>
+    <string name="hi_scan_t">Scan a barcode</string>
+    <string name="hi_scan">In Food, tap Add food and then the barcode icon to log a packaged product.</string>
+    <string name="hi_mealplan_t">Plan your week of meals</string>
+    <string name="hi_mealplan">The Food tab can plan your meals and write the shopping list.</string>
+    <string name="hi_recipes_t">Save a meal you repeat</string>
+    <string name="hi_recipes">Tap the three dots on a meal and save it as a recipe. Next time it takes one tap.</string>
+    <string name="hi_maker_t">Get a workout made for you</string>
+    <string name="hi_maker">Pick your time and equipment and the app builds the workout.</string>
+    <string name="hi_routines_t">Save a workout as a routine</string>
+    <string name="hi_routines">You repeat workouts often. Save one as a routine and start it with a tap.</string>
+    <string name="hi_stairs_t">Count your stairs</string>
+    <string name="hi_stairs">Log the floors you climb and see which landmark you have reached.</string>
+    <string name="hi_games_t">Play a mini game</string>
+    <string name="hi_games">Your cavy has small games, and you can win up to 10 carrots a day.</string>
+    <string name="hi_wardrobe_t">You have carrots to spend</string>
+    <string name="hi_wardrobe">Buy your cavy a first outfit in the wardrobe.</string>
+    <string name="hi_measures_t">Measure your waist</string>
+    <string name="hi_measures">Tape measurements in Progress show changes that the scale misses.</string>
+    <string name="hi_health_t">Connect your watch</string>
+    <string name="hi_health">With Health Connect, steps, sleep and workouts come in on their own.</string>
+    <string name="hi_heart_t">See your heart rate</string>
+    <string name="hi_heart">Turn on the Heart and stress module to see your day from your watch data.</string>
+    <string name="hi_dial_t">Try the 24-hour clock</string>
+    <string name="hi_dial">Home can show your fast on a clock with your meals, water and workouts.</string>
+    <string name="hi_backup_t">Keep your data safe</string>
+    <string name="hi_backup">Automatic backup is off. Choose a folder or Google Drive so you do not lose your history.</string>
+    <string name="hi_water_t">You have been drinking less</string>
+    <string name="hi_water">You were well under your water target on the last 3 days. Keep a glass in sight, or check that the target suits you.</string>
+    <string name="hi_weigh_t">Time to weigh in?</string>
+    <string name="hi_weigh">Your last weight is more than 2 weeks old. A new one keeps the forecast right.</string>
+    <string name="hi_move_t">A short workout today?</string>
+    <string name="hi_move">Your last workout was more than 5 days ago. Even 15 minutes counts.</string>
+    <string name="hi_protein_t">A bit more protein</string>
+    <string name="hi_protein">On your last 3 logged days you were well under your protein target. Eggs, yogurt, tuna and beans help.</string>
+    <string name="hi_sweets_t">A swap for sweets</string>
+    <string name="hi_sweets">You logged 4 or more sweets this week. Fruit with yogurt or a square of dark chocolate can do the job.</string>
+    <string name="hi_readmore_t">Your book is waiting</string>
+    <string name="hi_readmore">You have not logged pages for 3 days. Try 5 pages before bed.</string>
+    <string-array name="rn_1_84">
+        <item>New Reading module (Me > Modules): books, pages per day, a goal, a reminder, carrots and XP</item>
+        <item>Drinks in Food are now in ml</item>
+        <item>More than 50 new sweets and salty snacks, with Sweets and Salty buttons when you add food</item>
+        <item>Cravings card on Home: log when you want something sweet or salty and see when it happens most</item>
+        <item>Popups with ideas and tips, at most one a day (turn off in Me > Notifications)</item>
+        <item>Fixed: the Heart module was shown as Toilet in Me > Modules</item>
+    </string-array>
+    <string name="sh_title">Shopping</string>
+    <string name="sh_none_short">Nothing to buy</string>
+    <string name="sh_any">Any shop</string>
+    <string name="sh_new_store">Add a shop</string>
+    <string name="sh_add">Add items</string>
+    <string name="sh_start">Start shopping</string>
+    <string name="sh_where">Where are you shopping?</string>
+    <string name="sh_other_store">Another shop</string>
+    <string name="sh_usual">Usual items (%1$d)</string>
+    <string name="sh_from_plan">From the meal plan</string>
+    <string name="sh_added_n">%1$d added</string>
+    <string name="sh_clear">Clear the list</string>
+    <string name="sh_total">Total</string>
+    <string name="sh_over">%1$s more than you have available</string>
+    <string name="sh_ps_left">%1$s in PocketSafe: %2$s left</string>
+    <string name="sh_ps_after">%1$s: %2$s left of %3$s</string>
+    <string name="sh_ps_at">As of %1$s</string>
+    <string name="sh_ps_pick">Compare with a PocketSafe budget</string>
+    <string name="sh_ps_off">PocketSafe is not sharing any budget yet. In PocketSafe, open Settings, then Share with CavyLife, and choose the budgets.</string>
+    <string name="sh_ps_open">Open PocketSafe</string>
+    <string name="sh_ps_none">Do not compare</string>
+    <string name="sh_empty">Your list is empty. Add what you need, and pick the shop for each item if you want.</string>
+    <string name="sh_empty_store">Nothing to buy in this shop.</string>
+    <string name="sh_cart">In the cart (%1$d)</string>
+    <string name="sh_finish">Finish shopping</string>
+    <string name="sh_past">Past shops</string>
+    <string name="sh_qty">How much</string>
+    <string name="sh_less">Less</string>
+    <string name="sh_more">More</string>
+    <string name="sh_price">Price per %1$s</string>
+    <string name="sh_note">Note</string>
+    <string name="sh_store">Shop</string>
+    <string name="sh_section">Section</string>
+    <string name="sh_remove">Take off the list</string>
+    <string name="sh_search">Search or type</string>
+    <string name="sh_clear_search">Clear the search</string>
+    <string name="sh_again">Usual</string>
+    <string name="sh_basics">Basics</string>
+    <string name="sh_add_typed">Add “%1$s”</string>
+    <string name="sh_store_note">Products known to be at %1$s come first. The rest may not be sold there.</string>
+    <string name="sh_menu">More options</string>
+    <string name="sh_unpriced">%1$d without a price</string>
+    <string name="sh_add_price">+ price</string>
+    <string name="sh_price_any">The price, in any shop. Choose a shop first to keep it for that one.</string>
+    <string name="sh_price_at">At %1$s</string>
+    <string name="sh_not_now">Not now</string>
+    <string name="sh_open_data">open data</string>
+    <string name="sh_cheaper">Cheaper: %1$s, %2$s</string>
+    <string name="sh_fav">Favourite</string>
+    <string name="sh_unknown_code">Unknown barcode: what is it?</string>
+    <string name="sh_tip_title">Before you shop</string>
+    <string name="sh_tip_over">This list is %1$s above what is available in PocketSafe.</string>
+    <string name="sh_tip_over_drop">This list is %1$s above what is available in PocketSafe. You could leave these for another day: %2$s.</string>
+    <string name="sh_tip_sweets_lose">There are %1$d sweets and snacks on the list. What is at home gets eaten, and that can make it harder to lose weight. Swap one or two for fruit, natural yoghurt or unsalted nuts.</string>
+    <string name="sh_tip_sweets">There are %1$d sweets and snacks on the list. Maybe swap one or two for fruit, natural yoghurt or unsalted nuts.</string>
+    <string name="sh_tip_drinks">The alcohol and soft drinks on the list add up to about %1$d kcal, %2$d%% of one day\'s target. Water, tea or sugar-free versions have almost none.</string>
+    <string name="sh_tip_noveg">No fruit or vegetables on the list yet.</string>
+    <string name="sh_tip_noprotein">No protein on the list yet: eggs, fish, chicken, yoghurt or beans would help you reach your daily target.</string>
+    <string name="sh_tip_money">This shop is at %1$s; yours are usually around %2$s.</string>
+    <string name="sh_tip_forgot">You usually buy these and they are not on the list: %1$s.</string>
+    <string name="hi_shopping_t">Your shopping list</string>
+    <string name="hi_shopping">Make a list by shop, with thousands of products from Portuguese supermarkets. It remembers what you usually buy and what you paid.</string>
+    <plurals name="sh_left"><item quantity="one">%d item to buy</item><item quantity="other">%d items to buy</item></plurals>
+    <plurals name="sh_items"><item quantity="one">%d item</item><item quantity="other">%d items</item></plurals>
+    <plurals name="sh_no_price"><item quantity="one">%d item without a price is not counted</item><item quantity="other">%d items without a price are not counted</item></plurals>
+    <plurals name="sh_clear_q"><item quantity="one">Remove %d item from the list?</item><item quantity="other">Remove %d items from the list?</item></plurals>
+    <string-array name="shop_units"><item>pcs</item><item>packs</item><item>kg</item><item>g</item><item>L</item><item>ml</item></string-array>
+    <string-array name="shop_aisles"><item>Fruit</item><item>Vegetables</item><item>Bread, rice and pasta</item><item>Meat</item><item>Fish and seafood</item><item>Eggs</item><item>Dairy</item><item>Beans and pulses</item><item>Nuts and seeds</item><item>Oils and fats</item><item>Spices and sauces</item><item>Sweets</item><item>Snacks and ready food</item><item>Drinks</item><item>Baby</item><item>Hygiene</item><item>Pharmacy</item><item>Cleaning</item><item>Paper and wraps</item><item>Pets</item><item>Home</item><item>Other</item></string-array>
+    <string-array name="rn_1_85"><item>New Shopping module: one list with a shop for each item, grouped by section, with amounts, prices and notes. Find it on Home, or in the Food tab.</item><item>Continente, Pingo Doce, Lidl, Mercadona, Auchan, Aldi, Intermarché, Minipreço, or any shop you add. Its own products come first when you search.</item><item>More than twice as many foods: about 14,000, with many more sweets, biscuits, chocolates and snacks. Shopping also has cleaning, hygiene, baby, pet and home items.</item><item>Usual items, barcode scan, sharing, and adding what the meal plan needs. What you buy comes first the next time you log food.</item><item>Tips when you start shopping: many sweets, no vegetables, sweet drinks and alcohol, spending more than usual, or something you forgot.</item><item>If you use PocketSafe, compare the total with one of your budgets (needs PocketSafe 0.23 or newer).</item><item>Fixed: many Pingo Doce products were listed under Sweets by mistake.</item></string-array>
+    <string name="tab_habits">Habits</string>
+    <string name="hb_today">Today\'s habits</string>
+    <string name="hb_none_short">No habits yet</string>
+    <string name="hb_empty">Pick a habit to start with. One or two are easier to keep than ten.</string>
+    <string name="hb_nothing_today">Nothing to do today.</string>
+    <string name="hb_not_today">Not today</string>
+    <string name="hb_all_done">All done for today 🥕</string>
+    <string name="hb_new">New habit</string>
+    <string name="hb_own">Make my own</string>
+    <string name="hb_edit">Edit</string>
+    <string name="hb_name">Name</string>
+    <string name="hb_done">Done</string>
+    <string name="hb_missed">Not done</string>
+    <string name="hb_day_off">Day off</string>
+    <string name="hb_take_off">Take today off (sick, holiday)</string>
+    <string name="hb_undo_off">Undo the day off</string>
+    <string name="hb_this_week">%1$d of %2$d this week</string>
+    <string name="hb_done_not">Done or not</string>
+    <string name="hb_number">A number</string>
+    <string name="hb_times">Times a week</string>
+    <string name="hb_goal">Goal</string>
+    <string name="hb_unit">Unit</string>
+    <string name="hb_remind">Reminder</string>
+    <string name="hb_strength">Habit strength</string>
+    <string name="hb_strength_note">Grows each time you do it. One missed day hardly changes it.</string>
+    <string name="hb_run">In a row: %1$s. Best: %2$s.</string>
+    <string name="hb_last_weeks">Last 5 weeks</string>
+    <string name="hb_tap_day">Tap a day: done, day off, not done.</string>
+    <string name="hb_delete_q">Delete this habit? The carrots it earned stay.</string>
+    <string name="hb_try">Try it</string>
+    <string name="hb_games">Mini games</string>
+    <string name="hb_wardrobe">Wardrobe</string>
+    <string name="hb_mind">Mind</string>
+    <string name="hb_breath">Breathing</string>
+    <string name="hb_med">Meditation</string>
+    <string name="hb_mood">Mood</string>
+    <string name="hb_thanks">3 good things</string>
+    <string name="hb_min">min</string>
+    <string name="hb_breath_note">Breathe with the circle. Stop if you feel dizzy.</string>
+    <string name="hb_med_note">Sit comfortably and follow your breath. A sound tells you when it ends.</string>
+    <string name="hb_focus_note">Work on one thing until the timer ends, then take a break. It keeps going if you leave this page.</string>
+    <string name="hb_start">Start</string>
+    <string name="hb_stop_timer">Stop</string>
+    <string name="hb_break">%1$d min break</string>
+    <string name="hb_break_now">Break time</string>
+    <string name="hb_mood_q">How are you now?</string>
+    <string name="hb_why">Why? (optional)</string>
+    <string name="hb_thanks_q">Three good things about today, big or small.</string>
+    <string name="hb_quit">Quit or cut down</string>
+    <string name="hb_quit_none">Smoking, alcohol, sweets, coffee, social media… Count the days and the money saved.</string>
+    <string name="hb_stop">Quit</string>
+    <string name="hb_cut">Cut down</string>
+    <string name="hb_limit">At most, a day</string>
+    <string name="hb_usual">How many a day before</string>
+    <string name="hb_price">Price of each one</string>
+    <string name="hb_limit_today">%1$d of %2$d today</string>
+    <string name="hb_best">Best: %1$d</string>
+    <string name="hb_saved">%1$s saved</string>
+    <string name="hb_slip">I slipped</string>
+    <string name="hb_slip_text">It happens to most people. The days start again from now, and your best run and savings stay.</string>
+    <string name="hb_slip_ok">Start again</string>
+    <string name="hb_one_more">+ 1</string>
+    <string name="hb_focus">Focus</string>
+    <string name="hb_focus_hint">25 minutes on one thing, then a 5 minute break.</string>
+    <string name="hb_focus_today">%1$d min of focus today</string>
+    <string name="hb_focus_open">Focus timer</string>
+    <string name="hb_evening">Phone-free evening</string>
+    <string name="n_habit">Time for this habit</string>
+    <string name="n_timer">Time is up</string>
+    <string name="n_timer_focus">Well done. Take a short break.</string>
+    <string name="n_timer_break">The break is over.</string>
+    <string name="n_timer_calm">Take a moment before you get up.</string>
+    <string name="hi_habits_t">Your own habits</string>
+    <string name="hi_habits">The new Habits tab keeps track of anything you want to do often, with about 40 ready ideas. Exercise is there too.</string>
+    <string name="hi_breath_t">One minute to breathe</string>
+    <string name="hi_breath">Follow the circle for a minute when the day gets heavy.</string>
+    <plurals name="hb_days"><item quantity="one">%d day</item><item quantity="other">%d days</item></plurals>
+    <plurals name="hb_weeks"><item quantity="one">%d week</item><item quantity="other">%d weeks</item></plurals>
+    <plurals name="hb_free"><item quantity="one">%d day without</item><item quantity="other">%d days without</item></plurals>
+    <plurals name="hb_within"><item quantity="one">%d day within the limit</item><item quantity="other">%d days within the limit</item></plurals>
+    <plurals name="hb_workouts"><item quantity="one">%d workout this week</item><item quantity="other">%d workouts this week</item></plurals>
+    <string-array name="hb_quits"><item>🚬|Smoking</item><item>🍷|Alcohol</item><item>🍬|Sweets</item><item>☕|Coffee</item><item>📱|Social media</item></string-array>
+    <string-array name="hb_moods"><item>Bad</item><item>Low</item><item>Okay</item><item>Good</item><item>Great</item></string-array>
+    <string-array name="hb_breaths"><item>Calm: 4 in, 6 out</item><item>Square: 4 in, 4 hold, 4 out, 4 hold</item><item>Sleep: 4 in, 7 hold, 8 out</item></string-array>
+    <string-array name="hb_breath_steps"><item>Breathe in</item><item>Hold</item><item>Breathe out</item><item>Hold</item></string-array>
+    <string-array name="hb_ideas"><item>\#Health</item><item>💧|Glass of water on waking|0|</item><item>🥦|Vegetables at lunch and dinner|0|</item><item>🍎|Eat fruit|2|pieces</item><item>🦷|Brush teeth|2|times</item><item>🧵|Floss|0|</item><item>☀️|Put on sunscreen|0|</item><item>🛏️|Go to bed early|0|</item><item>🌤️|Morning sunlight|10|min</item><item>🍽️|Eat slowly|0|</item><item>\#Movement</item><item>🚶|Walk|20|min</item><item>🤸|Stretch|10|min</item><item>💪|Push-ups|20|times</item><item>🪜|Take the stairs|0|</item><item>🧍|Stand up every hour|0|</item><item>🚲|Ride a bike|0|</item><item>\#Mind</item><item>🧘|Meditate|0|</item><item>🌬️|Breathe calmly|0|</item><item>📖|Read|20|min</item><item>✍️|Write in a journal|0|</item><item>🌼|Three good things|0|</item><item>🌳|Be outdoors|30|min</item><item>🎵|Listen to music, only that|0|</item><item>\#Home</item><item>🛌|Make the bed|0|</item><item>🧹|Tidy up|10|min</item><item>🍲|Cook at home|0|</item><item>🥪|Prepare tomorrow\'s lunch|0|</item><item>🌱|Water the plants|0|</item><item>🗑️|Take out rubbish and recycling|0|</item><item>\#People</item><item>📞|Call family or a friend|0|</item><item>🤗|Give a hug|0|</item><item>💌|Say thank you to someone|0|</item><item>🐾|Play with your pet|0|</item><item>\#Learn and work</item><item>🗣️|Practise a language|15|min</item><item>🎸|Play an instrument|0|</item><item>🧠|Learn something new|0|</item><item>📝|Plan the day|0|</item><item>📥|Clear your inbox|0|</item><item>\#Money and screen</item><item>💶|Write down expenses|0|</item><item>🐷|Put money aside|0|</item><item>📵|Phone-free evening|0|</item><item>📱|No phone at the table|0|</item></string-array>
+    <string-array name="rn_1_92"><item>Everything now follows the language you choose, also what was saved in the other one: names in your shopping list, past shops and the ready habits</item><item>Nearly all of the 16,000 or so packaged products have their names in English and Portuguese. The name on the packet stays in small letters below, to find it on the shelf</item><item>The steps of the exercises are now in Portuguese too, with a button to see the English original</item><item>These translations were made by computer: if one reads badly, tell us in Me &gt; Feedback</item><item>Dates, money and decimals also follow the app\'s language</item><item>Reading: the \"+ Pages\" button now only shows when you are reading a book. Without one, it was asking for a new book, which has its own button</item></string-array>
+    <string-array name="rn_1_91"><item>Shopping: the value at the bottom no longer goes to 0 € when you tick or add something without a price. It always counts the whole list</item><item>A new \"i\" next to it explains what the value counts, and why it may not be exact</item></string-array>
+    <string-array name="rn_1_90"><item>Shopping has a new look: type straight in the list (\"2 milks\") and pick from the suggestions, or say it</item><item>The list is in cards by section, each with its own total. Change how many with − and +, swipe right to edit, swipe left to take off (you can undo)</item><item>In the shop: a bar shows how many are in the cart, and what is missing stays on top</item><item>Browse by section: products are now tiles, with a picture and the price</item><item>What you bought recently is at the end of the list: one tap puts it back</item><item>What is left in PocketSafe is always at the bottom; in the shop it counts what is in the cart</item></string-array>
+    <string-array name="rn_1_89"><item>The PocketSafe amount in Shopping now goes down as you add products, and goes back up when you take them off</item><item>If the list costs more than the budget has, it says by how much</item><item>Editing an item on the list: shop and section are now menus</item></string-array>
+    <string-array name="rn_1_88"><item>Add items has a new look: favourites, what you usually buy, then the shop\'s sections</item><item>Products show their price, with the shop and date. Tap it to set yours; CavyLife remembers it for that shop</item><item>Free prices from the Open Prices database, refreshed about once a week (only a few hundred in Portugal so far)</item><item>Cheaper elsewhere? The product says where</item><item>The total is always at the bottom, with your PocketSafe budget</item><item>Putting an item without a price in the cart asks for it (you can skip)</item></string-array>
+    <string-array name="rn_1_87"><item>Fixed: water (or anything else logged) could be lost at an update if a widget or notification had stopped responding</item><item>Each glass is now also written down the moment you tap it, and comes back if saving was cut short</item><item>Habits page: hold a card, or tap Arrange at the bottom, to move, resize or hide the cards</item></string-array>
+    <string-array name="rn_1_86"><item>The Exercise tab is now Habits. Exercise is the first card there, with everything as before; Back returns to Habits, and during a workout the tab opens it directly.</item><item>Your own habits: done or not, a number, or X times a week, with days, reminders and about 40 ready ideas.</item><item>Habit strength and days in a row. One missed day hardly changes the strength, and a day off (sick, holiday) costs nothing.</item><item>Mind: guided breathing, meditation timer, mood and 3 good things.</item><item>Quit or cut down: days without, best run and money saved.</item><item>Focus timer (25 + 5 minutes) and a phone-free evening with a reminder.</item><item>1 carrot and 1 XP for each habit (up to 5 a day), and 3 more carrots when all of the day\'s habits are done.</item><item>Home has a small card with today\'s habits.</item></string-array>
+    <string name="sh_box">Type: 2 milks, bread…</string>
+    <string name="sh_voice">Speak</string>
+    <string name="sh_no_voice">This phone has no voice typing.</string>
+    <string name="sh_by_section">Browse by section</string>
+    <string name="sh_fav_usual">Favourites and usual</string>
+    <string name="sh_recent">Bought recently: tap to add again</string>
+    <string name="sh_removed">%1$s is off the list</string>
+    <string name="sh_stop">Back to the list</string>
+    <string name="sh_progress">%1$d of %2$d in the cart</string>
+    <string name="sh_on_list">%1$d on the list</string>
+    <string name="sh_all_stores">All shops</string>
+    <string name="sh_tick">In the cart</string>
+    <string name="sh_info">About this value</string>
+    <string name="sh_info_text">This value only adds up the products that have a price. Those without one count as zero until you give them a price.</string>
+    <string name="sh_info_exact">It may not be exact: prices can be old, or different in the shop today.</string>
+    <string name="ex_original">Show the English original</string>
+    <string name="ex_translated">Show the translation</string>
+</resources>

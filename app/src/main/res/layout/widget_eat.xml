@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:orientation="horizontal" android:gravity="center"
+    android:padding="4dp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center">
+        <ImageView android:id="@+id/cavy" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:scaleType="fitCenter" android:contentDescription="@null" />
+        <TextView android:id="@+id/state" android:layout_width="match_parent" android:layout_height="14dp" android:gravity="center"
+            android:textColor="@color/widget_sub" android:maxLines="1"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="7sp" android:autoSizeMaxTextSize="10sp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/eat" android:layout_width="46dp" android:layout_height="52dp" android:layout_marginStart="4dp"
+        android:background="@drawable/water_btn" android:orientation="vertical" android:gravity="center">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🥬" android:textSize="18sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/eat_short"
+            android:textColor="#2B2118" android:textSize="9sp" android:maxLines="1" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/drink" android:layout_width="46dp" android:layout_height="52dp" android:layout_marginStart="4dp"
+        android:background="@drawable/water_btn" android:orientation="vertical" android:gravity="center">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💧" android:textSize="18sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/drink_short"
+            android:textColor="#2B2118" android:textSize="9sp" android:maxLines="1" />
+    </LinearLayout>
+</LinearLayout>

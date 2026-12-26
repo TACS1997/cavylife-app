@@ -1,0 +1,6 @@
+Google Play services (play-services-auth)
+
+Used under the Android Software Development Kit License Agreement.
+Full terms: https://developer.android.com/studio/terms
+
+CavyLife uses it only to ask your permission to use its own hidden folder (appDataFolder) in your Google Drive.
