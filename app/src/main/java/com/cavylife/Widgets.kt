@@ -44,7 +44,7 @@ fun updateWidgets(context: Context) {
         val v = RemoteViews(ctx.packageName, R.layout.widget_eat)
         v.cavyOrNone(s) { cavyBitmap(cavyLook(s, now, ZoneId.systemDefault()).copy(scene = true), 200) }
         v.setTextViewText(R.id.state, s.activeFast?.let { "⏳ " + fmtHm((now - it.start) / 60_000) } ?: ctx.getString(R.string.eating_window_short))
-        v.setOnClickPendingIntent(R.id.root, Alarms.openApp(ctx))
+        v.setOnClickPendingIntent(R.id.root, Alarms.openPage(ctx, if (s.has(Module.FOOD)) "FOOD" else "HOME"))
         v.setOnClickPendingIntent(R.id.drink, Alarms.waterAction(ctx))
         v.setViewVisibility(R.id.drink, if (s.has(Module.WATER)) android.view.View.VISIBLE else android.view.View.GONE)
         v.setOnClickPendingIntent(R.id.eat, android.app.PendingIntent.getActivity(ctx, 30,
@@ -66,7 +66,7 @@ fun updateWidgets(context: Context) {
 
     fun RemoteViews.fill(): RemoteViews {
         cavyOrNone(s) { cavy }
-        setOnClickPendingIntent(R.id.root, Alarms.openApp(ctx))
+        setOnClickPendingIntent(R.id.root, Alarms.openPage(ctx, "HOME"))
         when {
             f != null -> {
                 setViewVisibility(R.id.timer, View.VISIBLE)
@@ -122,7 +122,7 @@ private fun updateExerciseWidgets(ctx: Context, m: AppWidgetManager, ids: IntArr
     val zone = ZoneId.systemDefault()
     val v = RemoteViews(ctx.packageName, if (big) R.layout.widget_exercise_big else R.layout.widget_exercise)
     v.cavyOrNone(s) { cavyBitmap(cavyLook(s, now, zone).copy(headband = true), 240) }
-    v.setOnClickPendingIntent(R.id.root, Alarms.openApp(ctx))
+    v.setOnClickPendingIntent(R.id.root, Alarms.openPage(ctx, if (s.has(Module.EXERCISE)) "EXERCISE" else "HOME"))
     val btns = listOf(Triple(R.id.btn0, R.id.emo0, R.id.lab0), Triple(R.id.btn1, R.id.emo1, R.id.lab1), Triple(R.id.btn2, R.id.emo2, R.id.lab2)) +
         if (big) listOf(Triple(R.id.btn3, R.id.emo3, R.id.lab3)) else emptyList()
     val steps = todaySteps(s, now, zone)

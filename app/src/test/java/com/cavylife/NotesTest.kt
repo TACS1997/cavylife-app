@@ -29,7 +29,7 @@ class NotesTest {
     @Test fun boardOrderAndViews() {
         assertEquals(listOf(2L, 3L, 1L), board(st, "").map { it.id }) // pinned first, then the last changed
         assertEquals(listOf(2L), board(st, "#Casa").map { it.id }); assertEquals(listOf(4L), board(st, ARCHIVE).map { it.id }); assertEquals(listOf(5L), board(st, BIN).map { it.id })
-        assertEquals(listOf(2L), pinned(st).map { it.id })
+        assertEquals(listOf(2L), widgetNotes(st).map { it.id }); assertEquals(listOf(3L, 1L), widgetNotes(NoteState(listOf(a, c, d, e))).map { it.id }) // none pinned: the latest
     }
 
     @Test fun searchLooksEverywhereButNotInsideLockedNotes() {

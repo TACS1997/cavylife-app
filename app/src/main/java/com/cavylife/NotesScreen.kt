@@ -161,6 +161,7 @@ fun NotesPage(s: AppState, start: String = "", pickedAtStart: Set<Long> = emptyS
     var picked by remember { mutableStateOf(pickedAtStart) }
     var views by remember { mutableStateOf(false) }
     var labels by remember { mutableStateOf(false) }
+    var bin by remember { mutableStateOf(false) }
     var forever by remember { mutableStateOf<List<Note>?>(null) }
     var gone by remember { mutableStateOf<Pair<Int, NoteState>?>(null) } // archived or binned: can come back
     var skipped by remember { mutableStateOf(false) }
@@ -187,7 +188,7 @@ fun NotesPage(s: AppState, start: String = "", pickedAtStart: Set<Long> = emptyS
                 act(Icons.AutoMirrored.Rounded.Label, R.string.no_labels) { labels = true }
                 if (view == ARCHIVE) act(Icons.Rounded.Unarchive, R.string.no_unarchive) { change(R.string.no_restored) { it.copy(archived = false) } }
                 else act(Icons.Rounded.Archive, R.string.no_to_archive) { change(R.string.no_archived) { it.copy(archived = true, pin = false) } }
-                act(Icons.Rounded.Delete, R.string.delete) { change(R.string.no_binned) { it.copy(gone = System.currentTimeMillis()) } }
+                act(Icons.Rounded.Delete, R.string.delete) { bin = true }
             }
         } else if (all.isNotEmpty()) TextButton({ picked = all.map { it.id }.toSet() }) { Text(stringResource(R.string.no_pick_all)) }
     }, bottom = {
@@ -246,10 +247,15 @@ fun NotesPage(s: AppState, start: String = "", pickedAtStart: Set<Long> = emptyS
     }
     if (labels) LabelsDialog(st, sel.map { it.labels }.let { l -> if (l.isEmpty()) emptySet() else l.reduce { a, b -> a intersect b } }, { labels = false; picked = emptySet() }) { name, on ->
         val ids = sel.map { it.id }.toSet(); upd { x -> x.copy(items = x.items.map { if (it.id in ids) it.copy(labels = if (on) it.labels + name else it.labels - name) else it }) } }
+    if (bin) BinDialog(sel.size, { bin = false }) { change(R.string.no_binned) { it.copy(gone = System.currentTimeMillis()) } }
     forever?.let { l -> AlertDialog({ forever = null }, title = { Text(stringResource(R.string.no_forever)) }, text = { Text(pluralStringResource(R.plurals.no_forever_q, l.size, l.size)) },
         confirmButton = { TextButton({ deleteForever(ctx, l); forever = null; picked = emptySet() }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) } },
         dismissButton = { TextButton({ forever = null }) { Text(stringResource(R.string.cancel)) } }) }
 }
+
+@Composable
+private fun BinDialog(n: Int, onDismiss: () -> Unit, onYes: () -> Unit) = AlertDialog(onDismiss, title = { Text(pluralStringResource(R.plurals.no_bin_q, n, n)) }, text = { Text(stringResource(R.string.no_binned)) },
+    confirmButton = { TextButton({ onDismiss(); onYes() }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) } }, dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } })
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -327,6 +333,7 @@ fun NotePage(s: AppState, n: Note) {
     var focus by remember { mutableStateOf(if (n.empty()) (lines?.firstOrNull()?.key ?: -1L) else null) }
     var menu by remember { mutableStateOf(false) }
     var labels by remember { mutableStateOf(false) }
+    var bin by remember { mutableStateOf(false) }
     var lockInfo by remember { mutableStateOf(false) }
     var photo by remember { mutableStateOf<String?>(null) }
     fun now() = n.copy(title = title.trim(), text = if (lines == null) text else "", lines = lines?.map { it.line }?.filter { it.text.isNotBlank() })
@@ -355,7 +362,7 @@ fun NotePage(s: AppState, n: Note) {
                     if (n.lock) updNote(n.id) { it.copy(lock = false) } else { if (canLock(ctx)) { noteUnlocked[n.id] = true; updNote(n.id) { it.copy(lock = true) } }; lockInfo = true }
                 }
                 item(if (n.archived) R.string.no_unarchive else R.string.no_to_archive, if (n.archived) Icons.Rounded.Unarchive else Icons.Rounded.Archive) { updNote(n.id) { it.copy(archived = !it.archived, pin = false) }; close() }
-                item(R.string.no_to_bin, Icons.Rounded.Delete) { updNote(n.id) { it.copy(gone = System.currentTimeMillis()) }; close() }
+                item(R.string.no_to_bin, Icons.Rounded.Delete) { bin = true }
             }
         }
     }, bottom = {
@@ -400,6 +407,7 @@ fun NotePage(s: AppState, n: Note) {
         }
     }
     if (labels) LabelsDialog(s.notes, n.labels, { labels = false }) { name, on -> updNote(n.id) { it.copy(labels = if (on) it.labels + name else it.labels - name) } }
+    if (bin) BinDialog(1, { bin = false }) { updNote(n.id) { it.copy(gone = System.currentTimeMillis()) }; close() }
     if (lockInfo) AlertDialog({ lockInfo = false }, title = { Text(stringResource(R.string.no_lock)) }, text = { Text(stringResource(if (n.lock) R.string.no_lock_on else R.string.no_lock_none)) }, confirmButton = { TextButton({ lockInfo = false }) { Text(stringResource(R.string.ok)) } })
     photo?.let { p -> var sure by remember(p) { mutableStateOf(false) }; AlertDialog({ photo = null }, properties = androidx.compose.ui.window.DialogProperties(securePolicy = if (n.lock) androidx.compose.ui.window.SecureFlagPolicy.SecureOn else androidx.compose.ui.window.SecureFlagPolicy.Inherit),
         text = { if (sure) Text(stringResource(R.string.no_photo_q)) else NotePhoto(p, Modifier.fillMaxWidth().heightIn(min = 200.dp).clip(RoundedCornerShape(12.dp)), 1, ContentScale.Fit) },

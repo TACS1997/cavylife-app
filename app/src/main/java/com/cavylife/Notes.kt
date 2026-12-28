@@ -38,8 +38,8 @@ fun board(st: NoteState, view: String, q: String = ""): List<Note> = st.items.fi
     } && matches(q, if (n.lock) listOf(n.title) else listOf(n.title, n.text) + n.lines.orEmpty().map { it.text } + n.labels)
 }.sortedWith(compareByDescending<Note> { it.pin && view != BIN }.thenByDescending { if (view == BIN) it.gone else it.at })
 
-/** For the widget: the pinned ones. */
-fun pinned(st: NoteState) = board(st, "").filter { it.pin }
+/** For the widget: the pinned ones, or all in the order of the board when none is. */
+fun widgetNotes(st: NoteState) = board(st, "").let { l -> l.filter { it.pin }.ifEmpty { l } }
 
 fun newNoteId(st: NoteState, now: Long) = maxOf(now, (st.items.maxOfOrNull { it.id } ?: 0) + 1)
 fun putNote(st: NoteState, n: Note) = st.copy(items = if (st.note(n.id) == null) st.items + n else st.items.map { if (it.id == n.id) n else it })

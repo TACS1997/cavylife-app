@@ -60,6 +60,10 @@ object Alarms {
     fun openApp(ctx: Context): PendingIntent = PendingIntent.getActivity(ctx, 0,
         Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
 
+    /** The app on [tab] (or "EXERCISE"): the free space of a widget opens the page the widget is about. */
+    fun openPage(ctx: Context, tab: String): PendingIntent = PendingIntent.getActivity(ctx, 80 + listOf("HOME", "FOOD", "EXERCISE").indexOf(tab),
+        Intent(ctx, MainActivity::class.java).putExtra("tab", tab).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
     fun waterAction(ctx: Context): PendingIntent = PendingIntent.getActivity(ctx, 1,
         Intent(ctx, WaterPopup::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
 

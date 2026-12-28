@@ -10,7 +10,7 @@ import android.view.View
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
 
-// ---- Notes widget: the pinned notes; a tap opens one, "+" writes a new one ----
+// ---- Notes widget: the pinned notes (none pinned: the latest); a tap opens one, "+" writes a new one ----
 
 class NoteWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, m: AppWidgetManager, ids: IntArray) = updateWidgets(ctx)
@@ -26,14 +26,14 @@ fun updateNoteWidgets(ctx: Context, m: AppWidgetManager) {
     v.setTextViewText(R.id.title, ctx.getString(R.string.no_title))
     v.setTextViewText(R.id.empty, ctx.getString(R.string.no_widget_empty))
     v.setContentDescription(R.id.add, ctx.getString(R.string.no_new))
-    v.setRemoteAdapter(R.id.rows, Intent(ctx, NoteRowsService::class.java))
+    v.putRows(NoteRows(App.instance), Intent(ctx, NoteRowsService::class.java))
     v.setEmptyView(R.id.rows, R.id.empty)
     fun open(id: Long, code: Int) = PendingIntent.getActivity(ctx, code, noteIntent(ctx, id), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-    v.setOnClickPendingIntent(R.id.title, open(0, 70)); v.setOnClickPendingIntent(R.id.empty, open(0, 70)); v.setOnClickPendingIntent(R.id.add, open(-1, 71))
+    for (r in listOf(R.id.root, R.id.title, R.id.empty)) v.setOnClickPendingIntent(r, open(0, 70)); v.setOnClickPendingIntent(R.id.add, open(-1, 71))
     // Mutable: each row fills in which note.
     v.setPendingIntentTemplate(R.id.rows, PendingIntent.getActivity(ctx, 72, noteIntent(ctx, null), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE))
     for (id in ids) m.updateAppWidget(id, v)
-    @Suppress("DEPRECATION") m.notifyAppWidgetViewDataChanged(ids, R.id.rows)
+    refreshRows(m, ids)
 }
 
 class NoteRowsService : RemoteViewsService() {
@@ -44,7 +44,7 @@ class NoteRows(private val app: Context) : RemoteViewsService.RemoteViewsFactory
     private var rows = emptyList<Note>()
     override fun onCreate() {}
     override fun onDestroy() {}
-    override fun onDataSetChanged() { rows = pinned(App.store.state.value.notes) }
+    override fun onDataSetChanged() { rows = widgetNotes(App.store.state.value.notes) }
     override fun getCount() = rows.size
     override fun getItemId(i: Int) = rows.getOrNull(i)?.id ?: 0
     override fun hasStableIds() = true

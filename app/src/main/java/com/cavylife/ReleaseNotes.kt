@@ -19,6 +19,7 @@ import java.time.ZoneId
 data class ReleaseNote(val name: String, val code: Int, val notes: Int)
 
 val RELEASES = listOf(
+    ReleaseNote("1.96", 134, R.array.rn_1_96),
     ReleaseNote("1.95", 133, R.array.rn_1_95),
     ReleaseNote("1.94", 132, R.array.rn_1_94),
     ReleaseNote("1.93", 131, R.array.rn_1_93),

@@ -40,6 +40,8 @@ class NotesUiTest {
         rule.onNodeWithText("One").performTouchInput { longClick() }
         rule.onNodeWithText("Two").performClick(); assertNull(notePage.value)
         rule.onNodeWithContentDescription(ctx(R.string.delete)).performClick()
+        assertTrue(items.all { it.gone == null }) // asks first
+        rule.onNodeWithText(ctx(R.string.delete)).performClick()
         assertEquals(setOf(1L, 2L), items.filter { it.gone != null }.map { it.id }.toSet())
         rule.onNodeWithText(ctx(R.string.undo)).performClick(); assertTrue(items.all { it.gone == null })
     }

@@ -51,6 +51,26 @@ class TasksUiTest {
         rule.onNodeWithText(ctx(R.string.undo)).performClick(); assertEquals(listOf("One", "Two", "Three"), items.map { it.name })
     }
 
+    /** The title and the rows of a widget change together when its list does. */
+    @Test fun widgetFollowsItsList() {
+        App.store.update { it.copy(tasks = it.tasks.copy(lists = it.tasks.lists + TaskList(9, "Casa"), items = it.tasks.items + Task(20, 9, "Limpar"))) }
+        val id = 5
+        // As the launcher does it: rows are only accepted inside its own kind of view.
+        fun widget() = android.appwidget.AppWidgetHostView(App.instance).let { taskViews(App.instance, id).apply(App.instance, it).also(it::addView) }
+        fun title() = widget().findViewById<android.widget.TextView>(R.id.title).text.toString()
+        fun rows() = widget().findViewById<android.widget.ListView>(R.id.rows).adapter.count
+        assertTrue(title().startsWith(ctx(R.string.tk_mine))); assertEquals(3, rows())
+        App.instance.getSharedPreferences("taskwidget", 0).edit().putLong("w$id", 9).commit()
+        assertTrue(title().startsWith("Casa")); assertEquals(1, rows())
+        // Its free space opens the page on that list; the rows leave that space free.
+        val v = widget(); v.measure(android.view.View.MeasureSpec.makeMeasureSpec(600, android.view.View.MeasureSpec.EXACTLY), android.view.View.MeasureSpec.makeMeasureSpec(1200, android.view.View.MeasureSpec.EXACTLY)); v.layout(0, 0, 600, 1200)
+        assertTrue(v.findViewById<android.view.View>(R.id.rows).height < 400)
+        v.findViewById<android.view.View>(R.id.root).performClick()
+        val i = org.robolectric.Shadows.shadowOf(App.instance).nextStartedActivity
+        assertEquals(9L, i.getLongExtra("list", 0)); assertEquals(0L, i.getLongExtra("task", -1))
+        assertNotEquals(newList("Obras"), newList("Obras 2")); assertEquals("Obras 2", App.store.state.value.tasks.lists.last().name)
+    }
+
     @Test fun widgetTap() {
         val i = android.content.Intent(App.instance, TaskTap::class.java)
         val a = Robolectric.buildActivity(TaskTap::class.java, i.putExtra("tick", 2L)).create().get()

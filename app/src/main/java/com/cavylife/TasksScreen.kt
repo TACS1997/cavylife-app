@@ -52,6 +52,12 @@ val taskPage = mutableStateOf<Long?>(null)
 
 private fun upd(f: (TaskState) -> TaskState) = App.store.update { it.copy(tasks = f(it.tasks)) }
 private fun updTask(id: Long, f: (Task) -> Task) = upd { st -> st.copy(items = st.items.map { if (it.id == id) f(it) else it }) }
+/** Makes a list and gives its id. */
+fun newList(name: String): Long {
+    val id = maxOf(System.currentTimeMillis(), App.store.state.value.tasks.lists.maxOf { it.id } + 1)
+    upd { it.copy(lists = it.lists + TaskList(id, name.trim().take(40))) }
+    return id
+}
 fun tickTask(id: Long) = upd { tick(it, id, System.currentTimeMillis(), ZoneId.systemDefault()) }
 
 fun viewName(ctx: Context, st: TaskState, view: Long): String = when (view) {
@@ -313,7 +319,7 @@ fun TasksPage(s: AppState, typed: String = "", showDone: Boolean = false) {
             if (doneOpen) ListCard { done.take(200).forEachIndexed { i, t -> if (i > 0) HorizontalDivider(); key(t.id) { row(t) } } }
         }
     }
-    if (newList) NameDialog(stringResource(R.string.tk_new_list), "", { newList = false }) { n -> upd { val id = maxOf(System.currentTimeMillis(), it.lists.maxOf { l -> l.id } + 1); it.copy(lists = it.lists + TaskList(id, n.take(40)), at = id) }; newList = false }
+    if (newList) NameDialog(stringResource(R.string.tk_new_list), "", { newList = false }) { n -> val id = newList(n); upd { it.copy(at = id) }; newList = false }
     if (rename) NameDialog(stringResource(R.string.tk_rename), viewName(ctx, st, view), { rename = false }) { n -> upd { it.copy(lists = it.lists.map { l -> if (l.id == view) l.copy(name = n.take(40)) else l }) }; rename = false }
     @Composable fun sure(title: Int, text: Int, close: () -> Unit, go: () -> Unit) = AlertDialog(close, title = { Text(stringResource(title)) }, text = { Text(stringResource(text)) },
         confirmButton = { TextButton({ go(); close() }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) } }, dismissButton = { TextButton(close) { Text(stringResource(R.string.cancel)) } })

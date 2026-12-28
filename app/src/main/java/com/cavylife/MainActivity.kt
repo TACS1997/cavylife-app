@@ -69,6 +69,9 @@ class MainActivity : AppCompatActivity() { // AppCompat: in-app language on Andr
         handleStart(intent)
     }
 
+    /** Coming from a widget: tasks or notes left open would cover the page asked for. */
+    private fun closePages() { tasksPage.value = false; taskPage.value = null; notesPage.value = false; notePage.value = null }
+
     /** Exercise widget button: start that activity (unless one is running) and show the Exercise tab. */
     private fun handleStart(i: Intent?) {
         // Text or a link shared from another app: a new note.
@@ -79,7 +82,7 @@ class MainActivity : AppCompatActivity() { // AppCompat: in-app language on Andr
         }
         // From the notes widget: a note, a new one (-1) or the board (0).
         if (i?.hasExtra("note") == true && App.store.state.value.profile != null) {
-            val id = i.getLongExtra("note", 0); i.removeExtra("note")
+            val id = i.getLongExtra("note", 0); i.removeExtra("note"); closePages()
             if (id < 0) openNewNote() else { notesPage.value = true; notePage.value = id.takeIf { it > 0 } }
         }
         // A routine a friend shared: save it.
@@ -94,10 +97,15 @@ class MainActivity : AppCompatActivity() { // AppCompat: in-app language on Andr
             i.action = null
         }
         // `--es tab EXERCISE`: just open a tab (EXERCISE is inside Habits) (used to check screens over adb); `--es wardrobe 2` opens the wardrobe on that tab.
-        i?.getStringExtra("tab")?.let { t -> if (t == "EXERCISE") openExercise() else runCatching { Tab.valueOf(t) }.getOrNull()?.let { openTab.value = it } }
+        i?.getStringExtra("tab")?.let { t -> i.removeExtra("tab"); closePages(); if (t == "EXERCISE") openExercise() else runCatching { Tab.valueOf(t) }.getOrNull()?.let { openTab.value = it } }
         i?.getStringExtra("wardrobe")?.toIntOrNull()?.let { wardrobeTab.intValue = it; wardrobeOpen.value = true; i.removeExtra("wardrobe") }
         // From the tasks widget or a reminder: the tasks page, and on it the task.
-        if (i?.hasExtra("task") == true && App.store.state.value.profile != null) { tasksPage.value = true; taskPage.value = i.getLongExtra("task", 0).takeIf { it > 0 }; i.removeExtra("task") }
+        if (i?.hasExtra("task") == true && App.store.state.value.profile != null) {
+            closePages()
+            // The free space of a tasks widget: the page on that widget's list.
+            if (i.hasExtra("list")) { val l = i.getLongExtra("list", 0); App.store.update { it.copy(tasks = it.tasks.copy(at = l)) } }
+            tasksPage.value = true; taskPage.value = i.getLongExtra("task", 0).takeIf { it > 0 }; i.removeExtra("task"); i.removeExtra("list")
+        }
         val k = i?.getStringExtra(EXTRA_START) ?: return
         i.removeExtra(EXTRA_START)
         if (App.store.state.value.profile == null) return
