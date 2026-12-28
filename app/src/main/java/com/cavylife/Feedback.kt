@@ -38,13 +38,20 @@ object Crashes {
     fun install() {
         val before = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { t, e ->
-            runCatching {
-                val entry = "=== ${java.time.Instant.now()} · ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})\n" + e.stackTraceToString().take(4000) + "\n"
-                file().writeText(((if (file().exists()) file().readText() else "") + entry).takeLast(12_000)) // the last few only
-            }
+            save(e)
             before?.uncaughtException(t, e)
         }
     }
+
+    fun save(e: Throwable) {
+        runCatching {
+            val entry = "=== ${java.time.Instant.now()} · ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})\n" + e.stackTraceToString().take(4000) + "\n"
+            file().writeText(((if (file().exists()) file().readText() else "") + entry).takeLast(12_000)) // the last few only
+        }
+    }
+
+    /** Work outside the screens (widgets, notifications): a failure there is written down but never closes the app or stops it from opening. */
+    fun guard(f: () -> Unit) { runCatching(f).onFailure(::save) }
 
     fun recent(): String? = file().takeIf { it.exists() }?.readText()?.takeIf { it.isNotBlank() }
     fun clear() { file().delete() }

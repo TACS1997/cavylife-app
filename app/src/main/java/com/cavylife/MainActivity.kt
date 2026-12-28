@@ -17,8 +17,10 @@ class MainActivity : AppCompatActivity() { // AppCompat: in-app language on Andr
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         handleStart(intent)
+        Rescue.check(this)
         setContent {
             val s by App.store.state.collectAsStateWithLifecycle()
+            if (Rescue.open.value) { androidx.compose.material3.MaterialTheme { Surface { RescueScreen(s) } }; return@setContent }
             // While a workout runs the screen stays on (setting, on by default): no unlocking between sets.
             val view = androidx.compose.ui.platform.LocalView.current
             val keepOn = s.settings.screenOnWorkout && s.workouts.any { it.end == null }

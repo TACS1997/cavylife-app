@@ -32,10 +32,10 @@ class App : Application() {
     /** Everything outside the app that mirrors the state: alarm, live notification, widgets. */
     fun refresh() {
         val s = store.state.value
-        Alarms.reschedule(this)
-        LiveNotification.update(this, s)
-        updateWidgets(this)
-        DriveSync.schedule(this) // Drive auto-sync on: save about a minute after the last change
+        Crashes.guard { Alarms.reschedule(this) }
+        Crashes.guard { LiveNotification.update(this, s) }
+        Crashes.guard { updateWidgets(this) }
+        Crashes.guard { DriveSync.schedule(this) } // Drive auto-sync on: save about a minute after the last change
     }
 
     companion object {

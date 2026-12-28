@@ -83,7 +83,7 @@ fun updateTaskWidgets(ctx: Context, m: AppWidgetManager) {
     val now = System.currentTimeMillis()
     // What was just ticked leaves the list a moment later. If Android closes the app before that, the next redraw does it.
     later.removeCallbacksAndMessages(null)
-    App.store.state.value.tasks.items.mapNotNull { it.done }.filter { it > now - TICK_MS }.minOrNull()?.let { later.postDelayed({ updateTaskWidgets(App.instance.localized(), m) }, it + TICK_MS - now + 100) }
+    App.store.state.value.tasks.items.mapNotNull { it.done }.filter { it > now - TICK_MS }.minOrNull()?.let { later.postDelayed({ Crashes.guard { updateTaskWidgets(App.instance.localized(), m) } }, it + TICK_MS - now + 100) }
 }
 
 /** Everything widget [id] shows. */
