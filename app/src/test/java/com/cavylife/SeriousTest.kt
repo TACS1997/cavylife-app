@@ -20,6 +20,9 @@ class SeriousTest {
         assertTrue(s.copy(settings = s.settings.copy(serious = true)).serious())
         val auto = s.copy(settings = s.settings.copy(seriousAuto = true))
         assertFalse(auto.serious())
+        // The chosen colours are kept; data from before them, or a colour this version does not know, gives slate.
+        val sand = s.copy(settings = s.settings.copy(calm = Calm.SAND)).toJson()
+        assertEquals(Calm.SAND, parseState(sand).settings.calm); assertEquals(Calm.SLATE, parseState(sand.replace("\"SAND\"", "\"X\"")).settings.calm)
         assertTrue(auto.copy(workouts = listOf(Workout(1, 1, null, Activity.WEIGHTS))).serious())
     }
 }

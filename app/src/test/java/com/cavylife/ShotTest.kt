@@ -85,7 +85,7 @@ class ShotTest {
         if (!name.endsWith("_edit")) editingScreen.value = null // Arrange mode is global: don't carry it into other pictures
         rule.mainClock.autoAdvance = false
         rule.setContent {
-            CavyTheme(DarkMode.LIGHT, Palette.HAY, s.serious()) {
+            CavyTheme(s.settings.dark.takeIf { it == DarkMode.DARK } ?: DarkMode.LIGHT, Palette.HAY, s.serious(), s.settings.calm) {
                 Surface { if (scroll) Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) { body(s) } else body(s) }
             }
         }
@@ -209,6 +209,11 @@ class ShotTest {
     @Test fun notesWidget() { App.store.update { written(it) }
         shot("notes_widget") { androidx.compose.ui.viewinterop.AndroidView({ c -> android.widget.LinearLayout(c).apply { orientation = android.widget.LinearLayout.VERTICAL; setBackgroundColor(c.getColor(R.color.widget_bg))
             val rows = NoteRows(App.instance).apply { onDataSetChanged() }; for (i in 0 until rows.count) addView(rows.getViewAt(i).apply(c, this)) } }) } }
+    /** Every colour of serious mode, light and dark, on the same cards. */
+    @Test fun calmColours() = shot("calm", edit = busy) { s -> for (c in Calm.entries) androidx.compose.foundation.layout.Row { for (d in listOf(DarkMode.LIGHT, DarkMode.DARK)) CavyTheme(d, Palette.HAY, true, c) {
+        Surface(Modifier.weight(1f)) { Column(Modifier.padding(12.dp)) { androidx.compose.runtime.CompositionLocalProvider(LocalHalf provides true) { TasksCard(s) }
+            androidx.compose.material3.FilledTonalButton({}) { androidx.compose.material3.Text(c.name) }; androidx.compose.material3.LinearProgressIndicator({ 0.6f }) } } } } }
+    @Test fun seriousArea() = shot("serious_area", scroll = false, serious = true, edit = { it.copy(settings = it.settings.copy(calm = Calm.WINE)) }) { MeScreen(it, Modifier, 0, R.string.serious_mode) {} }
     @Test fun tasks() = shot("tasks", screen = true, edit = busy) { TasksPage(it, "regar as plantas sexta às 18h", showDone = true) }
     @Test fun tasksEmpty() = shot("tasks_empty", screen = true) { TasksPage(it) }
     @Test fun taskOne() = shot("task_one", screen = true, edit = busy) { TaskPage(it, it.tasks.items[0]) }

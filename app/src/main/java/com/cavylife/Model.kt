@@ -11,6 +11,8 @@ enum class Fur { GINGER, WHITE, BLACK_WHITE, TRICOLOUR, NELITO, OSCAR }
 enum class Breed(val hairy: Boolean = false) { AMERICAN, ABYSSINIAN(true), TEDDY(true), PERUVIAN(true), TEXEL(true), CORONET(true), CRESTED, SKINNY }
 enum class DarkMode { SYSTEM, LIGHT, DARK }
 enum class Palette { HAY, PASTEL, BOLD, OCEAN, FOREST, BERRY }
+/** The colours of serious mode. */
+enum class Calm { SLATE, NAVY, FOREST, WINE, SAND, MONO }
 
 data class Profile(
     val mainGoal: Goal,
@@ -72,6 +74,7 @@ data class Settings(
     val machineRestSec: Int = 30, // extra rest when the next exercise is a different one (moving to another machine)
     val showAllDrinks: Boolean = false,
     val serious: Boolean = false, // serious mode: no cavy, no animations, neutral words (gym in public)
+    val calm: Calm = Calm.SLATE, // its colours
     val seriousAuto: Boolean = false, // serious mode turns on by itself while a workout runs
     val lastHcWorkouts: Long = 0,
     val lastPlace: Long = 1, // place of the last generated workout (swap uses its equipment)
@@ -258,7 +261,7 @@ fun AppState.toJson(): String {
             .put("coachHandled", st.coachHandled).put("lastIncreaseAt", st.lastIncreaseAt)
             .put("healthConnect", st.healthConnect).put("lastHcImport", st.lastHcImport)
             .put("layout", JSONObject().apply { for ((k, v) in st.layout) put(k, JSONArray(v)) })
-            .put("stepGoal", st.stepGoal).put("stairsGoal", st.stairsGoal).put("machineRestSec", st.machineRestSec).put("showAllDrinks", st.showAllDrinks).put("serious", st.serious).put("seriousAuto", st.seriousAuto).put("lastHcWorkouts", st.lastHcWorkouts).put("lastPlace", st.lastPlace)
+            .put("stepGoal", st.stepGoal).put("stairsGoal", st.stairsGoal).put("machineRestSec", st.machineRestSec).put("showAllDrinks", st.showAllDrinks).put("serious", st.serious).put("calm", st.calm.name).put("seriousAuto", st.seriousAuto).put("lastHcWorkouts", st.lastHcWorkouts).put("lastPlace", st.lastPlace)
             .put("daysPerWeek", st.daysPerWeek ?: NULL).put("favs", JSONArray(st.favs.toList())).put("hidden", JSONArray(st.hidden.toList()))
             .put("quick", JSONArray(st.quick)).put("trainDays", JSONArray(st.trainDays.sorted()))
             .put("exWeights", JSONObject().apply { for ((k, v) in st.exWeights) put(k, v) })
@@ -338,7 +341,7 @@ private fun parseRaw(json: String): AppState {
             layout = s.optJSONObject("layout")?.let { o -> o.keys().asSequence().associateWith { k -> o.getJSONArray(k).let { a -> (0 until a.length()).map { a.getString(it) } } } } ?: ds.layout,
             stepGoal = s.optInt("stepGoal", ds.stepGoal), stairsGoal = s.optInt("stairsGoal", ds.stairsGoal), machineRestSec = s.optInt("machineRestSec", ds.machineRestSec),
             showAllDrinks = s.optBoolean("showAllDrinks", ds.showAllDrinks),
-            serious = s.optBoolean("serious", ds.serious), seriousAuto = s.optBoolean("seriousAuto", ds.seriousAuto),
+            serious = s.optBoolean("serious", ds.serious), calm = s.strOrNull("calm")?.let { runCatching { Calm.valueOf(it) }.getOrNull() } ?: ds.calm, seriousAuto = s.optBoolean("seriousAuto", ds.seriousAuto),
             lastHcWorkouts = s.optLong("lastHcWorkouts", ds.lastHcWorkouts),
             lastPlace = s.optLong("lastPlace", ds.lastPlace),
             daysPerWeek = s.intOrNull("daysPerWeek"),

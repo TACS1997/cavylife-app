@@ -23,7 +23,7 @@ class MainActivity : AppCompatActivity() { // AppCompat: in-app language on Andr
             val view = androidx.compose.ui.platform.LocalView.current
             val keepOn = s.settings.screenOnWorkout && s.workouts.any { it.end == null }
             androidx.compose.runtime.DisposableEffect(keepOn) { view.keepScreenOn = keepOn; onDispose { view.keepScreenOn = false } }
-            CavyTheme(s.settings.dark, s.settings.palette, s.serious()) {
+            CavyTheme(s.settings.dark, s.settings.palette, s.serious(), s.settings.calm) {
                 // Tamagotchi mode: every screen and dialog of the app in the pixel style (LCD colours, pixel font).
                 val tama = s.settings.tama.on && s.profile != null
                 @Composable fun content() = Surface {

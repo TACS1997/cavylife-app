@@ -102,7 +102,7 @@ private val SEARCH_KEYS = mapOf(
     R.string.es_lists to listOf(R.string.es_favs, R.string.es_hidden, R.string.es_weights, R.string.card_routines, R.string.card_own, R.string.photos_all),
     R.string.me_modules to listOf(R.string.me_modules),
     R.string.me_look to listOf(R.string.dial_title, R.string.dial_default, R.string.palette, R.string.dark_mode, R.string.ob_language, R.string.main_swipe),
-    R.string.serious_mode to listOf(R.string.serious_auto),
+    R.string.serious_mode to listOf(R.string.serious_auto, R.string.palette),
     R.string.hc_title to listOf(R.string.hc_import, R.string.hc_reconnect),
     R.string.me_backup to listOf(R.string.backup_export, R.string.backup_import, R.string.backup_choose_folder, R.string.drive_title, R.string.drive_restore),
     R.string.how_fasting_works to emptyList(),
@@ -323,7 +323,7 @@ fun MeScreen(s: AppState, modifier: Modifier, reset: Int, startArea: Int? = null
             }
             Area(R.string.me_look, Icons.Rounded.Palette, paletteName(st.palette), open, { area = it }, parts = true) {
                 Part(stringResource(R.string.dial_title)) { Toggle(stringResource(R.string.dial_default), st.homeDial) { on -> upd { it.copy(homeDial = on) } } }
-                Part(stringResource(R.string.palette)) { for (pal in Palette.entries) PaletteRow(pal, st.palette == pal) { upd { it.copy(palette = pal) } } }
+                Part(stringResource(R.string.palette)) { for (pal in Palette.entries) PaletteRow(paletteSwatch(pal), paletteName(pal), st.palette == pal) { upd { it.copy(palette = pal) } } }
                 Part(stringResource(R.string.dark_mode)) {
                 val modes = listOf(DarkMode.SYSTEM to R.string.dark_system, DarkMode.LIGHT to R.string.dark_light, DarkMode.DARK to R.string.dark_dark)
                 Segmented(modes.map { stringResource(it.second) }, modes.indexOfFirst { it.first == st.dark }) { i -> upd { it.copy(dark = modes[i].first) } }
@@ -345,6 +345,9 @@ fun MeScreen(s: AppState, modifier: Modifier, reset: Int, startArea: Int? = null
             Area(R.string.serious_mode, Icons.Rounded.WorkOutline, stringResource(if (s.serious()) R.string.on else R.string.off), open, { area = it }) {
                 Toggle(stringResource(R.string.serious_mode), st.serious) { v -> upd { it.copy(serious = v) } }
                 Text(stringResource(R.string.serious_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.palette), style = MaterialTheme.typography.titleSmall, color = LocalAccentText.current)
+                val calm = androidx.compose.ui.res.stringArrayResource(R.array.calm_names)
+                for (c in Calm.entries) PaletteRow(calmSwatch(c), calm[c.ordinal], st.calm == c) { upd { it.copy(calm = c) } }
                 Toggle(stringResource(R.string.serious_auto), st.seriousAuto) { v -> upd { it.copy(seriousAuto = v) } }
                 Text(stringResource(R.string.serious_auto_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -524,12 +527,12 @@ fun paletteName(p: Palette) = stringResource(when (p) {
 })
 
 @Composable
-private fun PaletteRow(p: Palette, selected: Boolean, onClick: () -> Unit) {
+private fun PaletteRow(swatch: List<androidx.compose.ui.graphics.Color>, name: String, selected: Boolean, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         androidx.compose.material3.RadioButton(selected, onClick)
-        for (c in paletteSwatch(p)) Box(Modifier.padding(end = 4.dp).size(22.dp).background(c, CircleShape))
+        for (c in swatch) Box(Modifier.padding(end = 4.dp).size(22.dp).background(c, CircleShape))
         Spacer(Modifier.width(8.dp))
-        Text(paletteName(p))
+        Text(name)
     }
 }
 

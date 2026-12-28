@@ -43,7 +43,7 @@ class EatPopup : AppCompatActivity() {
         }
         if (fast == null && savedInstanceState == null) eat()
         setContent {
-            CavyTheme(before.settings.dark, before.settings.palette, before.serious()) {
+            CavyTheme(before.settings.dark, before.settings.palette, before.serious(), before.settings.calm) {
                 var asking by remember { mutableStateOf(fast != null) }
                 if (!asking) LaunchedEffect(Unit) { delay(4_000); finish() }
                 Box(Modifier.fillMaxSize().clickable(MutableInteractionSource(), null) { finish() }, contentAlignment = Alignment.BottomCenter) {

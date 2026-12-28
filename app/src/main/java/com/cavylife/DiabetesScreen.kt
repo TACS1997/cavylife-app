@@ -316,7 +316,7 @@ class GlucosePopup : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val s = App.store.state.value
         setContent {
-            CavyTheme(s.settings.dark, s.settings.palette, s.serious()) {
+            CavyTheme(s.settings.dark, s.settings.palette, s.serious(), s.settings.calm) {
                 val warn = glucoseWarn.value
                 var asking by remember { mutableStateOf(true) }
                 if (asking) GlucoseDialog(App.store.state.value, intent.getStringExtra("tag") ?: "check") { asking = false; if (glucoseWarn.value == null) finish() }

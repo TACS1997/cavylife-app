@@ -128,6 +128,6 @@ class StairsPopup : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val s = App.store.state.value
-        setContent { CavyTheme(s.settings.dark, s.settings.palette, s.serious()) { StairsDialog(App.store.state.value) { finish() } } }
+        setContent { CavyTheme(s.settings.dark, s.settings.palette, s.serious(), s.settings.calm) { StairsDialog(App.store.state.value) { finish() } } }
     }
 }

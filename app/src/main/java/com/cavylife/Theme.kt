@@ -31,7 +31,7 @@ import androidx.core.os.LocaleListCompat
 import kotlinx.coroutines.delay
 
 // Every palette is built from a few base colours; containers/surfaces are blends so all six look consistent.
-private class Base(val primary: Long, val secondary: Long, val tertiary: Long, val bgLight: Long, val bgDark: Long, val ink: Long)
+private class Base(val primary: Long, val secondary: Long, val tertiary: Long, val bgLight: Long, val bgDark: Long, val ink: Long, val night: Long = primary) // night: the main colour on dark pages
 
 private fun base(p: Palette) = when (p) {
     Palette.HAY -> Base(0xFFF28C28, 0xFFC9A032, 0xFF6BA368, 0xFFFFF6E5, 0xFF2B2118, 0xFF2B2118)
@@ -42,12 +42,18 @@ private fun base(p: Palette) = when (p) {
     Palette.BERRY -> Base(0xFF9B4DCA, 0xFFE0508A, 0xFF5C6BC0, 0xFFFBF3FB, 0xFF221A2A, 0xFF2D1F35)
 }
 
-/** Serious mode's calm slate colours (replaces the palette while it is on). */
-private val GRAPHITE = Base(0xFF4F6272, 0xFF6E7B88, 0xFF5D8A78, 0xFFF3F4F6, 0xFF15181C, 0xFF1D232A)
+/** Serious mode's calm colours (they replace the palette while it is on). */
+private fun base(c: Calm) = when (c) {
+    Calm.SLATE -> Base(0xFF4F6272, 0xFF6E7B88, 0xFF5D8A78, 0xFFF3F4F6, 0xFF15181C, 0xFF1D232A)
+    Calm.NAVY -> Base(0xFF2F4B7C, 0xFF5F7596, 0xFF4F8490, 0xFFF2F4F8, 0xFF12161F, 0xFF161E2E, 0xFF7FA0D4)
+    Calm.FOREST -> Base(0xFF3F6B4F, 0xFF6F7F6A, 0xFF8A7B4F, 0xFFF3F5F1, 0xFF131814, 0xFF18221B, 0xFF7DAE8B)
+    Calm.WINE -> Base(0xFF7D3B4A, 0xFF8A6E73, 0xFF6E7391, 0xFFF7F3F3, 0xFF1B1416, 0xFF2A191D, 0xFFB8626F)
+    Calm.SAND -> Base(0xFF806743, 0xFF8A7F70, 0xFF6B8074, 0xFFF7F4EE, 0xFF1A1713, 0xFF29231A, 0xFFC6AB80)
+    Calm.MONO -> Base(0xFF2B2B2B, 0xFF6B6B6B, 0xFF8A8A8A, 0xFFF6F6F6, 0xFF121212, 0xFF1A1A1A, 0xFFDADADA)
+}
 
-private fun scheme(p: Palette, dark: Boolean, serious: Boolean = false): ColorScheme {
-    val b = if (serious) GRAPHITE else base(p)
-    val primary = Color(b.primary); val secondary = Color(b.secondary); val tertiary = Color(b.tertiary)
+private fun scheme(b: Base, dark: Boolean): ColorScheme {
+    val primary = Color(if (dark) b.night else b.primary); val secondary = Color(b.secondary); val tertiary = Color(b.tertiary)
     if (!dark) {
         val bg = Color(b.bgLight); val ink = Color(b.ink)
         val brand = primary
@@ -86,14 +92,16 @@ private fun scheme(p: Palette, dark: Boolean, serious: Boolean = false): ColorSc
 }
 
 /** Swatch colours for the palette picker. */
-fun paletteSwatch(p: Palette) = base(p).let { listOf(Color(it.primary), Color(it.secondary), Color(it.tertiary)) }
+fun paletteSwatch(p: Palette) = swatch(base(p))
+fun calmSwatch(c: Calm) = swatch(base(c))
+private fun swatch(b: Base) = b.let { listOf(Color(it.primary), Color(it.secondary), Color(it.tertiary)) }
 
 @Composable
-fun CavyTheme(dark: DarkMode, palette: Palette, serious: Boolean = false, content: @Composable () -> Unit) {
+fun CavyTheme(dark: DarkMode, palette: Palette, serious: Boolean = false, calm: Calm = Calm.SLATE, content: @Composable () -> Unit) {
     speak(androidx.compose.ui.platform.LocalConfiguration.current.locales[0])
     val isDark = when (dark) { DarkMode.SYSTEM -> isSystemInDarkTheme(); DarkMode.LIGHT -> false; DarkMode.DARK -> true }
-    val b = if (serious) GRAPHITE else base(palette)
-    val cs = scheme(palette, isDark, serious)
+    val b = if (serious) base(calm) else base(palette)
+    val cs = scheme(b, isDark)
     val accent = if (isDark) cs.primary else readable(cs.primary, cs.background, Color(b.ink))
     androidx.compose.runtime.CompositionLocalProvider(LocalSerious provides serious, LocalAccentText provides accent) {
         MaterialTheme(colorScheme = cs, typography = CavyType, shapes = CavyShapes, content = content)

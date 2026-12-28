@@ -169,7 +169,7 @@ class TaskAddPopup : AppCompatActivity() {
         val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)
         setContent {
             val s by App.store.state.collectAsStateWithLifecycle()
-            CavyTheme(s.settings.dark, s.settings.palette, s.serious()) {
+            CavyTheme(s.settings.dark, s.settings.palette, s.serious(), s.settings.calm) {
                 val view = viewOf(this@TaskAddPopup, id, s.tasks)
                 Box(Modifier.fillMaxSize().clickable(MutableInteractionSource(), null) { finish() }.safeDrawingPadding(), contentAlignment = Alignment.BottomCenter) {
                     Card(Modifier.padding(12.dp).clickable(MutableInteractionSource(), null) {}, elevation = CardDefaults.cardElevation(8.dp)) {
@@ -198,7 +198,7 @@ class TaskWidgetPick : AppCompatActivity() {
             val s by App.store.state.collectAsStateWithLifecycle()
             var new by remember { mutableStateOf(false) }
             fun show(v: Long) { prefs(this).edit().putLong("w$id", v).commit(); setResult(RESULT_OK, result); updateWidgets(applicationContext); finish() }
-            CavyTheme(s.settings.dark, s.settings.palette, s.serious()) {
+            CavyTheme(s.settings.dark, s.settings.palette, s.serious(), s.settings.calm) {
                 if (new) NameDialog(getString(R.string.tk_new_list), "", { new = false }) { show(newList(it)); App.store.flush() }
                 else AlertDialog({ finish() }, title = { Text(getString(R.string.tk_pick)) }, text = {
                     Column(Modifier.verticalScroll(rememberScrollState())) {

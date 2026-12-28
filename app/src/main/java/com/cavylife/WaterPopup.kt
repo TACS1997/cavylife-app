@@ -34,7 +34,7 @@ class WaterPopup : AppCompatActivity() {
         val text = getString(R.string.water_added, drink.ml, fmtLitres(waterTodayMl(s.drinks, now, ZoneId.systemDefault()), 2), fmtLitres(waterTargetMl(s))) +
             if (lateForWater(s, now, ZoneId.systemDefault())) "\n🌙 " + getString(R.string.water_late, s.profile?.cavyName?.ifBlank { null } ?: "Bolota") else ""
         setContent {
-            CavyTheme(s.settings.dark, s.settings.palette, s.serious()) {
+            CavyTheme(s.settings.dark, s.settings.palette, s.serious(), s.settings.calm) {
                 LaunchedEffect(Unit) { delay(4_000); finish() }
                 Box(Modifier.fillMaxSize().clickable(MutableInteractionSource(), null) { finish() }, contentAlignment = Alignment.BottomCenter) {
                     Card(Modifier.navigationBarsPadding().padding(24.dp), elevation = CardDefaults.cardElevation(8.dp)) {
