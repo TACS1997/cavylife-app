@@ -108,7 +108,7 @@ private val SEARCH_KEYS = mapOf(
     R.string.how_fasting_works to emptyList(),
     R.string.health_title to emptyList(),
     R.string.me_reset to listOf(R.string.reset_button),
-    R.string.me_about to listOf(R.string.check_updates, R.string.share_app, R.string.feedback, R.string.licences, R.string.whats_new),
+    R.string.me_about to listOf(R.string.check_updates, R.string.share_app, R.string.feedback, R.string.licences, R.string.whats_new, R.string.github_page),
 )
 
 private fun areaMatches(ctx: android.content.Context, title: Int, q: String) =
@@ -404,6 +404,8 @@ fun MeScreen(s: AppState, modifier: Modifier, reset: Int, startArea: Int? = null
                 var notes by remember { mutableStateOf(false) }
                 TextButton({ notes = true }) { Text(stringResource(R.string.whats_new)) }
                 if (notes) ReleaseNotesDialog(s, RELEASES) { notes = false }
+                val web = androidx.compose.ui.platform.LocalUriHandler.current
+                TextButton({ runCatching { web.openUri("https://github.com/TACS1997/cavylife-app") } }) { Text(stringResource(R.string.github_page)) }
                 var lic by remember { mutableStateOf(false) }
                 TextButton({ lic = true }) { Text(stringResource(R.string.licences)) }
                 if (lic) LicencesDialog { lic = false }
