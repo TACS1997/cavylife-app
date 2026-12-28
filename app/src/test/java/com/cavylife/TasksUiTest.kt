@@ -71,6 +71,18 @@ class TasksUiTest {
         assertNotEquals(newList("Obras"), newList("Obras 2")); assertEquals("Obras 2", App.store.state.value.tasks.lists.last().name)
     }
 
+    /** More rows than fit: the list takes the whole widget, so it can be scrolled. */
+    @Test fun fullWidgetsLetTheListScroll() {
+        App.store.update { it.copy(tasks = it.tasks.copy(items = it.tasks.items + (30L..50L).map { n -> Task(n, 1, "T$n") }), notes = NoteState((1L..20L).map { n -> Note(n, "N$n", "a") })) }
+        for (r in listOf(taskViews(App.instance, 77), noteViews(App.instance, 78))) {
+            val v = android.appwidget.AppWidgetHostView(App.instance).let { h -> r.apply(App.instance, h).also(h::addView) }
+            v.measure(android.view.View.MeasureSpec.makeMeasureSpec(600, android.view.View.MeasureSpec.EXACTLY), android.view.View.MeasureSpec.makeMeasureSpec(700, android.view.View.MeasureSpec.EXACTLY)); v.layout(0, 0, 600, 700)
+            val l = v.findViewById<android.widget.ListView>(R.id.rows)
+            assertTrue(l.adapter.count >= 20); assertTrue(l.canScrollVertically(1))
+            assertFalse(v.findViewById<android.view.View>(R.id.root).isClickable); assertTrue(v.findViewById<android.view.View>(R.id.head).isClickable)
+        }
+    }
+
     @Test fun widgetTap() {
         val i = android.content.Intent(App.instance, TaskTap::class.java)
         val a = Robolectric.buildActivity(TaskTap::class.java, i.putExtra("tick", 2L)).create().get()

@@ -46,6 +46,7 @@ class TaskWidget : AppWidgetProvider() {
         if (p.contains("next")) ids.firstOrNull { !p.contains("w$it") }?.let { p.edit().putLong("w$it", p.getLong("next", 0)).remove("next").apply() }
         updateWidgets(ctx)
     }
+    override fun onAppWidgetOptionsChanged(ctx: Context, m: AppWidgetManager, id: Int, o: Bundle) = updateWidgets(ctx) // resized
     override fun onDeleted(ctx: Context, ids: IntArray) = prefs(ctx).edit().apply { for (i in ids) remove("w$i") }.apply()
 }
 
@@ -68,6 +69,12 @@ fun RemoteViews.putRows(f: RemoteViewsService.RemoteViewsFactory, service: Inten
     setRemoteAdapter(R.id.rows, b.build())
 }
 @Suppress("DEPRECATION") fun refreshRows(m: AppWidgetManager, ids: IntArray) { if (android.os.Build.VERSION.SDK_INT < 31) m.notifyAppWidgetViewDataChanged(ids, R.id.rows) }
+
+/** The layout for widget [id] with [rows] dp of rows: when they don't fit, the one whose list fills the widget and scrolls. */
+fun listLayout(ctx: Context, id: Int, rows: Int): Int {
+    val h = AppWidgetManager.getInstance(ctx)?.getAppWidgetOptions(id)?.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT) ?: 0
+    return if (rows > (if (h > 0) h else 180) - 62) R.layout.widget_tasks_full else R.layout.widget_tasks // 62 = title row and padding
+}
 
 /** Opens the app on the tasks page; [id] > 0: on that task. */
 fun openTaskIntent(ctx: Context, id: Long): Intent = Intent(ctx, MainActivity::class.java).putExtra("task", id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -92,7 +99,9 @@ fun taskViews(ctx: Context, id: Int): RemoteViews {
     val now = System.currentTimeMillis()
     val today = LocalDate.now()
     val view = viewOf(ctx, id, st)
-    val v = RemoteViews(ctx.packageName, R.layout.widget_tasks)
+    val rows = TaskRows(App.instance, id).apply { onDataSetChanged() }
+    val full = listLayout(ctx, id, rows.height()) == R.layout.widget_tasks_full
+    val v = RemoteViews(ctx.packageName, listLayout(ctx, id, rows.height()))
     val left = open(st, view, now, today).count { it.done == null }
     v.setTextViewText(R.id.title, viewName(ctx, st, view) + " ▾")
     v.setTextViewText(R.id.count, if (left > 0) "$left" else "")
@@ -100,13 +109,13 @@ fun taskViews(ctx: Context, id: Int): RemoteViews {
     // The address makes each widget's rows and buttons its own (Android compares it, not the extras).
     fun of(c: Class<*>) = Intent(ctx, c).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id).setData(Uri.parse("cavylife://tasks/$id"))
     fun open(c: Class<*>) = PendingIntent.getActivity(ctx, 0, of(c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-    v.putRows(TaskRows(App.instance, id), of(TaskRowsService::class.java))
+    v.putRows(rows, of(TaskRowsService::class.java))
     v.setEmptyView(R.id.rows, R.id.empty)
     v.setOnClickPendingIntent(R.id.title, open(TaskWidgetPick::class.java))
     v.setOnClickPendingIntent(R.id.add, open(TaskAddPopup::class.java))
     // The list is only as tall as its rows, so the space below them is the widget's own.
     val page = PendingIntent.getActivity(ctx, 0, openTaskIntent(ctx, 0).putExtra("list", view).setData(Uri.parse("cavylife://tasks/$id")), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-    for (r in listOf(R.id.root, R.id.count, R.id.empty)) v.setOnClickPendingIntent(r, page)
+    for (r in listOf(if (full) R.id.head else R.id.root, R.id.count, R.id.empty)) v.setOnClickPendingIntent(r, page)
     // Mutable: each row fills in which task and what to do. An activity, since a broadcast may not open the app on every phone.
     v.setPendingIntentTemplate(R.id.rows, PendingIntent.getActivity(ctx, 0, of(TaskTap::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE))
@@ -125,6 +134,8 @@ class TaskRows(private val app: Context, private val widget: Int) : RemoteViewsS
         val st = App.store.state.value.tasks; val now = System.currentTimeMillis()
         rows = open(st, viewOf(app, widget, st), now, LocalDate.now()).flatMap { t -> listOf(t) + st.subs(t.id).filter { it.done == null || t.done != null || it.done > now - TICK_MS } }
     }
+    /** About how tall the rows are, in dp. */
+    fun height() = rows.size * 56
     override fun getCount() = rows.size
     override fun getItemId(i: Int) = rows.getOrNull(i)?.id ?: 0
     override fun hasStableIds() = true

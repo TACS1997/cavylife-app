@@ -131,8 +131,8 @@ fun ExAlerts(s: AppState) {
     Accordion(R.string.es_units, 1, open, { open = it }) {
         Segmented(listOf("kg", "lb"), if (st.lb) 1 else 0) { i -> upd { it.copy(lb = i == 1) } }
         Text(stringResource(R.string.es_w_step, wUnit()))
-        val steps = listOf(0.5, 1.0, 1.25, 2.5, 5.0)
-        Segmented(steps.map { fmtKg(it) }, steps.indexOf(st.wStep)) { i -> upd { it.copy(wStep = steps[i]) } }
+        val steps = listOf(1, 2, 5)
+        Segmented(steps.map { "$it" }, steps.indexOf(wholeStep(st.wStep))) { i -> upd { it.copy(wStep = steps[i].toDouble()) } }
         Text(stringResource(R.string.es_input))
         Segmented(listOf(stringResource(R.string.es_keypad), stringResource(R.string.es_wheel)), if (st.wheel) 1 else 0) { i -> upd { it.copy(wheel = i == 1) } }
     }
@@ -166,9 +166,9 @@ fun ExLists(s: AppState) {
         if (st.exWeights.isEmpty()) none()
         for ((id, kg) in st.exWeights.entries.sortedBy { exName(it.key) }) Row(verticalAlignment = Alignment.CenterVertically) {
             Text(exName(id), Modifier.weight(1f))
-            IconButton({ upd { it.copy(exWeights = it.exWeights + (id to (kg - wStep()).coerceAtLeast(0.0))) } }) { Icon(Icons.Rounded.Remove, null) }
+            IconButton({ upd { it.copy(exWeights = it.exWeights + (id to nudge(kg, -1))) } }) { Icon(Icons.Rounded.Remove, null) }
             Text(fmtW(kg), fontWeight = FontWeight.SemiBold)
-            IconButton({ upd { it.copy(exWeights = it.exWeights + (id to kg + wStep())) } }) { Icon(Icons.Rounded.Add, null) }
+            IconButton({ upd { it.copy(exWeights = it.exWeights + (id to nudge(kg, 1))) } }) { Icon(Icons.Rounded.Add, null) }
             IconButton({ upd { it.copy(exWeights = it.exWeights - id) } }) { Icon(Icons.Rounded.Delete, stringResource(R.string.delete), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
     }

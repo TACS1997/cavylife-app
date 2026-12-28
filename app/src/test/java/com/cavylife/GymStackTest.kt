@@ -35,6 +35,27 @@ class GymStackTest {
         assertTrue(suggestion(last, 8, 12).kg % 2.5 == 0.0) // no stack: the usual 2.5 kg grain
     }
 
+    @Test fun changingTheMachineMovesTheRunningExercise() {
+        val sets = listOf(SetLog(10, 100 / LB, done = true), SetLog(10, 100 / LB), SetLog(10, 0.0))
+        val s = AppState(workouts = listOf(Workout(1, 1, null, Activity.WEIGHTS, steps = listOf(Step("a", sets, pSets = sets), Step("b", sets)))))
+        val r = restack(s, "a", 15)
+        assertEquals(15, r.settings.exStack["a"])
+        assertEquals(listOf(100, 105, 0), r.workouts[0].steps[0].sets.map { lb(it.kg) }) // done and empty sets stay
+        assertEquals(listOf(100, 105, 0), r.workouts[0].steps[0].pSets.map { lb(it.kg) })
+        assertEquals(sets, r.workouts[0].steps[1].sets) // another exercise
+        assertEquals(48.0, restack(r, "a", 0).workouts[0].steps[0].sets[1].kg, 0.0) // free: whole kilos
+    }
+
+    @Test fun weightsShowNoHalves() {
+        assertEquals("45", wNum(100 / LB)); assertEquals("63", wNum(62.5))
+        assertEquals(100 / LB, typedKg(45.0, 10), 0.0) // typing what is shown keeps the pin, so it still equals the record
+        assertEquals(46.0, typedKg(46.0, 10), 0.0)
+        assertEquals(listOf(1, 1, 2, 5), listOf(0.5, 1.25, 2.5, 5.0).map(::wholeStep))
+        assertEquals(65.0, nudge(62.5, 1), 0.0); assertEquals(0.0, nudge(1.0, -1), 0.0)
+        val rec = SetLog(12, 100 / LB)
+        assertTrue(better(beat(rec, false), rec)); assertEquals(13, beat(rec, false).reps); assertEquals(180, beat(SetLog(120), true).reps)
+    }
+
     @Test fun firstTimeEasyMovesTwoPins() {
         val sets = List(3) { SetLog(10, 50 / LB) }
         assertEquals(70, lb(easyBump(sets, 0, 2.5, stack = 10, n = 2)[1].kg))

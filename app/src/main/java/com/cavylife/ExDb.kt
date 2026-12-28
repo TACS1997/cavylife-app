@@ -184,11 +184,21 @@ const val LB = 2.20462
 /** Exercise weights in the user's unit (stored in kg). Unit tests have no store: kg. */
 fun useLb() = runCatching { App.store.state.value.settings.lb }.getOrDefault(false)
 fun wUnit() = if (useLb()) "lb" else "kg"
-fun wNum(kg: Double) = if (useLb()) Math.round(kg * LB).toString() else fmtKg(kg)
+/** Always whole: 100 lb = 45 kg. The exact weight stays stored, so a machine keeps its real pin. */
+fun wNum(kg: Double) = wShown(kg).toString()
+private fun wShown(kg: Double) = Math.round(if (useLb()) kg * LB else kg)
+/** [v] in the shown unit, as whole kg or lb; on a [stack] the pin that shows the same number. */
+fun typedKg(v: Double, stack: Int = 0): Double {
+    val kg = Math.round(v).let { if (useLb()) it / LB else it.toDouble() }
+    val pin = if (stack > 0 && kg > 0) stackMove(kg, stack) else kg
+    return if (wNum(pin) == wNum(kg)) pin else kg
+}
 fun fmtW(kg: Double) = wNum(kg) + " " + wUnit()
-/** One stepper press: 2.5 kg or 5 lb. */
-/** The − / + step for set weights, in kg (the setting is in the shown unit). */
-fun wStep(): Double = runCatching { App.store.state.value.settings.wStep }.getOrDefault(2.5).let { if (useLb()) it / LB else it }
+/** The − / + step for set weights, in the shown unit: whole numbers only (older settings could be 0.5, 1.25 or 2.5). */
+fun wholeStep(step: Double) = if (step < 2) 1 else if (step < 5) 2 else 5
+fun wStep() = wholeStep(runCatching { App.store.state.value.settings.wStep }.getOrDefault(2.5))
+/** One press of − (-1) or + (1). */
+fun nudge(kg: Double, dir: Int) = typedKg((wShown(kg) + dir * wStep()).coerceAtLeast(0).toDouble())
 
 /** Copies a picked photo for an own exercise into files/own/ (max 1200 px). Returns its path inside files/. */
 fun saveOwnPhoto(ctx: Context, uri: android.net.Uri, id: String): String {

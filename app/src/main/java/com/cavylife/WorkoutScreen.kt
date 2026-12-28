@@ -84,6 +84,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.ui.geometry.Offset
@@ -93,6 +94,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.platform.LocalContext
@@ -181,7 +183,8 @@ fun WorkoutScreen(s: AppState, w: Workout, modifier: Modifier) {
                         IconButton({ menu = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.more), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
                         DropdownMenu(menu, { menu = false }) {
                             // This exercise first, then the workout. Every option of the screen lives here.
-                            val ci = w.current.coerceIn(0, (w.steps.size - 1).coerceAtLeast(0))
+                            // While it asks how the last set went, the exercise on screen is the one just done, not the next.
+                            val ci = (effortPending(s, w, now)?.step ?: w.current).coerceIn(0, (w.steps.size - 1).coerceAtLeast(0))
                             w.steps.getOrNull(ci)?.let { st ->
                                 DropdownMenuItem({ Text(stringResource(R.string.how_to)) }, { menu = false; exAction.value = "info" }, leadingIcon = { Icon(Icons.Rounded.Info, null) })
                                 DropdownMenuItem({ Text(stringResource(R.string.exh_title)) }, { menu = false; exAction.value = "history" }, leadingIcon = { Icon(Icons.Rounded.History, null) })
@@ -196,9 +199,7 @@ fun WorkoutScreen(s: AppState, w: Workout, modifier: Modifier) {
                                     val sk = stackOf(ex, s.settings)
                                     DropdownMenuItem({ Text(stringResource(R.string.stack_menu, if (sk == 0) stringResource(R.string.stack_none) else stringResource(R.string.stack_lb, sk))) }, {
                                         val nx = when (sk) { 10 -> 15; 15 -> 0; else -> 10 }
-                                        App.store.update { x -> val y = x.copy(settings = x.settings.copy(exStack = x.settings.exStack + (ex.id to nx)))
-                                            if (nx == 0) y else updateActive(y) { wk -> wk.copy(steps = wk.steps.mapIndexed { si, o -> if (si != ci) o else
-                                                o.copy(sets = o.sets.map { q -> if (q.done || q.kg <= 0) q else q.copy(kg = stackMove(q.kg, nx)) }) }) } }
+                                        App.store.update { restack(it, ex.id, nx) }
                                     }, leadingIcon = { Icon(Icons.Rounded.FitnessCenter, null) })
                                 }
                                 if (!locked) DropdownMenuItem({ Text(stringResource(R.string.swap)) }, { menu = false; exAction.value = "swap" }, leadingIcon = { Icon(Icons.Rounded.SwapHoriz, null) })
@@ -316,6 +317,7 @@ private fun StrengthPanel(s: AppState, w: Workout, look: CavyLook, now: Long, lo
     val removing = exAction.value == "remove"
     // Short phones, or two set cards (together): smaller set cards so everything still fits.
     val tight = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 780
+    val resting = s.restUntil > now // the rest card needs room too
     var busy by remember { mutableStateOf(false) } // machine taken right now: swap for today
     var machineSeen by remember(w.id) { mutableStateOf(setOf<Int>()) } // exercises whose new machine was already shown
     val place = s.places.firstOrNull { it.id == s.settings.lastPlace } ?: Place(0, "", GEAR.toSet())
@@ -378,7 +380,7 @@ private fun StrengthPanel(s: AppState, w: Workout, look: CavyLook, now: Long, lo
         if (e != null && !locked && gearHere.isNotEmpty() && gearBefore != null && gearHere != gearBefore && st.sets.none { it.done } && i !in machineSeen) {
             Text(stringResource(R.string.next_machine), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(gearHere.joinToString(" + ") { gearName(ctx, it) }, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            ExPhoto(e, Modifier.weight(1f, fill = false).heightIn(max = 260.dp).fillMaxWidth(), zoom = false)
+            ExPhoto(e, Modifier.weight(1f, fill = false).heightIn(max = 260.dp).fillMaxWidth())
             Text(ExDb.name(ctx, e), style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             Button({ machineSeen = machineSeen + i }, Modifier.fillMaxWidth().height(56.dp)) { Text(stringResource(R.string.machine_ready)) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -393,7 +395,11 @@ private fun StrengthPanel(s: AppState, w: Workout, look: CavyLook, now: Long, lo
         }
         if (e != null) {
             // The photo takes the space the rest leaves (up to 220 dp): the screen never needs scrolling.
-            BoxWithConstraints(Modifier.weight(1f, fill = false).heightIn(max = 220.dp).fillMaxWidth()) {
+            var bigPhoto by remember { mutableStateOf(false) }
+            if (bigPhoto) PhotoViewer(e) { bigPhoto = false }
+            var squeezed by remember { mutableStateOf(false) } // too little room left for the photo to be seen or tapped
+            val seen = with(androidx.compose.ui.platform.LocalDensity.current) { 60.dp.roundToPx() }
+            BoxWithConstraints(Modifier.weight(1f, fill = false).heightIn(max = 220.dp).fillMaxWidth().onSizeChanged { squeezed = it.height < seen }) {
                 ExPhoto(e, Modifier.fillMaxSize())
                 // The cavy (or the partner's, on their turn) does the move in the photo's corner.
                 if (maxHeight > 60.dp) ExCavyView(s.partners.firstOrNull { it.id == w.partner && viewOther.value == w.id }?.let { partnerLook(s, it) } ?: look, e,
@@ -405,8 +411,11 @@ private fun StrengthPanel(s: AppState, w: Workout, look: CavyLook, now: Long, lo
                 } }
             }
             // Tap the name: this exercise's history. Its note (seat height, grip...) right under it.
-            Text(ExDb.name(ctx, e), Modifier.clickable { exAction.value = "history" }, style = MaterialTheme.typography.titleLarge, maxLines = if (tight) 1 else 2,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(ExDb.name(ctx, e), Modifier.weight(1f).clickable { exAction.value = "history" }, style = MaterialTheme.typography.titleLarge, maxLines = if (tight || resting) 1 else 2,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                if (squeezed) IconButton({ bigPhoto = true }) { Icon(Icons.Rounded.Image, stringResource(R.string.ex_photo_open), tint = MaterialTheme.colorScheme.primary) }
+            }
             s.settings.exNotes[e.id]?.takeIf { it.isNotBlank() }?.let { note ->
                 Text("📝 $note".calmIf(), Modifier.clickable { exAction.value = "note" }, style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
@@ -524,6 +533,11 @@ private fun StrengthPanel(s: AppState, w: Workout, look: CavyLook, now: Long, lo
             val who = if (w.partner == null) "" else if (theirs) them else you
             // Their Done only on their turn (or together); with two phones, only when you may change their sets.
             val canTick = !(theirs && locked) && (w.partner == null || st.isTogether() || theirs == w.pTurn)
+            // The record to beat, on my own set still to do; the button leaves once this set (or one before it) beats it.
+            val rec = remember(s.workouts, st.exId) { records(s.workouts.filter { it.end != null }).firstOrNull { it.exId == st.exId }?.set }
+            if (rec != null && !resting && !other && st.kind == "main" && !set.done && !set.warm && !better(set, rec) && st.sets.none { it.done && !it.warm && better(it, rec) })
+                AssistChip({ editStep(i) { x -> x.copy(sets = x.sets.mapIndexed { k, o -> if (k == cur) o.copy(reps = beat(rec, st.timed).reps, kg = rec.kg) else o }) } },
+                    { Text(stringResource(R.string.record_try, setText(rec, st.timed)).calmIf(), Modifier.padding(vertical = 6.dp), maxLines = 2) }, Modifier.fillMaxWidth())
             BigSet(who,
                 set, st.timed, st.kind != "warmup", e?.let { bodyShare(it) } != null, { v ->
                     if (theirs) { editStep(i) { x -> x.copy(pSets = withSet(x.pSets, cur, v)) }; return@BigSet }
@@ -533,7 +547,7 @@ private fun StrengthPanel(s: AppState, w: Workout, look: CavyLook, now: Long, lo
                 }, stack = e?.takeIf { !st.timed }?.let { stackOf(it, s.settings) } ?: 0, onTick = if (!canTick) null else ({
                 // During rest: ask before ticking another set.
                 if (!set.done && s.restUntil > System.currentTimeMillis()) confirmTick = cur else { tick(cur); picked = null }
-            }), compact = tight || (w.partner != null && st.isTogether()), speed = speedFor(set, !theirs), onSpeed = { setSpeed(cur, !theirs, it) },
+            }), compact = tight || resting || (w.partner != null && st.isTogether()), speed = speedFor(set, !theirs), onSpeed = { setSpeed(cur, !theirs, it) },
                 plates = if (e?.equipment == "barbell" && !st.timed) platesText(set.kg) else null)
         }
         dropSet?.let { j ->
@@ -615,8 +629,8 @@ private fun BigSet(title: String, set: SetLog, timed: Boolean, weight: Boolean, 
     var askKg by remember { mutableStateOf(false) }
     var askReps by remember { mutableStateOf(false) }
     val lb = useLb()
-    if (askKg) NumberDialog(stringResource(R.string.weight_title, wUnit()), if (lb) set.kg * LB else set.kg, if (lb) 1.0 else 0.5, 0.0, if (lb) 700.0 else 300.0,
-        { askKg = false }) { v -> onChange(set.copy(kg = if (lb) v / LB else v)); askKg = false }
+    if (askKg) NumberDialog(stringResource(R.string.weight_title, wUnit()), Math.round(if (lb) set.kg * LB else set.kg).toDouble(), 1.0, 0.0, if (lb) 700.0 else 300.0,
+        { askKg = false }) { v -> onChange(set.copy(kg = typedKg(v, stack))); askKg = false }
     if (askReps) NumberDialog(stringResource(if (timed) R.string.seconds_title else R.string.reps), set.reps.toDouble(), if (timed) 5.0 else 1.0, if (timed) 5.0 else 1.0,
         if (timed) 3600.0 else 100.0, { askReps = false }) { v -> onChange(set.copy(reps = v.toInt())); askReps = false }
     Card(colors = CardDefaults.cardColors(containerColor = if (set.done) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer)) {
@@ -634,8 +648,8 @@ private fun BigSet(title: String, set: SetLog, timed: Boolean, weight: Boolean, 
                 } else Stepper("${set.reps}", stringResource(R.string.reps), { onChange(set.copy(reps = (set.reps - 1).coerceAtLeast(1))) }, { askReps = true }, compact) { onChange(set.copy(reps = set.reps + 1)) }
                 if (weight && !timed) Stepper((if (extra) "+" else "") + wNum(set.kg), wUnit() + if (extra) " " + stringResource(R.string.extra) else "",
                     // On a machine stack − / + move one pin.
-                    { onChange(set.copy(kg = if (stack > 0) (if (set.kg <= stackMove(0.0, stack) + 0.01) 0.0 else stackMove(set.kg, stack, -1)) else (set.kg - wStep()).coerceAtLeast(0.0))) },
-                    { askKg = true }, compact) { onChange(set.copy(kg = if (stack > 0) (if (set.kg <= 0) stackMove(0.0, stack) else stackMove(set.kg, stack, 1)) else set.kg + wStep())) }
+                    { onChange(set.copy(kg = if (stack == 0) nudge(set.kg, -1) else if (set.kg <= stackMove(0.0, stack) + 0.01) 0.0 else stackMove(set.kg, stack, -1))) },
+                    { askKg = true }, compact) { onChange(set.copy(kg = if (stack == 0) nudge(set.kg, 1) else if (set.kg <= 0) stackMove(0.0, stack) else stackMove(set.kg, stack, 1))) }
             }
             plates?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             if (stack > 0 && weight && !timed && set.kg > 0) stackLabel(set.kg, stack).let { (pin, lb) ->

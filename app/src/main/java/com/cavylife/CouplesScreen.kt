@@ -214,12 +214,12 @@ fun CouplesSummary(s: AppState, w: Workout) {
     val r = couplesResult(s, w)
     Part(stringResource(R.string.cp_with, p.name)) {
         CavyView(partnerLook(s, p).copy(trophy = r.teamGoal), Modifier.size(90.dp).align(Alignment.CenterHorizontally), bubble = false)
-        Text(stringResource(R.string.cr_lifted, fmtKg(r.meLifted), p.name, fmtKg(r.partnerLifted)), fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.cr_lifted, "%.0f".format(r.meLifted), p.name, "%.0f".format(r.partnerLifted)), fontWeight = FontWeight.SemiBold)
         Text(stringResource(if (r.teamGoal) R.string.cr_team_yes else R.string.cr_team_no), color = if (r.teamGoal) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
         Text(stringResource(R.string.cr_duel, r.duelMe, r.duelPartner, p.name))
         Text(stringResource(R.string.cr_better, r.betterMe, p.name, r.betterPartner))
-        val total = fmtKg(r.meLifted + r.partnerLifted)
-        Text(r.lastTotal?.let { stringResource(R.string.cr_total_last, total, fmtKg(it)) } ?: stringResource(R.string.cr_total, total))
+        val total = "%.0f".format(r.meLifted + r.partnerLifted)
+        Text(r.lastTotal?.let { stringResource(R.string.cr_total_last, total, "%.0f".format(it)) } ?: stringResource(R.string.cr_total, total))
         coupleStreak(s, System.currentTimeMillis(), ZoneId.systemDefault()).takeIf { it > 1 }?.let { Text(stringResource(R.string.cr_streak, it), fontWeight = FontWeight.SemiBold) }
     }
 }

@@ -24,6 +24,13 @@ class TimelineTest {
         assertEquals(listOf(TKind.FAST_START, TKind.WATER), yesterday.map { it.kind })
     }
 
+    @Test fun twoWorkoutsEndingTogetherKeepTheirOwnKeys() { // issue 6: the timeline closed the app
+        val s = AppState(workouts = listOf(Workout(1, at(17, 9), at(17, 10), Activity.WEIGHTS, steps = listOf(Step("x", listOf(SetLog(10, 20.0, done = true))))), Workout(2, at(17, 9, 5), at(17, 10), Activity.RUN)))
+        val coins = timelineDay(s, LocalDate.of(2026, 12, 17), zone, at(17, 23), coinLedger(s, zone, at(17, 23))).filter { it.kind == TKind.COINS && it.text == "workout" }
+        assertEquals(2, coins.size); assertEquals(coins[0], coins[1])
+        assertEquals(listOf("a", "b", "a#2", "a#3"), uniqueKeys(listOf("a", "b", "a", "a")))
+    }
+
     @Test fun plannedThingsOnlyTodayAndOnlyLater() {
         val med = Med(1, "Pill", "", listOf(8 * 60, 20 * 60), since = 0)
         val s = AppState(meds = listOf(med))

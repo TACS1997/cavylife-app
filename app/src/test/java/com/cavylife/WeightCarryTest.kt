@@ -30,7 +30,7 @@ class WeightCarryTest {
         val buttons = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Role, androidx.compose.ui.semantics.Role.Button))
         buttons[9].performClick() // the weight + (after the set pills, + and − set buttons)
         rule.mainClock.advanceTimeBy(500)
-        org.junit.Assert.assertEquals(listOf(62.5, 62.5, 62.5), App.store.state.value.activeWorkout!!.steps[0].sets.map { it.kg })
+        org.junit.Assert.assertEquals(listOf(62.0, 62.0, 62.0), App.store.state.value.activeWorkout!!.steps[0].sets.map { it.kg })
 
     }
 }

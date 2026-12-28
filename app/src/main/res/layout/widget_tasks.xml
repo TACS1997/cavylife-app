@@ -2,16 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@drawable/widget_bg" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="8dp" android:clipToOutline="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="4dp">
-        <!-- Only the name itself is the title: the space beside it belongs to the widget. -->
-        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
-            <TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical"
-            android:textColor="@color/widget_text" android:textSize="18sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="middle" />
-        </FrameLayout>
-        <TextView android:id="@+id/count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingEnd="4dp" android:paddingStart="8dp"
-            android:textColor="@color/widget_sub" android:textSize="15sp" android:maxLines="1" />
-        <ImageView android:id="@+id/add" android:layout_width="48dp" android:layout_height="48dp" android:padding="8dp" android:src="@drawable/ic_task_add" android:contentDescription="@string/tk_box" />
-    </LinearLayout>
+    <include layout="@layout/widget_head" />
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <ListView android:id="@+id/rows" android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@null" android:dividerHeight="0dp" android:listSelector="@android:color/transparent" />
         <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:textColor="@color/widget_sub" android:textSize="16sp" android:padding="12dp" android:visibility="gone" />

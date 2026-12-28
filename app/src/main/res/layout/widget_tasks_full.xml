@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- widget_tasks with more rows than fit: the list takes the whole space and nothing behind it takes the touch, so it scrolls on every launcher. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="8dp" android:clipToOutline="true">
+    <include layout="@layout/widget_head" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ListView android:id="@+id/rows" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@null" android:dividerHeight="0dp" android:listSelector="@android:color/transparent" />
+        <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:textColor="@color/widget_sub" android:textSize="16sp" android:padding="12dp" android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

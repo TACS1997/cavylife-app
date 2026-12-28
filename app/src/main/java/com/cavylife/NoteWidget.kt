@@ -14,6 +14,7 @@ import android.widget.RemoteViewsService
 
 class NoteWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, m: AppWidgetManager, ids: IntArray) = updateWidgets(ctx)
+    override fun onAppWidgetOptionsChanged(ctx: Context, m: AppWidgetManager, id: Int, o: android.os.Bundle) = updateWidgets(ctx) // resized
 }
 
 /** Opens the app on note [id]; -1 = a new one, 0 = the board. */
@@ -21,19 +22,25 @@ private fun noteIntent(ctx: Context, id: Long?) = Intent(ctx, MainActivity::clas
 
 fun updateNoteWidgets(ctx: Context, m: AppWidgetManager) {
     val ids = m.getAppWidgetIds(ComponentName(ctx, NoteWidget::class.java))
-    if (ids.isEmpty()) return
-    val v = RemoteViews(ctx.packageName, R.layout.widget_tasks)
+    for (id in ids) m.updateAppWidget(id, noteViews(ctx, id))
+    if (ids.isNotEmpty()) refreshRows(m, ids)
+}
+
+/** Everything widget [id] shows. */
+fun noteViews(ctx: Context, id: Int): RemoteViews {
+    val rows = NoteRows(App.instance).apply { onDataSetChanged() }
+    val layout = listLayout(ctx, id, rows.height())
+    val v = RemoteViews(ctx.packageName, layout)
     v.setTextViewText(R.id.title, ctx.getString(R.string.no_title))
     v.setTextViewText(R.id.empty, ctx.getString(R.string.no_widget_empty))
     v.setContentDescription(R.id.add, ctx.getString(R.string.no_new))
-    v.putRows(NoteRows(App.instance), Intent(ctx, NoteRowsService::class.java))
+    v.putRows(rows, Intent(ctx, NoteRowsService::class.java))
     v.setEmptyView(R.id.rows, R.id.empty)
     fun open(id: Long, code: Int) = PendingIntent.getActivity(ctx, code, noteIntent(ctx, id), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-    for (r in listOf(R.id.root, R.id.title, R.id.empty)) v.setOnClickPendingIntent(r, open(0, 70)); v.setOnClickPendingIntent(R.id.add, open(-1, 71))
+    for (r in listOf(if (layout == R.layout.widget_tasks_full) R.id.head else R.id.root, R.id.title, R.id.empty)) v.setOnClickPendingIntent(r, open(0, 70)); v.setOnClickPendingIntent(R.id.add, open(-1, 71))
     // Mutable: each row fills in which note.
     v.setPendingIntentTemplate(R.id.rows, PendingIntent.getActivity(ctx, 72, noteIntent(ctx, null), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE))
-    for (id in ids) m.updateAppWidget(id, v)
-    refreshRows(m, ids)
+    return v
 }
 
 class NoteRowsService : RemoteViewsService() {
@@ -45,6 +52,8 @@ class NoteRows(private val app: Context) : RemoteViewsService.RemoteViewsFactory
     override fun onCreate() {}
     override fun onDestroy() {}
     override fun onDataSetChanged() { rows = widgetNotes(App.store.state.value.notes) }
+    /** About how tall the rows are, in dp (a line holds some 40 letters, six lines at most). */
+    fun height() = rows.sumOf { n -> 34 + if (n.lock) 0 else 19 * n.body().lines().sumOf { it.length / 40 + 1 }.coerceAtMost(6) }
     override fun getCount() = rows.size
     override fun getItemId(i: Int) = rows.getOrNull(i)?.id ?: 0
     override fun hasStableIds() = true

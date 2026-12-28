@@ -386,10 +386,10 @@ fun lastSets(workouts: List<Workout>, exId: String): List<SetLog>? =
  * (2+ reps under it) means the weight was too heavy: about 10% lighter next time.
  */
 /**
- * The grain suggested weights are rounded to: 2.5 kg, or the − / + step when it is a whole number of kg (step 1 or 5:
- * never a half kilo). shortcut: lb users keep the 2.5 kg grain; upgrade if they ask for whole pounds.
+ * The grain suggested weights are rounded to: whole kilos, or 5 kg with a − / + step of 5.
+ * shortcut: lb users keep a 2.5 kg grain (shown as whole pounds); upgrade if they ask for steps of 5 lb.
  */
-fun kgGrain(): Double = runCatching { App.store.state.value.settings }.getOrNull()?.let { st -> if (!st.lb && st.wStep >= 1 && st.wStep % 1.0 == 0.0) st.wStep else null } ?: 2.5
+fun kgGrain(): Double = runCatching { App.store.state.value.settings }.getOrNull()?.let { st -> if (st.lb) null else if (wholeStep(st.wStep) == 5) 5.0 else 1.0 } ?: 2.5
 fun roundW(kg: Double, g: Double = kgGrain()) = Math.round(kg / g) * g
 /** A weight increase on that grain: 2.5 -> 2 with step 1, 5 with step 5. */
 fun incW(inc: Double, g: Double = kgGrain()) = if (g == 2.5) inc else maxOf(g, Math.floor(inc / g) * g)
@@ -414,6 +414,12 @@ fun stackLabel(kg: Double, step: Int) = stackLevelsLb(step)[stackPin(kg, step)].
 /** This exercise's stack: the one chosen in its ⋮ menu, else 10 lb steps on stack machines and cables (not plate-loaded levers). */
 fun stackOf(e: Ex, st: Settings = App.store.state.value.settings) = st.exStack[e.id]
     ?: if ((e.equipment == "machine" || e.equipment == "cable") && !e.name.lowercase().let { "lever" in it || "smith" in it }) 10 else 0
+/** The machine of [exId] now has [stack]: every set still to do in the running workout (the partner's too) moves to its pins, or to whole weights without one. */
+fun restack(s: AppState, exId: String, stack: Int): AppState {
+    fun move(l: List<SetLog>) = l.map { q -> if (q.done || q.kg <= 0) q else q.copy(kg = if (stack > 0) stackMove(q.kg, stack) else typedKg(if (s.settings.lb) q.kg * LB else q.kg)) }
+    return updateActive(s.copy(settings = s.settings.copy(exStack = s.settings.exStack + (exId to stack)))) { w ->
+        w.copy(steps = w.steps.map { if (it.exId == exId) it.copy(sets = move(it.sets), pSets = move(it.pSets)) else it }) }
+}
 fun stackOfOrNone(e: Ex) = runCatching { stackOf(e) }.getOrDefault(0)
 
 fun suggestion(last: List<SetLog>, lo: Int, hi: Int, timed: Boolean = false, inc: Double = incW(2.5), stack: Int = 0): SetLog {
@@ -436,8 +442,8 @@ fun suggestion(last: List<SetLog>, lo: Int, hi: Int, timed: Boolean = false, inc
     }
 }
 
-/** Last time's weight again, on the grain (62.5 kg -> 62 with step 1; never rounded up). */
-private fun keep(kg: Double, g: Double = kgGrain()) = if (kg <= 0 || kg % g == 0.0) kg else maxOf(g, Math.floor(kg / g) * g)
+/** Last time's weight again, on the grain: the number shown (62.5 kg -> 63), or the 5 kg step below. */
+private fun keep(kg: Double, g: Double = kgGrain()) = if (kg <= 0 || kg % g == 0.0) kg else if (g == 1.0) roundW(kg, g) else maxOf(g, Math.floor(kg / g) * g)
 
 /** Set [cur] becomes [v]; a new working weight also goes to the sets still to do after it. */
 fun withSet(sets: List<SetLog>, cur: Int, v: SetLog): List<SetLog> {
@@ -837,6 +843,9 @@ fun isPr(workouts: List<Workout>, exId: String, set: SetLog): Boolean {
     val prev = records(workouts).firstOrNull { it.exId == exId } ?: return false
     return better(set, prev.set)
 }
+
+/** The set that just beats [r]: the same weight, one more rep (or a bit longer). */
+fun beat(r: SetLog, timed: Boolean) = SetLog(r.reps + if (!timed) 1 else if (r.reps >= 120) 60 else 5, r.kg)
 
 /** Best (heaviest) ticked set per finished workout for [exId], oldest first: the Records chart. */
 fun history(workouts: List<Workout>, exId: String) = workouts.filter { it.end != null }.sortedBy { it.start }.mapNotNull { w ->

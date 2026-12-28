@@ -69,6 +69,9 @@ data class TEntry(val at: Long, val kind: TKind, val ref: Long = 0, val extra: L
     val planned get() = kind.name.startsWith("PLAN_")
 }
 
+/** Two workouts can end in the same second (one from the watch), with equal carrot lines: a repeated list key closes the app, so repeats get a number. */
+fun uniqueKeys(keys: List<String>): List<String> { val seen = HashMap<String, Int>(); return keys.map { k -> val n = seen.merge(k, 1, Int::plus)!!; if (n == 1) k else "$k#$n" } }
+
 /** The day of the oldest thing the timeline shows, or null with nothing logged. */
 fun firstLogDay(s: AppState, zone: ZoneId): LocalDate? = listOfNotNull(
     s.fasts.minOfOrNull { it.start }, s.meals.minOfOrNull { it.at }, s.drinks.minOfOrNull { it.at }, s.reads.minOfOrNull { it.at }, s.cravings.minOfOrNull { it.at }, s.tasks.items.mapNotNull { it.done }.minOrNull(), s.doseLogs.minOfOrNull { it.at },
@@ -320,7 +323,8 @@ fun TimelineList(s: AppState, modifier: Modifier = Modifier, header: (@Composabl
             // Most recent first: later today's plan on top, then the now line, then what was logged, newest first.
             val past = list.filter { !it.planned }.reversed(); val plan = list.filter { it.planned }.reversed()
             if (d == today) {
-                items(plan, key = { "p${it.kind}${it.at}${it.ref}" }) { e ->
+                val planKeys = uniqueKeys(plan.map { "p${it.kind}${it.at}${it.ref}" })
+                items(plan.size, key = { planKeys[it] }) { n -> val e = plan[n]
                     EntryRow(s, e, zone, when (e.kind) {
                         TKind.PLAN_MEAL -> { { openTab.value = Tab.FOOD } }
                         TKind.PLAN_WORKOUT -> { { openExercise() } }
@@ -332,7 +336,8 @@ fun TimelineList(s: AppState, modifier: Modifier = Modifier, header: (@Composabl
                     Text(stringResource(R.string.tl_nothing), Modifier.padding(start = 92.dp, top = 4.dp, bottom = 12.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            items(past, key = { "${it.kind}${it.at}${it.ref}${it.text}" }) { e -> EntryRow(s, e, zone, openFor(s, e)?.let { o -> { open = o } }) }
+            val pastKeys = uniqueKeys(past.map { "${it.kind}${it.at}${it.ref}${it.text}" })
+            items(past.size, key = { pastKeys[it] }) { n -> val e = past[n]; EntryRow(s, e, zone, openFor(s, e)?.let { o -> { open = o } }) }
         }
     }
 }

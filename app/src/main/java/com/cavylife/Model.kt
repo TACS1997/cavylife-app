@@ -93,7 +93,7 @@ data class Settings(
     val restScale: Double = 1.0, // 0.75 shorter, 1 normal, 1.25 longer
     val restSound: Boolean = true, val restVibrate: Boolean = true, val workoutNotif: Boolean = true, val screenOnWorkout: Boolean = true,
     val lb: Boolean = false, // exercise weights shown in pounds (stored in kg)
-    val wStep: Double = 2.5, // − / + step for set weights, in the shown unit
+    val wStep: Double = 2.5, // − / + step for set weights, in the shown unit (used whole, see wholeStep)
     val wheel: Boolean = false, // tapping a set number opens a wheel instead of a keypad
     val restTone: Int = 0, // 0 beep, 1 double beep, 2 cavy wheek, 3 phone sound
     val restVolume: Int = 80, // % of the media volume for rest sounds

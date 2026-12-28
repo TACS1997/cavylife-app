@@ -258,7 +258,7 @@ fun LogEditDialog(w: Workout?, onDismiss: () -> Unit) {
                         for ((j, set) in st.sets.withIndex()) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             fun put(n: SetLog) { steps[i] = st.copy(sets = st.sets.mapIndexed { k, o -> if (k == j) n else o }) }
                             SmallNum("${set.reps}", if (st.timed) "s" else stringResource(R.string.reps), Modifier.weight(1f)) { v -> v.toIntOrNull()?.let { put(set.copy(reps = it.coerceIn(1, 999))) } }
-                            if (!st.timed) SmallNum(wNum(set.kg), wUnit(), Modifier.weight(1f)) { v -> v.toNum()?.let { put(set.copy(kg = (if (useLb()) it / LB else it).coerceAtLeast(0.0))) } }
+                            if (!st.timed) SmallNum(wNum(set.kg), wUnit(), Modifier.weight(1f)) { v -> v.toNum()?.let { put(set.copy(kg = typedKg(it.coerceAtLeast(0.0)))) } }
                             IconButton({ steps[i] = st.copy(sets = st.sets.filterIndexed { k, _ -> k != j }) }) { Icon(Icons.Rounded.Close, stringResource(R.string.delete)) }
                         }
                         TextButton({ steps[i] = st.copy(sets = st.sets + (st.sets.lastOrNull() ?: SetLog(st.repsLo)).copy(done = true)) }) {
@@ -385,7 +385,7 @@ fun WorkoutPage(s: AppState, w: Workout, onDismiss: () -> Unit) {
                 Part(stringResource(R.string.wp_effort)) {
                     if (main.isNotEmpty() && !LocalSerious.current) SetSlices(w, 140.dp, Modifier.align(Alignment.CenterHorizontally).padding(bottom = 4.dp), tappable = true) // one slice per set, one colour per exercise
                     Text(stringResource(R.string.today_move, durationMin(w, 0), kcal(w, metKg(s), 0)))
-                    if (main.isNotEmpty()) Text(stringResource(R.string.wp_sets_volume, sets, fmtKg(volume)))
+                    if (main.isNotEmpty()) Text(stringResource(R.string.wp_sets_volume, sets, "%.0f".format(volume)))
                     if (w.avgHr != null) Text(stringResource(R.string.heart_rate, w.avgHr, w.maxHr ?: w.avgHr))
                     if (recs.isNotEmpty()) Text(("🏆 " + stringResource(R.string.wp_records, recs.size)).calmIf() + " ›", Modifier.clickable { showRecs = true },
                         color = LocalAccentText.current, fontWeight = FontWeight.SemiBold)
