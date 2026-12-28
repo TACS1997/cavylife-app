@@ -7,6 +7,7 @@
 A guinea pig keeps you company while you fast, eat, train and build habits.
 
 [![Release](https://img.shields.io/github/v/release/TACS1997/cavylife-app?include_prereleases&label=release)](https://github.com/TACS1997/cavylife-app/releases)
+[![Tests](https://github.com/TACS1997/cavylife-app/actions/workflows/tests.yml/badge.svg)](https://github.com/TACS1997/cavylife-app/actions/workflows/tests.yml)
 [![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)](LICENSE)
 
 [Português](#português)
