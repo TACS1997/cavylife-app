@@ -401,6 +401,12 @@ fun NotePage(s: AppState, n: Note) {
             }
         }
     }, bottom = {
+        val small = MaterialTheme.typography.labelMedium // all three on one line; long label names are cut short
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            AssistChip({ picking = true; runCatching { camera.launch(FileProvider.getUriForFile(ctx, "${ctx.packageName}.files", shot)) }.onFailure { picking = false } }, { Text(stringResource(R.string.take_photo), style = small, maxLines = 1) }, leadingIcon = { Icon(Icons.Rounded.PhotoCamera, null, Modifier.size(18.dp)) })
+            AssistChip({ picking = true; gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, { Text(stringResource(R.string.pick_photo), style = small, maxLines = 1) }, leadingIcon = { Icon(Icons.Rounded.Image, null, Modifier.size(18.dp)) })
+            AssistChip({ labels = true }, { Text(if (n.labels.isEmpty()) stringResource(R.string.no_labels) else n.labels.joinToString(" · "), style = small, maxLines = 1, overflow = TextOverflow.Ellipsis) }, Modifier.weight(1f, fill = false), leadingIcon = { Icon(Icons.AutoMirrored.Rounded.Label, null, Modifier.size(18.dp)) })
+        }
         // Always one line: the circles share the width. The last one is any other colour.
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
             val names = stringArrayResource(R.array.no_colours) + stringResource(R.string.no_own_colour)
@@ -441,11 +447,6 @@ fun NotePage(s: AppState, n: Note) {
             if (done.isNotEmpty()) { Text(pluralStringResource(R.plurals.no_ticked, done.size, done.size), style = MaterialTheme.typography.titleSmall, color = LocalAccentText.current); for (r in done) key(r.key) { line(r, null) } }
         }
         if (n.photos.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { for (p in n.photos) NotePhoto(p, Modifier.size(104.dp).clip(RoundedCornerShape(12.dp)).clickable { photo = p }, 4) }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            AssistChip({ picking = true; runCatching { camera.launch(FileProvider.getUriForFile(ctx, "${ctx.packageName}.files", shot)) }.onFailure { picking = false } }, { Text(stringResource(R.string.take_photo)) }, leadingIcon = { Icon(Icons.Rounded.PhotoCamera, null, Modifier.size(18.dp)) })
-            AssistChip({ picking = true; gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, { Text(stringResource(R.string.pick_photo)) }, leadingIcon = { Icon(Icons.Rounded.Image, null, Modifier.size(18.dp)) })
-            AssistChip({ labels = true }, { Text(if (n.labels.isEmpty()) stringResource(R.string.no_labels) else n.labels.joinToString(" · ")) }, leadingIcon = { Icon(Icons.AutoMirrored.Rounded.Label, null, Modifier.size(18.dp)) })
-        }
     }
     if (labels) LabelsDialog(s.notes, n.labels, { labels = false }) { name, on -> updNote(n.id) { it.copy(labels = if (on) it.labels + name else it.labels - name) } }
     if (bin) BinDialog(1, { bin = false }) { updNote(n.id) { it.copy(gone = System.currentTimeMillis()) }; close() }
