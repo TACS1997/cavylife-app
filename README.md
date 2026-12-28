@@ -9,6 +9,7 @@ A guinea pig keeps you company while you fast, eat, train and build habits.
 [![Release](https://img.shields.io/github/v/release/TACS1997/cavylife-app?include_prereleases&label=release)](https://github.com/TACS1997/cavylife-app/releases)
 [![Tests](https://github.com/TACS1997/cavylife-app/actions/workflows/tests.yml/badge.svg)](https://github.com/TACS1997/cavylife-app/actions/workflows/tests.yml)
 [![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/tacs1997)
 
 [Português](#português)
 
@@ -25,7 +26,7 @@ A guinea pig keeps you company while you fast, eat, train and build habits.
 
 A fasting, food, exercise and habits log for Android, kept company by a guinea pig. It's free, with no accounts, ads or analytics, and your data stays on your phone. English and Portuguese (Portugal).
 
-**[Download the latest version](https://github.com/TACS1997/cavylife-app/releases/latest)** · [Privacy](PRIVACY.md) · [Report a problem](https://github.com/TACS1997/cavylife-app/issues)
+**[Download the latest version](https://github.com/TACS1997/cavylife-app/releases/latest)** · [Privacy](PRIVACY.md) · [Report a problem](https://github.com/TACS1997/cavylife-app/issues) · [Buy me a coffee](https://buymeacoffee.com/tacs1997)
 
 > **CavyLife is not a medical device and gives no medical advice.** Its numbers are estimates. Talk to a doctor before fasting if you have diabetes, take blood-pressure or heart medication, are pregnant or breastfeeding, are under 18, are underweight or have had an eating disorder. Stop the fast if you feel unwell.
 
@@ -75,7 +76,7 @@ The code is under the [GPL-3.0](LICENSE). Food data, photos and fonts keep their
 
 Um registo de jejum, alimentação, exercício e hábitos para Android, na companhia de um porquinho-da-índia. É grátis, sem contas, anúncios nem estatísticas, e os teus dados ficam no telemóvel.
 
-**[Transferir a última versão](https://github.com/TACS1997/cavylife-app/releases/latest)** · [Privacidade](PRIVACY.md#português) · [Comunicar um problema](https://github.com/TACS1997/cavylife-app/issues)
+**[Transferir a última versão](https://github.com/TACS1997/cavylife-app/releases/latest)** · [Privacidade](PRIVACY.md#português) · [Comunicar um problema](https://github.com/TACS1997/cavylife-app/issues) · [Pagar-me um café](https://buymeacoffee.com/tacs1997)
 
 > **O CavyLife não é um dispositivo médico nem dá conselhos médicos.** Os números são estimativas. Fala com um médico antes de fazer jejum se tens diabetes, tomas medicação para a tensão ou o coração, estás grávida ou a amamentar, tens menos de 18 anos, estás abaixo do peso ou já tiveste um distúrbio alimentar. Para o jejum se te sentires mal.
 
