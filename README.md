@@ -85,3 +85,13 @@ Um registo de jejum, alimentação, exercício e hábitos para Android, na compa
 A cópia no Google Drive, o leitor de códigos de barras, a leitura da imagem da balança e o treino com dois telemóveis precisam dos serviços Google Play.
 
 O código tem a licença [GPL-3.0](LICENSE). Os dados de alimentos, as fotografias e os tipos de letra mantêm as licenças próprias.
+
+---
+
+## Buy me a coffee / Pagar-me um café
+
+This app is free and has no ads. If you like it, you can buy me a coffee. It's optional and unlocks nothing in the app.
+
+Esta app é grátis e não tem anúncios. Quem gostar dela pode pagar-me um café. É opcional e não desbloqueia nada na app.
+
+<a href="https://buymeacoffee.com/tacs1997"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="50" alt="Buy me a coffee"></a>
