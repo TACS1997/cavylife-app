@@ -123,7 +123,7 @@ private fun HabitRow(s: AppState, h: Habit, d: LocalDate) {
 }
 
 /** The small cards that open another page, two to a row unless changed in Arrange. */
-val HABIT_TILES = setOf("exercise", "read", "shopping", "water", "sleep", "steps", "stairs", "cravings", "meds", "games", "wardrobe")
+val HABIT_TILES = setOf("tasks", "notes", "exercise", "read", "shopping", "water", "sleep", "steps", "stairs", "cravings", "meds", "games", "wardrobe")
 val HABIT_CARDS = listOf("hb_list") + HABIT_TILES + listOf("hb_mind", "hb_quit", "hb_focus")
 
 /** The Habits tab: today, the way to every other page, calm moments, things to quit, focus. */
@@ -149,6 +149,8 @@ fun HabitsScreen(s: AppState, modifier: Modifier) {
                 val n = s.workouts.count { it.end != null && it.counts() && it.activity != Activity.STAIRS && !day(it.start, zone).isBefore(today.minusDays(today.dayOfWeek.value - 1L)) }
                 put("exercise", Triple("🏋️", name(Module.EXERCISE) to pluralStringResource(R.plurals.hb_workouts, n, n)) { exerciseOpen.value = true })
             }
+            if (s.has(Module.TASKS)) { val n = s.tasks.items.count { it.parent == null && it.done == null }; put("tasks", Triple("☑️", name(Module.TASKS) to if (n == 0) stringResource(R.string.tk_none_short) else pluralStringResource(R.plurals.tk_left, n, n)) { tasksPage.value = true }) }
+            if (s.has(Module.NOTES)) { val n = board(s.notes, "").size; put("notes", Triple("🗒️", name(Module.NOTES) to if (n == 0) stringResource(R.string.no_new) else pluralStringResource(R.plurals.no_count, n, n)) { notesPage.value = true }) }
             put("read", Triple("📖", name(Module.READING) to if (s.has(Module.READING)) stringResource(R.string.rh_today, pagesOn(s, today, zone), s.settings.readGoal) else stringResource(R.string.hb_try)) {
                 if (!s.has(Module.READING)) App.store.update { it.copy(settings = it.settings.copy(modulesOn = it.settings.modulesOn + Module.READING.name)) }
                 readingPage.value = true })

@@ -120,7 +120,8 @@ object Alarms {
 
     @Suppress("MissingPermission")
     private fun sendNow(ctx: Context, s: AppState, k: EventKind, id: Int, b: NotificationCompat.Builder) {
-        if (!forWatch(s.settings.notif, k)) return notifyGrouped(ctx, id, b)
+        // A task rings at the time you chose for it, also outside the reminder hours (then only on the phone).
+        if (!forWatch(s.settings.notif, k) || k == EventKind.TASK && !inReminderHours(s, System.currentTimeMillis())) return notifyGrouped(ctx, id, b)
         // Watch alerts keep the phone's reminder hours: outside them nothing is sent (owner's choice, not even to the phone).
         if (inReminderHours(s, System.currentTimeMillis())) NotificationManagerCompat.from(ctx).notify(id, b.setChannelId(CH_WATCH).setPriority(NotificationCompat.PRIORITY_HIGH).build())
     }
@@ -244,6 +245,16 @@ object Alarms {
                 send(ctx, s, e.kind, 30_000 + (h.id % 10_000).toInt(), b) // one line per habit
                 return
             }
+            EventKind.TASK -> {
+                val t = s.tasks.task(e.med)?.takeIf { it.done == null } ?: return
+                fun act(kind: String, code: Int) = PendingIntent.getBroadcast(ctx, taskNotifId(t.id) * 2 + code, Intent(ctx, TaskReceiver::class.java).putExtra("kind", kind).putExtra("task", t.id),
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                val b = NotificationCompat.Builder(ctx, CH_REMIND).setSmallIcon(R.drawable.ic_stat).setContentTitle(("☑️ " + t.name).calmIf(s)).setContentText(t.note.ifBlank { ctx.getString(R.string.tk_title) })
+                    .setContentIntent(openTask(ctx, t.id)).setAutoCancel(true)
+                    .addAction(0, ctx.getString(R.string.tk_finish), act("done", 0)).addAction(0, ctx.getString(R.string.tk_snooze), act("snooze", 1))
+                send(ctx, s, e.kind, taskNotifId(t.id), b)
+                return
+            }
             EventKind.TIMER -> {
                 val t = s.habits.timer ?: return
                 App.store.update { it.copy(habits = endTimer(it.habits, now)) }
@@ -279,6 +290,22 @@ class AlarmReceiver : BroadcastReceiver() {
         // Everything due at this moment (two events can share a time, e.g. goal 16h + ketosis).
         for (e in nextEvents(s, at - 1, ZoneId.systemDefault()).filter { it.at == at }) Alarms.post(ctx, s, e, now)
         App.instance.refresh()
+    }
+}
+
+fun taskNotifId(id: Long) = 40_000 + (id % 10_000).toInt()
+
+/** Done / In 1 hour from a task's notification. */
+class TaskReceiver : BroadcastReceiver() {
+    override fun onReceive(ctx: Context, intent: Intent) {
+        val id = intent.getLongExtra("task", 0); val now = System.currentTimeMillis()
+        App.store.update { s -> s.copy(tasks = when {
+            s.tasks.task(id)?.done != null -> s.tasks // ticked meanwhile
+            intent.getStringExtra("kind") == "done" -> tick(s.tasks, id, now, ZoneId.systemDefault())
+            else -> s.tasks.copy(items = s.tasks.items.map { if (it.id == id) it.copy(snooze = now + 3_600_000) else it })
+        }) }
+        NotificationManagerCompat.from(ctx).cancel(taskNotifId(id))
+        App.store.flush() // a notification button: save before Android closes the app
     }
 }
 

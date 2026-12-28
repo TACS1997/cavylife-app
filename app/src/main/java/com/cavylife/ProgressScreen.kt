@@ -670,16 +670,16 @@ fun HealthConnectSettings(s: AppState) {
 private fun photoDir(ctx: Context) = File(ctx.filesDir, "photos").apply { mkdirs() }
 
 /** Copies a picture into the app as a JPEG of at most 1600 px (EXIF rotation applied by ImageDecoder). */
-private fun savePhoto(ctx: Context, uri: Uri) {
+internal fun savePhoto(ctx: Context, uri: Uri, to: File = File(photoDir(ctx), "${System.currentTimeMillis()}.jpg")) {
     val bmp = ImageDecoder.decodeBitmap(ImageDecoder.createSource(ctx.contentResolver, uri)) { d, info, _ ->
         val big = maxOf(info.size.width, info.size.height)
         if (big > 1600) d.setTargetSize(info.size.width * 1600 / big, info.size.height * 1600 / big)
         d.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
     }
-    File(photoDir(ctx), "${System.currentTimeMillis()}.jpg").outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 85, it) }
+    to.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 85, it) }
 }
 
-private fun thumb(f: File, sample: Int): Bitmap? = BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = sample })
+internal fun thumb(f: File, sample: Int): Bitmap? = BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = sample })
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

@@ -26,7 +26,7 @@ import java.time.ZoneId
 // ---- Cavy level: a small badge (Home and Me), a page explaining it, and a popup on each new level ----
 
 @Composable
-fun rememberLevel(s: AppState): Level = remember(s.fasts, s.workouts, s.drinks, s.reads, s.settings.readGoal, s.habits.marks) { levelOf(xp(s, ZoneId.systemDefault())) }
+fun rememberLevel(s: AppState): Level = remember(s.fasts, s.workouts, s.drinks, s.reads, s.settings.readGoal, s.habits.marks, s.tasks.items) { levelOf(xp(s, ZoneId.systemDefault())) }
 
 /** "Lv 4": tap for the level page. */
 @Composable

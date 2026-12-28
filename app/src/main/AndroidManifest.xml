@@ -24,6 +24,8 @@
     <uses-permission android:name="android.permission.health.READ_BONE_MASS" />
     <uses-permission android:name="android.permission.health.READ_BODY_WATER_MASS" />
     <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" />
+    <!-- Locked notes: fingerprint, face or the phone's PIN. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <!-- Buzz when the workout rest timer ends. -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Two phones (Nearby Connections): asked on first use -->
@@ -92,6 +94,12 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="image/*" />
             </intent-filter>
+            <!-- Text or a link from another app: a new note. -->
+            <intent-filter android:label="@string/no_share_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
         </activity>
         <!-- Same, Android 14+. -->
         <activity-alias
@@ -115,6 +123,28 @@
         <receiver android:name=".StartFastReceiver" android:exported="false" />
         <receiver android:name=".MedReceiver" android:exported="false" />
         <receiver android:name=".WorkoutReceiver" android:exported="false" />
+        <receiver android:name=".TaskReceiver" android:exported="false" />
+        <!-- Tasks widget: its rows, a tap on a row (no window of its own), "+" and choosing the list. -->
+        <receiver android:name=".TaskWidget" android:exported="false" android:label="@string/widget_tasks_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_tasks_info" />
+        </receiver>
+        <!-- Notes widget: the pinned notes. -->
+        <receiver android:name=".NoteWidget" android:exported="false" android:label="@string/widget_notes_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_notes_info" />
+        </receiver>
+        <service android:name=".NoteRowsService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <service android:name=".TaskRowsService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <activity android:name=".TaskTap" android:exported="false" android:excludeFromRecents="true" android:noHistory="true"
+            android:taskAffinity="" android:theme="@android:style/Theme.NoDisplay" />
+        <activity android:name=".TaskAddPopup" android:exported="false" android:excludeFromRecents="true"
+            android:taskAffinity="" android:theme="@style/Theme.CavyLife.Popup" android:windowSoftInputMode="stateVisible|adjustResize" />
+        <!-- Exported: the launcher opens it when the widget is placed. -->
+        <activity android:name=".TaskWidgetPick" android:exported="true" android:excludeFromRecents="true"
+            android:taskAffinity="" android:theme="@style/Theme.CavyLife.Popup">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
         <!-- "+ water" from a widget or notification: a small popup with Undo, apart from the app's own task. -->
         <activity
             android:name=".WaterPopup"

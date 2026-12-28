@@ -37,7 +37,8 @@ class MainActivity : AppCompatActivity() { // AppCompat: in-app language on Andr
     }
 
     // Each time the app comes to the front, the tips change.
-    override fun onStart() { super.onStart(); newTips() }
+    override fun onStart() { super.onStart(); newTips(); noteBack(); purgeNotes(this) }
+    override fun onStop() { super.onStop(); noteLeave() }
 
     // Permission may have been granted in settings meanwhile: put the live notification back.
     // Also pick up new Health Connect weights.
@@ -70,6 +71,17 @@ class MainActivity : AppCompatActivity() { // AppCompat: in-app language on Andr
 
     /** Exercise widget button: start that activity (unless one is running) and show the Exercise tab. */
     private fun handleStart(i: Intent?) {
+        // Text or a link shared from another app: a new note.
+        if (i?.action == Intent.ACTION_SEND && i.type?.startsWith("text/") == true && i.hasExtra(Intent.EXTRA_TEXT)) {
+            val text = i.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString().orEmpty().trim().take(20_000)
+            if (text.isNotEmpty() && App.store.state.value.profile != null) openNewNote(Note(0, i.getStringExtra(Intent.EXTRA_SUBJECT).orEmpty().trim().take(200), text))
+            i.action = null
+        }
+        // From the notes widget: a note, a new one (-1) or the board (0).
+        if (i?.hasExtra("note") == true && App.store.state.value.profile != null) {
+            val id = i.getLongExtra("note", 0); i.removeExtra("note")
+            if (id < 0) openNewNote() else { notesPage.value = true; notePage.value = id.takeIf { it > 0 } }
+        }
         // A routine a friend shared: save it.
         if (i?.action == Intent.ACTION_VIEW || i?.action == Intent.ACTION_SEND) {
             val uri = i.data ?: androidx.core.content.IntentCompat.getParcelableExtra(i, Intent.EXTRA_STREAM, android.net.Uri::class.java)
@@ -84,6 +96,8 @@ class MainActivity : AppCompatActivity() { // AppCompat: in-app language on Andr
         // `--es tab EXERCISE`: just open a tab (EXERCISE is inside Habits) (used to check screens over adb); `--es wardrobe 2` opens the wardrobe on that tab.
         i?.getStringExtra("tab")?.let { t -> if (t == "EXERCISE") openExercise() else runCatching { Tab.valueOf(t) }.getOrNull()?.let { openTab.value = it } }
         i?.getStringExtra("wardrobe")?.toIntOrNull()?.let { wardrobeTab.intValue = it; wardrobeOpen.value = true; i.removeExtra("wardrobe") }
+        // From the tasks widget or a reminder: the tasks page, and on it the task.
+        if (i?.hasExtra("task") == true && App.store.state.value.profile != null) { tasksPage.value = true; taskPage.value = i.getLongExtra("task", 0).takeIf { it > 0 }; i.removeExtra("task") }
         val k = i?.getStringExtra(EXTRA_START) ?: return
         i.removeExtra(EXTRA_START)
         if (App.store.state.value.profile == null) return

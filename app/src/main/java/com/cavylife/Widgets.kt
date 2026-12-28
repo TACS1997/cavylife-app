@@ -51,6 +51,7 @@ fun updateWidgets(context: Context) {
             android.content.Intent(ctx, EatPopup::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK), android.app.PendingIntent.FLAG_IMMUTABLE))
         for (id in eat) m.updateAppWidget(id, v)
     }
+    updateTaskWidgets(ctx, m); updateNoteWidgets(ctx, m)
     val exBig = m.getAppWidgetIds(ComponentName(ctx, ExerciseWidgetBig::class.java))
     if (exBig.isNotEmpty()) updateExerciseWidgets(ctx, m, exBig, true)
     if (small.isEmpty() && wide.isEmpty()) return

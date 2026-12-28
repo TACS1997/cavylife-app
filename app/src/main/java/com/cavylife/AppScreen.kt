@@ -98,6 +98,8 @@ fun AppScreen(saved: AppState) {
     if (cravingsPage.value) CravingsPage(s)
     if (shoppingPage.value) ShoppingPage(s)
     HabitDialogs(s)
+    TaskPages(s)
+    NotePages(s)
     if (shopAddOpen.value) ShopPicker(s) { shopAddOpen.value = false }
     // Diabetic mode: first-time setup (doctor note, type, medicines), readings, warnings, and asking at fast/workout start and end.
     if (s.has(Module.DIABETES)) {

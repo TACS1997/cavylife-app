@@ -168,6 +168,7 @@ fun coinLedger(s: AppState, zone: ZoneId, now: Long = System.currentTimeMillis()
     }
     // Habits: 1 each, up to 5 a day; 3 more when every habit of the day is done.
     for (m in paidMarks(s.habits)) out += CoinEntry(m.at, 1, "habit", "habit@${m.habit}@${m.day}")
+    for ((id, at) in paidTasks(s.tasks, zone)) out += CoinEntry(at, 1, "task", "task@$id")
     for ((d, at) in s.habits.full) out += CoinEntry(at, 3, "habits", "habits@$d")
     for ((d, n) in s.stepCounts) if (n >= s.settings.stepGoal)
         out += CoinEntry(minOf(LocalDate.parse(d).plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli() - 1, now), 3, "steps", "steps@$d")

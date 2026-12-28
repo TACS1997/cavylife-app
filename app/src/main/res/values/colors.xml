@@ -5,4 +5,5 @@
     <color name="widget_bg">#F2FFF6E5</color>
     <color name="widget_text">#2B2118</color>
     <color name="widget_sub">#5E4B3A</color>
+    <color name="widget_late">#B3261E</color>
 </resources>

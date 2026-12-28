@@ -7,9 +7,9 @@ import java.time.ZoneId
 
 /** REFRESH is silent: it only redraws the live notification and widgets (stage change, window end). */
 /** REST: the workout rest timer ended (always on while working out). */
-enum class EventKind { START_REMINDER, GOAL_REACHED, STAGE, WATER, WINDOW_CLOSING, ELECTROLYTES, REFRESH, WEIGH, REST, MED, GLUCOSE, WATCH_HOUR, WEEKLY, READ, HABIT, TIMER } // WATCH_HOUR: hourly fasting time for the watch
+enum class EventKind { START_REMINDER, GOAL_REACHED, STAGE, WATER, WINDOW_CLOSING, ELECTROLYTES, REFRESH, WEIGH, REST, MED, GLUCOSE, WATCH_HOUR, WEEKLY, READ, HABIT, TIMER, TASK } // WATCH_HOUR: hourly fasting time for the watch
 
-/** [med] and [due]: which medicine dose a MED event is for; [med] is also the habit of a HABIT event. */
+/** [med] and [due]: which medicine dose a MED event is for; [med] is also the habit of a HABIT event and the task of a TASK one. */
 data class Event(val at: Long, val kind: EventKind, val stage: Stage? = null, val med: Long? = null, val due: Long? = null)
 
 private const val MIN = 60_000L
@@ -79,6 +79,7 @@ fun nextEvents(s: AppState, now: Long, zone: ZoneId): List<Event> {
         out += habitEvents(s, now, zone)
         s.habits.timer?.let { out += Event(it.end, EventKind.TIMER) }
     }
+    if (s.has(Module.TASKS)) out += taskEvents(s, now, zone)
     if (s.activeWorkout != null && s.restUntil > 0) out += Event(s.restUntil, EventKind.REST)
     if (s.has(Module.MEDICINE)) out += nextMedEvents(s, now, zone)
     nextGlucoseCheck(s, now, zone)?.let { out += Event(it, EventKind.GLUCOSE) } // diabetic mode check reminders

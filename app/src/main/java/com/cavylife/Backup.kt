@@ -17,25 +17,34 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 
-/** A backup is a zip with data.json (photos/ will join it in a later version). */
-fun writeBackup(s: AppState, out: OutputStream) {
+/** A backup is a zip with data.json and, given [photos] (their folder), the pictures of the notes in notes/. */
+fun writeBackup(s: AppState, out: OutputStream, photos: java.io.File? = null) {
     ZipOutputStream(out).use { z ->
         z.putNextEntry(ZipEntry("data.json"))
         z.write(s.toJson().toByteArray())
         z.closeEntry()
+        if (photos != null) for (f in s.notes.items.flatMap { it.photos }.distinct().map { java.io.File(photos, it) }.filter { it.isFile }) {
+            z.putNextEntry(ZipEntry("notes/" + f.name)); f.inputStream().use { it.copyTo(z) }; z.closeEntry()
+        }
     }
 }
 
+private val NOTE_PHOTO = Regex("""notes/\d+\.jpg""") // nothing else is written: a name can't lead out of the folder
+
 /** Throws IllegalArgumentException for anything that isn't a CavyLife backup, so nothing gets replaced. */
-fun readBackup(input: InputStream): AppState {
+fun readBackup(input: InputStream, photos: java.io.File? = null): AppState {
     try {
+        var s: AppState? = null
         ZipInputStream(input).use { z ->
             while (true) {
                 val e = z.nextEntry ?: break
                 // A backup always has a profile; an empty or foreign data.json would wipe everything.
-                if (e.name == "data.json") return parseState(z.readBytes().decodeToString()).takeIf { it.profile != null } ?: break
+                if (e.name == "data.json") { s = parseState(z.readBytes().decodeToString()).takeIf { it.profile != null } ?: break; if (photos == null) return s }
+                // data.json comes first, so pictures are only written for a real backup.
+                else if (s != null && photos != null && NOTE_PHOTO.matches(e.name)) java.io.File(photos, e.name.substringAfter('/')).outputStream().use { z.copyTo(it) }
             }
         }
+        if (s != null) return s
     } catch (e: Exception) {
         throw IllegalArgumentException("not a CavyLife backup", e)
     }
@@ -64,7 +73,7 @@ object Backups {
         val cr = ctx.contentResolver
         val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
         val doc = DocumentsContract.createDocument(cr, parent, "application/zip", "CavyLife-backup-${LocalDate.now()}.zip") ?: return false
-        cr.openOutputStream(doc)?.use { writeBackup(s, it) } ?: return false
+        cr.openOutputStream(doc)?.use { writeBackup(s, it, noteDir(ctx)) } ?: return false
         val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
         val found = mutableMapOf<String, String>()
         cr.query(children, arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null)?.use {

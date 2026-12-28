@@ -125,6 +125,6 @@ class ScheduleTest {
         assertEquals(listOf(Tab.HOME, Tab.PROGRESS, Tab.FOOD, Tab.ME), visibleTabs(on.copy(settings = all.copy(modulesOff = setOf("EXERCISE", "HABITS")))))
         assertEquals(Tab.entries.toList(), visibleTabs(on.copy(settings = all.copy(modulesOff = setOf("EXERCISE")))))
         assertEquals(listOf(Tab.HOME, Tab.PROGRESS, Tab.HABITS, Tab.ME), visibleTabs(on.copy(settings = all.copy(modulesOff = setOf("FOOD")))))
-        assertEquals(listOf("timeline", "tip"), visibleCards(off.copy(settings = off.settings.copy(modulesOff = off.settings.modulesOff + "SHOPPING" + "HABITS" + "COACH" + "MEALS" + "SLEEP" + "EXERCISE" + "MEDICINE" + "FOOD")), "home", HOME_CARDS))
+        assertEquals(listOf("timeline", "tip"), visibleCards(off.copy(settings = off.settings.copy(modulesOff = off.settings.modulesOff + "SHOPPING" + "TASKS" + "NOTES" + "HABITS" + "COACH" + "MEALS" + "SLEEP" + "EXERCISE" + "MEDICINE" + "FOOD")), "home", HOME_CARDS))
     }
 }

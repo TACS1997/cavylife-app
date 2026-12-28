@@ -8,7 +8,7 @@ import java.time.temporal.TemporalAdjusters
 
 // ---- Cavy levels: XP from what you do; levels never go down ----
 
-/** XP: a fast 10 (+5 at its goal), a workout 10, a day at the water goal 3, a day at the reading goal 3, a habit done 1 (up to 5 a day), every 5 flights of stairs 1. */
+/** XP: a fast 10 (+5 at its goal), a workout 10, a day at the water goal 3, a day at the reading goal 3, a habit or a task done 1 (up to 5 a day of each), every 5 flights of stairs 1. */
 fun xp(s: AppState, zone: ZoneId): Int {
     val fasts = s.fasts.filter { it.end != null }
     val workouts = s.workouts.filter { it.end != null && it.counts() }
@@ -16,7 +16,7 @@ fun xp(s: AppState, zone: ZoneId): Int {
     val waterDays = s.drinks.groupBy { Instant.ofEpochMilli(it.at).atZone(zone).toLocalDate() }.count { (_, d) -> d.sumOf { it.ml } >= target }
     return fasts.size * 10 + fasts.count { reachedGoal(it) } * 5 +
         workouts.count { it.activity != Activity.STAIRS } * 10 + workouts.filter { it.activity == Activity.STAIRS }.sumOf { it.flights } / 5 +
-        waterDays * 3 + readDays(s, zone).size * 3 + paidMarks(s.habits).size
+        waterDays * 3 + readDays(s, zone).size * 3 + paidMarks(s.habits).size + paidTasks(s.tasks, zone).size
 }
 
 /** Level [n], with [into] of the [need] XP toward the next one (level n to n+1 takes 100 × n XP). */

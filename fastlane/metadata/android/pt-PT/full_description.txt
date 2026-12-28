@@ -7,6 +7,7 @@ Não tem contas, anúncios nem estatísticas. O que registas fica no telemóvel,
 * Água, peso, medidas do corpo e sono
 * Treinos, sozinho ou com um segundo telemóvel por perto
 * Lembretes de medicação, hábitos e leitura
+* Tarefas e notas, com widgets para o ecrã principal
 * Passos, sono, frequência cardíaca e treinos do Health Connect, se deixares
 * Português de Portugal e inglês
 

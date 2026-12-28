@@ -269,10 +269,12 @@ fun WorkoutsTab(s: AppState) {
 
 /** A full-screen page with a back arrow over the Workouts tab. */
 @Composable
-fun FullPage(title: String, onClose: () -> Unit = { workoutsPage.value = null }, action: @Composable () -> Unit = {}, bottom: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
+fun FullPage(title: String, onClose: () -> Unit = { workoutsPage.value = null }, action: @Composable () -> Unit = {}, bottom: @Composable () -> Unit = {},
+             secure: Boolean = false, tint: androidx.compose.ui.graphics.Color? = null, content: @Composable ColumnScope.() -> Unit) { // secure: no screenshots, blank in the app switcher
     val close = onClose
-    androidx.compose.ui.window.Dialog(close, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    androidx.compose.ui.window.Dialog(close, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false,
+        securePolicy = if (secure) androidx.compose.ui.window.SecureFlagPolicy.SecureOn else androidx.compose.ui.window.SecureFlagPolicy.Inherit)) {
+        Surface(Modifier.fillMaxSize(), color = tint ?: MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) {
             Column {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                     Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {

@@ -259,6 +259,7 @@ fun HomeScreen(s: AppState, modifier: Modifier, onInfo: (Stage) -> Unit) {
                     "cravings" -> CravingsCard(s)
                     "reading" -> ReadingCard(s, now, zone)
                     "shopping" -> ShoppingCard(s)
+                    "tasks" -> TasksCard(s)
                     "habits" -> HabitsCard(s, now, zone)
                     "glucose" -> GlucoseCard(s, now, zone)
                     "heart" -> if (s.has(Module.HEART)) HeartCard(s, now, zone)
@@ -669,7 +670,7 @@ private fun WeightCard(s: AppState, onOpen: () -> Unit, onLog: () -> Unit) {
     }
 }
 
-val HOME_CARDS = listOf("glucose", "coach", "mealtips", "food", "cravings", "timeline", "weight", "water", "habits", "reading", "shopping", "meds", "steps", "stairs", "ready", "sleep", "heart", "tip")
+val HOME_CARDS = listOf("glucose", "coach", "mealtips", "food", "cravings", "timeline", "weight", "water", "habits", "tasks", "reading", "shopping", "meds", "steps", "stairs", "ready", "sleep", "heart", "tip")
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

@@ -127,7 +127,7 @@ private fun rememberScan(s: AppState, book: Map<String, List<Price>>, store: Str
 
 /** The phone's own voice typing. */
 @Composable
-private fun rememberVoice(onNone: () -> Unit, onText: (String) -> Unit): () -> Unit {
+internal fun rememberVoice(onNone: () -> Unit, onText: (String) -> Unit): () -> Unit {
     val go = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         r.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let(onText) }
     return { runCatching { go.launch(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
@@ -430,7 +430,7 @@ internal fun ShopTipDialog(t: ShopTip, onDismiss: () -> Unit) = AlertDialog(onDi
 
 /** Items in one card; with a section: its colour, name and what it adds up to on top. */
 @Composable
-private fun ListCard(aisle: String? = null, l: List<ShopItem> = emptyList(), content: @Composable ColumnScope.() -> Unit) = Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceContainerHighest)) {
+internal fun ListCard(aisle: String? = null, l: List<ShopItem> = emptyList(), content: @Composable ColumnScope.() -> Unit) = Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceContainerHighest)) {
     if (aisle != null) Row(Modifier.fillMaxWidth().background(aisleTint(aisle)).padding(horizontal = 16.dp, vertical = 8.dp)) {
         Text(aisleEmoji(aisle) + " " + aisleName(aisle), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
         total(l).let { if (it > 0) Text(money(it), style = MaterialTheme.typography.titleSmall) }

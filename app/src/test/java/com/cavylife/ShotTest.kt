@@ -192,6 +192,38 @@ class ShotTest {
     @Test fun habitsAdd() { habitAdd.value = true; shot("habits_add", screen = true, edit = habitual) { HabitDialogs(it) }; habitAdd.value = false }
     @Test fun habitsBreath() { calmPage.value = "breath"; shot("habits_breath", screen = true, edit = habitual) { HabitDialogs(it) }; calmPage.value = null }
     @Test fun habitsMood() { calmPage.value = "mood"; shot("habits_mood", screen = true, edit = habitual) { HabitDialogs(it) }; calmPage.value = null }
+    private val busy: (AppState) -> AppState = { s -> val t = LocalDate.now(); val z = java.time.ZoneId.systemDefault()
+        val l = listOf(Task(1, 1, "Pagar a renda", "Referência no email", t.minusDays(1), 600, "m1"), Task(2, 1, "Arrumar o roupeiro", star = true), Task(3, 1, "Tirar a roupa de verão", parent = 2), Task(4, 1, "Levar sacos para doar", parent = 2, done = now),
+            Task(5, 1, "Marcar dentista", day = t.plusDays(1), min = 9 * 60 + 30), Task(6, 1, "Comprar prenda para a Ana e papel de embrulho que não seja de Natal"), Task(7, 1, "Lavar o carro", done = now), Task(8, 1, "Ligar à avó", done = now - day), Task(9, 1, "Trocar lâmpada", done = now - 2 * day), Task(10, 2, "Relatório"))
+        s.copy(tasks = TaskState(listOf(TaskList(1, ""), TaskList(2, "Trabalho")), l)) }
+    private val written: (AppState) -> AppState = { s -> s.copy(notes = NoteState(listOf(
+        Note(1, "Compras para a festa", lines = listOf(NoteLine("Velas"), NoteLine("Guardanapos"), NoteLine("Sumo"), NoteLine("Balões", true)), colour = 3, pin = true, labels = setOf("Casa"), at = 9),
+        Note(2, "Wifi da casa nova", "Rede: Cavia\nPalavra-passe no router", colour = 6, pin = true, at = 8), Note(3, "Códigos", "1234", lock = true, at = 7),
+        Note(4, "", "Ideia: um vídeo do porquinho a comer pimento em câmara lenta, com música de filme de ação e legendas dramáticas.", colour = 4, at = 6), Note(5, "Livros", "O Principezinho\nEnsaio sobre a cegueira", labels = setOf("Ler", "Casa"), at = 5),
+        Note(6, "Viagem", "Comboio às 9h", colour = 8, at = 4), Note(7, "Receita", "Bolo de cenoura", colour = 2, at = 3)), listOf("Casa", "Ler"))) }
+    @Test fun notes() = shot("notes", screen = true, edit = written) { NotesPage(it) }
+    @Test @Config(qualifiers = "+night") fun notesPicked() = shot("notes_picked", screen = true, edit = written) { NotesPage(it, pickedAtStart = setOf(1, 4)) }
+    @Test fun notesEmpty() = shot("notes_empty", screen = true) { NotesPage(it) }
+    @Test fun noteOne() = shot("note_one", screen = true, edit = written) { NotePage(it, it.notes.items[0]) }
+    @Test fun noteText() = shot("note_text", screen = true, edit = written) { NotePage(it, it.notes.items[1]) }
+    @Test fun notesWidget() { App.store.update { written(it) }
+        shot("notes_widget") { androidx.compose.ui.viewinterop.AndroidView({ c -> android.widget.LinearLayout(c).apply { orientation = android.widget.LinearLayout.VERTICAL; setBackgroundColor(c.getColor(R.color.widget_bg))
+            val rows = NoteRows(App.instance).apply { onDataSetChanged() }; for (i in 0 until rows.count) addView(rows.getViewAt(i).apply(c, this)) } }) } }
+    @Test fun tasks() = shot("tasks", screen = true, edit = busy) { TasksPage(it, "regar as plantas sexta às 18h", showDone = true) }
+    @Test fun tasksEmpty() = shot("tasks_empty", screen = true) { TasksPage(it) }
+    @Test fun taskOne() = shot("task_one", screen = true, edit = busy) { TaskPage(it, it.tasks.items[0]) }
+    @Test fun taskSubs() = shot("task_subs", screen = true, edit = busy) { TaskPage(it, it.tasks.items[1]) }
+    @Test fun tasksCard() = shot("tasks_card", edit = busy) { TasksCard(it); androidx.compose.runtime.CompositionLocalProvider(LocalHalf provides true) { TasksCard(it) } }
+    /** The real widget layouts, header and rows, light and dark, as the launcher would inflate them. */
+    private fun widgetShot(name: String) { App.store.update { busy(it) }
+        shot(name) { androidx.compose.ui.viewinterop.AndroidView({ c -> android.widget.LinearLayout(c).apply { orientation = android.widget.LinearLayout.VERTICAL
+            val app = App.instance; val rows = TaskRows(app, 5).apply { onDataSetChanged() }
+            addView(android.widget.RemoteViews(app.packageName, R.layout.widget_tasks).apply { setTextViewText(R.id.title, viewName(app, App.store.state.value.tasks, 1) + " ▾"); setTextViewText(R.id.count, "4"); setViewVisibility(R.id.empty, android.view.View.GONE) }.apply(c, this), android.widget.LinearLayout.LayoutParams(-1, 160))
+            val list = android.widget.LinearLayout(c).apply { orientation = android.widget.LinearLayout.VERTICAL; setBackgroundColor(c.getColor(R.color.widget_bg)) }
+            for (i in 0 until rows.count) list.addView(rows.getViewAt(i).apply(c, list)); addView(list)
+            addView(android.widget.RemoteViews(app.packageName, R.layout.widget_tasks_preview).apply(c, this), android.widget.LinearLayout.LayoutParams(-1, 700).apply { topMargin = 60 }) } }) } }
+    @Test fun tasksWidget() = widgetShot("tasks_widget")
+    @Test @Config(qualifiers = "+night") fun tasksWidgetNight() = widgetShot("tasks_widget_night")
     @Test fun foodPicker() = shot("food_picker", screen = true, edit = { it.copy(food = it.food.copy(recent = listOf("u173804", "c39525"), mine = listOf(Food("m1", "Leite", "Leite", "mine", 47.0, 3.3, 4.9, 1.6, unit = "g", unitG = 200.0)))) }) { FoodPicker(it, null, now, {}) }
     @Test fun hintTry() = shot("hint_try", screen = true) { HintDialog(HINTS.first()) {} }
     @Test fun hintAdvice() = shot("hint_advice", screen = true) { HintDialog(HINTS.first { h -> h.id == "protein" }) {} }

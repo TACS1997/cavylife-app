@@ -26,6 +26,8 @@ enum class Module(val emoji: String, val paid: Boolean = false, val optIn: Boole
     READING("📖", optIn = true), // pages read per book, a daily goal
     SHOPPING("🛒"), // shopping list by shop
     HABITS("✅"), // the Habits tab: own habits, things to quit, calm moments, focus
+    TASKS("☑️"), // lists to tick off, with a widget
+    NOTES("🗒️"), // a board of cards: text, lists, photos
 }
 
 fun AppState.has(m: Module) = if (m == Module.DIABETES) false else if (m.optIn) m.name in settings.modulesOn else m.name !in settings.modulesOff
@@ -33,7 +35,7 @@ fun AppState.has(m: Module) = if (m == Module.DIABETES) false else if (m.optIn) 
 /** Which module each arrangeable card belongs to (cards not listed are fasting cards, always available). */
 val CARD_MODULE = mapOf(
     "water" to Module.WATER, "weight" to Module.BODY, "shape" to Module.BODY, "photos" to Module.BODY, "sleep" to Module.SLEEP,
-    "glucose" to Module.DIABETES, "steps" to Module.EXERCISE, "stairs" to Module.EXERCISE, "mealtips" to Module.MEALS, "coach" to Module.COACH, "meds" to Module.MEDICINE, "partners" to Module.COUPLES, "mainpartner" to Module.COUPLES, "food" to Module.FOOD, "cravings" to Module.FOOD, "reading" to Module.READING, "shopping" to Module.SHOPPING, "habits" to Module.HABITS, "exercise" to Module.EXERCISE, "wardrobe" to Module.WARDROBE, "heart" to Module.HEART, "ready" to Module.SLEEP,
+    "glucose" to Module.DIABETES, "steps" to Module.EXERCISE, "stairs" to Module.EXERCISE, "mealtips" to Module.MEALS, "coach" to Module.COACH, "meds" to Module.MEDICINE, "partners" to Module.COUPLES, "mainpartner" to Module.COUPLES, "food" to Module.FOOD, "cravings" to Module.FOOD, "reading" to Module.READING, "shopping" to Module.SHOPPING, "habits" to Module.HABITS, "tasks" to Module.TASKS, "exercise" to Module.EXERCISE, "wardrobe" to Module.WARDROBE, "heart" to Module.HEART, "ready" to Module.SLEEP,
 )
 
 /** The main tabs shown: the Habits one holds the exercise screens too, so either module keeps it. */

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Progress photos stay on the phone, exercise photos are downloaded again when needed (and would break the 25 MB Android backup limit). -->
+<!-- Progress and note photos stay on the phone, exercise photos are downloaded again when needed (and would break the 25 MB Android backup limit). -->
 <full-backup-content>
-    <exclude domain="file" path="photos/" /><exclude domain="file" path="exercises/" />
+    <exclude domain="file" path="photos/" /><exclude domain="file" path="notes/" /><exclude domain="file" path="exercises/" />
 </full-backup-content>

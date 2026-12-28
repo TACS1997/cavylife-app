@@ -7,6 +7,7 @@ It has no accounts, ads or analytics. What you log stays on your phone, with an 
 * Water, weight, body measurements and sleep
 * Workouts, alone or with a second phone nearby
 * Medicine reminders, habits and reading
+* Tasks and notes, with widgets for the home screen
 * Steps, sleep, heart rate and workouts from Health Connect, if you allow it
 * English and Portuguese (Portugal)
 

@@ -35,6 +35,7 @@ A fasting, food, exercise and habits log for Android, kept company by a guinea p
 - Water, weight, body measurements and sleep
 - Workouts, alone or with a second phone nearby
 - Medicine reminders, habits and reading
+- Tasks and notes, with widgets for the home screen
 - Reads steps, sleep, heart rate, weight and workouts from Health Connect, if you allow it
 - Optional backup to your own Google Drive
 

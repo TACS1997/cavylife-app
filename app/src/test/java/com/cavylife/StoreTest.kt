@@ -87,6 +87,8 @@ fun sampleState() = AppState(
     cravings = listOf(Craving(4L, 93_000L, sweet = true, ate = false)),
     shop = ShopState(listOf(ShopItem(1L, "o1", "Leite", "dairy", "l", 2.0, "pack", "magro", 0.89)), stores = listOf("Talho"), at = "l", begun = 3L),
     habits = HabitState(listOf(Habit(1L, "Ler", "📖", from = java.time.LocalDate.of(2026, 12, 1))), timer = CalmTimer("med", 7L, 5)),
+    tasks = TaskState(listOf(TaskList(1L, ""), TaskList(2L, "Casa")), listOf(Task(3L, 2L, "Limpar", "bem", java.time.LocalDate.of(2026, 12, 30), 600, "w", true)), 2L, listOf(4L to 5L)),
+    notes = NoteState(listOf(Note(5L, "Título", "", listOf(NoteLine("a", true)), 3, true, setOf("Casa"), listOf("1.jpg"), true, at = 9L)), listOf("Casa")),
     weights = listOf(Weight(10L, 82.5), Weight(20L, 82.1, "healthconnect")),
     hunger = listOf(HungerTap(95_000L, 2L)),
     settings = Settings(

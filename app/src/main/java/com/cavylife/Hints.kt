@@ -42,6 +42,8 @@ val HINTS = listOf(
     Hint("recipes", "📋", R.string.hi_recipes_t, R.string.hi_recipes, due = { s, _, _ -> s.food() && s.food.recipes.isEmpty() && s.meals.count { it.foods.size > 1 } >= 5 }, go = tab(Tab.FOOD)),
     Hint("shopping", "🛒", R.string.hi_shopping_t, R.string.hi_shopping, due = { s, _, _ -> s.has(Module.SHOPPING) && s.shop.items.isEmpty() && s.shop.trips.isEmpty() }) { shoppingPage.value = true },
     Hint("habits", "✅", R.string.hi_habits_t, R.string.hi_habits, due = { s, _, _ -> s.has(Module.HABITS) && s.habits.list.isEmpty() }) { openTab.value = Tab.HABITS; habitAdd.value = true },
+    Hint("tasks", "☑️", R.string.hi_tasks_t, R.string.hi_tasks, due = { s, _, _ -> s.has(Module.TASKS) && s.tasks.items.isEmpty() && s.tasks.past.isEmpty() }) { tasksPage.value = true },
+    Hint("notes", "🗒️", R.string.hi_notes_t, R.string.hi_notes, due = { s, _, _ -> s.has(Module.NOTES) && s.notes.items.isEmpty() }) { notesPage.value = true },
     Hint("breath", "🌬️", R.string.hi_breath_t, R.string.hi_breath, due = { s, _, _ -> s.has(Module.HABITS) && s.habits.calm.isEmpty() }) { calmPage.value = "breath" },
     Hint("maker", "🏋️", R.string.hi_maker_t, R.string.hi_maker, due = { s, _, _ -> s.has(Module.EXERCISE) && s.workouts.none { it.activity != Activity.STAIRS } }) {
         openMaker(single = true); openExercise() },

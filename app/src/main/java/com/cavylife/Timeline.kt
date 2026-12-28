@@ -62,7 +62,7 @@ import java.time.ZoneId
 import kotlin.math.roundToInt
 
 /** What a line of the timeline is. PLAN_*: still to come today (drawn dashed, below "now"). */
-enum class TKind { FAST_START, FAST_END, MEAL, WATER, MED, GLUCOSE, WEIGHT, SLEEP, STAIRS, STEPS, WORKOUT, COINS, BADGE, PLAN_MEAL, PLAN_MED, PLAN_WORKOUT, READ, CRAVING, HABIT }
+enum class TKind { FAST_START, FAST_END, MEAL, WATER, MED, GLUCOSE, WEIGHT, SLEEP, STAIRS, STEPS, WORKOUT, COINS, BADGE, PLAN_MEAL, PLAN_MED, PLAN_WORKOUT, READ, CRAVING, HABIT, TASK }
 
 /** One line: [ref] finds the thing again (an id, a med id, minutes, steps...), [extra] and [text] carry what it needs to say. */
 data class TEntry(val at: Long, val kind: TKind, val ref: Long = 0, val extra: Long = 0, val text: String = "") {
@@ -71,7 +71,7 @@ data class TEntry(val at: Long, val kind: TKind, val ref: Long = 0, val extra: L
 
 /** The day of the oldest thing the timeline shows, or null with nothing logged. */
 fun firstLogDay(s: AppState, zone: ZoneId): LocalDate? = listOfNotNull(
-    s.fasts.minOfOrNull { it.start }, s.meals.minOfOrNull { it.at }, s.drinks.minOfOrNull { it.at }, s.reads.minOfOrNull { it.at }, s.cravings.minOfOrNull { it.at }, s.doseLogs.minOfOrNull { it.at },
+    s.fasts.minOfOrNull { it.start }, s.meals.minOfOrNull { it.at }, s.drinks.minOfOrNull { it.at }, s.reads.minOfOrNull { it.at }, s.cravings.minOfOrNull { it.at }, s.tasks.items.mapNotNull { it.done }.minOrNull(), s.doseLogs.minOfOrNull { it.at },
     s.glucose.minOfOrNull { it.at }, s.weights.minOfOrNull { it.at }, s.sleeps.minOfOrNull { it.end }, s.workouts.minOfOrNull { it.start },
     s.stepCounts.keys.minOrNull()?.let { LocalDate.parse(it).atStartOfDay(zone).toInstant().toEpochMilli() },
 ).minOrNull()?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalDate() }
@@ -98,6 +98,7 @@ fun timelineDay(s: AppState, day: LocalDate, zone: ZoneId, now: Long, ledger: Li
         out += TEntry(g.last().at, TKind.WATER, g.first().id, g.sumOf { it.ml }.toLong(), if (g.size > 1) "${g.size}" else "")
     if (s.has(Module.READING)) for (r in s.reads) if (inDay(r.at)) out += TEntry(r.at, TKind.READ, r.id, r.pages.toLong(), s.books.firstOrNull { it.id == r.book }?.title ?: "")
     if (s.has(Module.HABITS)) for (m in s.habits.marks) if (m.done && inDay(m.at)) s.habits.list.firstOrNull { it.id == m.habit }?.let { h -> out += TEntry(m.at, TKind.HABIT, h.id, text = h.emoji + "|" + h.name) }
+    if (s.has(Module.TASKS)) for (t in s.tasks.items) if (t.parent == null && t.done != null && inDay(t.done)) out += TEntry(t.done, TKind.TASK, t.id, text = t.name)
     if (s.has(Module.FOOD)) for (c in s.cravings) if (inDay(c.at)) out += TEntry(c.at, TKind.CRAVING, c.id, if (c.ate) 1 else 0, if (c.sweet) "sweet" else "salty")
     if (s.has(Module.MEDICINE)) for (d in s.doseLogs) if (inDay(d.at)) out += TEntry(d.at, TKind.MED, d.medId, d.due,
         if (!d.taken) "skip" else if (d.at - d.due > 60 * 60_000L) "late" else "")
@@ -133,7 +134,7 @@ fun timelineDay(s: AppState, day: LocalDate, zone: ZoneId, now: Long, ledger: Li
 }
 
 private fun kindArea(k: TKind): Area? = when (k) {
-    TKind.MEAL, TKind.PLAN_MEAL, TKind.CRAVING -> Area.FOOD; TKind.READ -> Area.READING; TKind.HABIT -> Area.HABITS; TKind.WATER -> Area.WATER; TKind.MED, TKind.PLAN_MED -> Area.MEDS
+    TKind.MEAL, TKind.PLAN_MEAL, TKind.CRAVING -> Area.FOOD; TKind.READ -> Area.READING; TKind.HABIT, TKind.TASK -> Area.HABITS; TKind.WATER -> Area.WATER; TKind.MED, TKind.PLAN_MED -> Area.MEDS
     TKind.GLUCOSE -> Area.GLUCOSE; TKind.WEIGHT -> Area.WEIGHT; TKind.SLEEP -> Area.SLEEP
     TKind.STAIRS, TKind.STEPS, TKind.WORKOUT, TKind.PLAN_WORKOUT -> Area.EXERCISE
     else -> null
@@ -143,7 +144,7 @@ private fun kindEmoji(e: TEntry) = when (e.kind) {
     TKind.FAST_START -> "⏳"; TKind.FAST_END -> if (e.text == "goal") "🏁" else "⏹️"; TKind.MEAL, TKind.PLAN_MEAL -> "🥗"; TKind.WATER -> "💧"
     TKind.MED, TKind.PLAN_MED -> "💊"; TKind.GLUCOSE -> "🩸"; TKind.WEIGHT -> "⚖️"; TKind.SLEEP -> "😴"; TKind.STAIRS -> "🪜"; TKind.STEPS -> "👟"
     TKind.WORKOUT, TKind.PLAN_WORKOUT -> "🏋️"; TKind.COINS -> "🥕"; TKind.BADGE -> "🏅"
-    TKind.READ -> "📖"; TKind.HABIT -> e.text.substringBefore('|'); TKind.CRAVING -> if (e.text == "sweet") "🍬" else "🥨"
+    TKind.READ -> "📖"; TKind.HABIT -> e.text.substringBefore('|'); TKind.TASK -> "☑️"; TKind.CRAVING -> if (e.text == "sweet") "🍬" else "🥨"
 }
 
 /** Title and detail of a line, in words. */
@@ -172,6 +173,7 @@ private fun entryText(s: AppState, e: TEntry, zone: ZoneId): Pair<String, String
         TKind.BADGE -> stringResource(R.string.tl_badge) to (BADGES.firstOrNull { it.id == e.text }?.let { it.emoji + " " + badgeName(it) } ?: "")
         TKind.READ -> androidx.compose.ui.res.pluralStringResource(R.plurals.rh_n_pages, e.extra.toInt(), e.extra.toInt()) to e.text
         TKind.HABIT -> e.text.substringAfter('|') to stringResource(R.string.hb_done)
+        TKind.TASK -> e.text to stringResource(R.string.tk_done)
         TKind.CRAVING -> stringResource(if (e.text == "sweet") R.string.cr_sweet else R.string.cr_salty) to stringResource(if (e.extra == 1L) R.string.cr_ate else R.string.cr_passed)
         TKind.PLAN_MEAL -> (remember(e.text) { MealDb.options(ctx, s).firstOrNull { it.key == e.text }?.name } ?: e.text) to
             stringArrayResource(R.array.plan_slots).getOrElse(e.ref.toInt()) { "" }
@@ -186,7 +188,7 @@ private sealed interface TOpen {
     data class WaterG(val first: Long) : TOpen
     data class WorkoutP(val w: Workout) : TOpen
     data object Meds : TOpen; data object Glucose : TOpen; data object Weight : TOpen; data object Sleep : TOpen
-    data object Reading : TOpen; data object Cravings : TOpen; data class HabitP(val id: Long) : TOpen
+    data object Reading : TOpen; data object Cravings : TOpen; data class HabitP(val id: Long) : TOpen; data class TaskP(val id: Long) : TOpen
 }
 
 /** The full page for a line (edit or delete is done there). */
@@ -206,6 +208,7 @@ private fun OpenPage(s: AppState, o: TOpen, onDismiss: () -> Unit) {
         // Shown by the app root; this only opens them.
         TOpen.Reading -> LaunchedEffect(Unit) { readingPage.value = true; onDismiss() }
         is TOpen.HabitP -> LaunchedEffect(Unit) { habitPage.value = o.id; onDismiss() }
+        is TOpen.TaskP -> LaunchedEffect(Unit) { taskPage.value = o.id; onDismiss() }
         TOpen.Cravings -> LaunchedEffect(Unit) { cravingsPage.value = true; onDismiss() }
     }
 }
@@ -222,6 +225,7 @@ private fun openFor(s: AppState, e: TEntry): TOpen? = when (e.kind) {
     TKind.READ -> TOpen.Reading
     TKind.CRAVING -> TOpen.Cravings
     TKind.HABIT -> TOpen.HabitP(e.ref)
+    TKind.TASK -> TOpen.TaskP(e.ref)
     else -> null
 }
 

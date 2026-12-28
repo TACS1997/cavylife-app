@@ -144,7 +144,7 @@ fun MeScreen(s: AppState, modifier: Modifier, reset: Int, startArea: Int? = null
 
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         if (uri != null) scope.launch {
-            val ok = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openOutputStream(uri)!!.use { writeBackup(App.store.state.value, it) } }.isSuccess }
+            val ok = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openOutputStream(uri)!!.use { writeBackup(App.store.state.value, it, noteDir(ctx)) } }.isSuccess }
             say(if (ok) R.string.backup_saved else R.string.backup_failed)
         }
     }
@@ -428,7 +428,7 @@ fun MeScreen(s: AppState, modifier: Modifier, reset: Int, startArea: Int? = null
                 TextButton({
                     confirmImport = null
                     scope.launch {
-                        val restored = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(uri)!!.use { readBackup(it) } }.getOrNull() }
+                        val restored = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(uri)!!.use { readBackup(it, noteDir(ctx)) } }.getOrNull() }
                         // Keep this phone's backup folder: the permission for it doesn't travel with the file.
                         if (restored == null) say(R.string.import_failed)
                         else { App.store.replace(restored.copy(settings = restored.settings.copy(backupTree = App.store.state.value.settings.backupTree))); say(R.string.import_done) }
@@ -592,6 +592,7 @@ private fun ResetArea(backup: () -> Unit) {
             TextButton({
                 if (ResetPart.PHOTOS in parts || ResetPart.EVERYTHING in parts) for (d in listOf("photos", "exercises", "own"))
                     java.io.File(ctx.filesDir, d).deleteRecursively()
+                if (ResetPart.EVERYTHING in parts) noteDir(ctx).deleteRecursively()
                 App.store.replace(resetParts(App.store.state.value, parts))
                 step = 0; typed = ""; parts = emptySet()
             }, enabled = typed == "RESET") { Text(stringResource(R.string.reset_button), color = MaterialTheme.colorScheme.error) }

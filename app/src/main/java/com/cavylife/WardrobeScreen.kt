@@ -264,7 +264,7 @@ fun CoinChip(n: Int, onClick: () -> Unit) = AssistChip(onClick, { Text("🥕 $n"
 @Composable
 fun Rewards(s: AppState) {
     val zone = ZoneId.systemDefault()
-    val ledger = remember(s.fasts, s.workouts, s.drinks, s.stepCounts, s.weights, s.settings.stepGoal, s.reads, s.settings.readGoal, s.habits) { coinLedger(s, zone) }
+    val ledger = remember(s.fasts, s.workouts, s.drinks, s.stepCounts, s.weights, s.settings.stepGoal, s.reads, s.settings.readGoal, s.habits, s.tasks.items) { coinLedger(s, zone) }
     val earnedCoins = ledger.sumOf { it.n }
     val st = remember(s.fasts, s.workouts, s.drinks, s.stepCounts, s.weights, s.settings, s.doseLogs) { stats(s, System.currentTimeMillis(), zone) }
     val freshBadges = newBadges(s, earnedBadges(st))
@@ -335,7 +335,7 @@ val coinHistoryOpen = mutableStateOf(false)
 @Composable
 fun coinReason(kind: String): String = when {
     kind.startsWith("buy:") -> ITEMS.firstOrNull { it.id == kind.removePrefix("buy:") }?.let { "🛍️ " + itemName(it) } ?: kind
-    else -> stringArrayResource(R.array.coin_reasons)[listOf("fast", "streak", "workout", "water", "steps", "weight", "couples", "team", "stairs", "games", "reading", "habit", "habits").indexOf(kind).coerceAtLeast(0)]
+    else -> stringArrayResource(R.array.coin_reasons)[listOf("fast", "streak", "workout", "water", "steps", "weight", "couples", "team", "stairs", "games", "reading", "habit", "habits", "task").indexOf(kind).coerceAtLeast(0)]
 }
 
 /** Every carrot earned and spent, newest first. */

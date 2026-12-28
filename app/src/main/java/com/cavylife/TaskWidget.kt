@@ -1,0 +1,186 @@
+package com.cavylife
+
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.text.SpannableString
+import android.text.style.StrikethroughSpan
+import android.view.View
+import android.widget.RemoteViews
+import android.widget.RemoteViewsService
+import androidx.activity.compose.setContent
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import java.time.LocalDate
+
+// ---- Tasks widget: one list, ticked right on the home screen. Each widget has its own list. ----
+
+private fun prefs(ctx: Context) = ctx.getSharedPreferences("taskwidget", Context.MODE_PRIVATE)
+/** The list of widget [id]; the first one if it was deleted. */
+private fun viewOf(ctx: Context, id: Int, st: TaskState): Long = prefs(ctx).getLong("w$id", 0).let { if (it < 0) it else st.target(it).id }
+
+class TaskWidget : AppWidgetProvider() {
+    override fun onUpdate(ctx: Context, m: AppWidgetManager, ids: IntArray) {
+        // Placed from the app's menu: the launcher does not ask for the list, it is the one that was open.
+        val p = prefs(ctx)
+        if (p.contains("next")) ids.firstOrNull { !p.contains("w$it") }?.let { p.edit().putLong("w$it", p.getLong("next", 0)).remove("next").apply() }
+        updateWidgets(ctx)
+    }
+    override fun onDeleted(ctx: Context, ids: IntArray) = prefs(ctx).edit().apply { for (i in ids) remove("w$i") }.apply()
+}
+
+fun canPinTasks(ctx: Context) = AppWidgetManager.getInstance(ctx)?.isRequestPinAppWidgetSupported == true
+fun pinTasks(ctx: Context, view: Long) {
+    prefs(ctx).edit().putLong("next", view).apply()
+    AppWidgetManager.getInstance(ctx).requestPinAppWidget(ComponentName(ctx, TaskWidget::class.java), null, null)
+}
+
+/** Opens the app on the tasks page; [id] > 0: on that task. */
+fun openTaskIntent(ctx: Context, id: Long): Intent = Intent(ctx, MainActivity::class.java).putExtra("task", id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+fun openTask(ctx: Context, id: Long): PendingIntent = PendingIntent.getActivity(ctx, taskNotifId(id), openTaskIntent(ctx, id), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
+private val later = android.os.Handler(android.os.Looper.getMainLooper())
+
+fun updateTaskWidgets(ctx: Context, m: AppWidgetManager) {
+    val ids = m.getAppWidgetIds(ComponentName(ctx, TaskWidget::class.java))
+    if (ids.isEmpty()) return
+    val st = App.store.state.value.tasks
+    val now = System.currentTimeMillis()
+    val today = LocalDate.now()
+    for (id in ids) {
+        val view = viewOf(ctx, id, st)
+        val v = RemoteViews(ctx.packageName, R.layout.widget_tasks)
+        val left = open(st, view, now, today).count { it.done == null }
+        v.setTextViewText(R.id.title, viewName(ctx, st, view) + " ▾")
+        v.setTextViewText(R.id.count, if (left > 0) "$left" else "")
+        v.setTextViewText(R.id.empty, ctx.getString(if (completed(st, view, now).isEmpty()) R.string.tk_none_short else R.string.tk_all_done))
+        // The address makes each widget's rows and buttons its own (Android compares it, not the extras).
+        fun of(c: Class<*>) = Intent(ctx, c).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id).setData(Uri.parse("cavylife://tasks/$id"))
+        fun open(c: Class<*>) = PendingIntent.getActivity(ctx, 0, of(c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        v.setRemoteAdapter(R.id.rows, of(TaskRowsService::class.java))
+        v.setEmptyView(R.id.rows, R.id.empty)
+        v.setOnClickPendingIntent(R.id.title, open(TaskWidgetPick::class.java))
+        v.setOnClickPendingIntent(R.id.add, open(TaskAddPopup::class.java))
+        v.setOnClickPendingIntent(R.id.empty, open(TaskAddPopup::class.java))
+        // Mutable: each row fills in which task and what to do. An activity, since a broadcast may not open the app on every phone.
+        v.setPendingIntentTemplate(R.id.rows, PendingIntent.getActivity(ctx, 0, of(TaskTap::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE))
+        m.updateAppWidget(id, v)
+    }
+    @Suppress("DEPRECATION") m.notifyAppWidgetViewDataChanged(ids, R.id.rows)
+    // What was just ticked leaves the list a moment later. If Android closes the app before that, the next redraw does it.
+    later.removeCallbacksAndMessages(null)
+    st.items.mapNotNull { it.done }.filter { it > now - TICK_MS }.minOrNull()?.let { later.postDelayed({ updateTaskWidgets(App.instance.localized(), m) }, it + TICK_MS - now + 100) }
+}
+
+class TaskRowsService : RemoteViewsService() {
+    override fun onGetViewFactory(i: Intent): RemoteViewsFactory = TaskRows(applicationContext, i.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0))
+}
+
+class TaskRows(private val app: Context, private val widget: Int) : RemoteViewsService.RemoteViewsFactory {
+    private var rows = emptyList<Task>()
+    override fun onCreate() {}
+    override fun onDestroy() {}
+    override fun onDataSetChanged() {
+        val st = App.store.state.value.tasks; val now = System.currentTimeMillis()
+        rows = open(st, viewOf(app, widget, st), now, LocalDate.now()).flatMap { t -> listOf(t) + st.subs(t.id).filter { it.done == null || t.done != null || it.done > now - TICK_MS } }
+    }
+    override fun getCount() = rows.size
+    override fun getItemId(i: Int) = rows.getOrNull(i)?.id ?: 0
+    override fun hasStableIds() = true
+    override fun getViewTypeCount() = 1
+    override fun getLoadingView(): RemoteViews? = null
+    override fun getViewAt(i: Int): RemoteViews {
+        val ctx = app.localized()
+        val v = RemoteViews(ctx.packageName, R.layout.widget_task_row)
+        val t = rows.getOrNull(i) ?: return v
+        val today = LocalDate.now()
+        val done = t.done != null
+        v.setViewVisibility(R.id.indent, if (t.parent != null) View.VISIBLE else View.GONE)
+        v.setImageViewResource(R.id.tick, if (done) R.drawable.ic_task_done else R.drawable.ic_task_open)
+        v.setContentDescription(R.id.tick, ctx.getString(if (done) R.string.tk_untick else R.string.tk_tick) + ": " + t.name)
+        v.setTextViewText(R.id.name, if (done) SpannableString(t.name).apply { setSpan(StrikethroughSpan(), 0, length, 0) } else t.name)
+        v.setTextColor(R.id.name, ctx.getColor(if (done) R.color.widget_sub else R.color.widget_text))
+        val line = listOf(dayText(ctx, t, today), t.note.lineSequence().first().trim()).filter { it.isNotEmpty() }.joinToString(" · ")
+        v.setTextViewText(R.id.line, line)
+        v.setTextColor(R.id.line, ctx.getColor(if (late(t, today)) R.color.widget_late else R.color.widget_sub))
+        v.setViewVisibility(R.id.line, if (line.isEmpty()) View.GONE else View.VISIBLE)
+        v.setViewVisibility(R.id.star, if (t.star) View.VISIBLE else View.GONE)
+        v.setOnClickFillInIntent(R.id.tick, Intent().putExtra("tick", t.id))
+        v.setOnClickFillInIntent(R.id.body, Intent().putExtra("open", t.id))
+        return v
+    }
+}
+
+/** A tap on a row of the widget: ticks the task without showing anything, or opens it in the app. */
+class TaskTap : android.app.Activity() {
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        intent.getLongExtra("tick", 0).takeIf { it > 0 }?.let { tickTask(it); buzz(); App.store.flush() }
+        intent.getLongExtra("open", 0).takeIf { it > 0 }?.let { startActivity(openTaskIntent(this, it)) }
+        finish()
+    }
+}
+
+/** "+" on the widget: a box over the home screen, for as many tasks as you like. */
+class TaskAddPopup : AppCompatActivity() {
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)
+        setContent {
+            val s by App.store.state.collectAsStateWithLifecycle()
+            CavyTheme(s.settings.dark, s.settings.palette, s.serious()) {
+                val view = viewOf(this@TaskAddPopup, id, s.tasks)
+                Box(Modifier.fillMaxSize().clickable(MutableInteractionSource(), null) { finish() }.safeDrawingPadding(), contentAlignment = Alignment.BottomCenter) {
+                    Card(Modifier.padding(12.dp).clickable(MutableInteractionSource(), null) {}, elevation = CardDefaults.cardElevation(8.dp)) {
+                        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp)) {
+                            Text(viewName(this@TaskAddPopup, s.tasks, view), style = MaterialTheme.typography.titleMedium)
+                            Spacer(Modifier.height(8.dp))
+                            TaskBox(s.tasks, view, focus = true)
+                            TextButton({ finish() }, Modifier.align(Alignment.End)) { Text(getString(R.string.done)) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Which list this widget shows: asked when it is placed, and when its title is tapped. */
+class TaskWidgetPick : AppCompatActivity() {
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)
+        if (id == 0) return finish()
+        val result = Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+        setResult(RESULT_CANCELED, result) // leaving without choosing: the launcher doesn't place it
+        setContent {
+            val s by App.store.state.collectAsStateWithLifecycle()
+            CavyTheme(s.settings.dark, s.settings.palette, s.serious()) {
+                AlertDialog({ finish() }, title = { Text(getString(R.string.tk_pick)) }, text = {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        ViewItems(s.tasks, if (prefs(this@TaskWidgetPick).contains("w$id")) viewOf(this@TaskWidgetPick, id, s.tasks) else null, System.currentTimeMillis(), LocalDate.now()) { v ->
+                            prefs(this@TaskWidgetPick).edit().putLong("w$id", v).commit()
+                            setResult(RESULT_OK, result); updateWidgets(applicationContext); finish()
+                        }
+                    }
+                }, confirmButton = { TextButton({ finish() }) { Text(getString(R.string.cancel)) } })
+            }
+        }
+    }
+}

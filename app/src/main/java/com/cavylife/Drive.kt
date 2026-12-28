@@ -133,9 +133,10 @@ object DriveSync {
         val files = list(tk)
         val bytes = ByteArrayOutputStream().also { writeBackup(App.store.state.value, it) }.toByteArray()
         files[DATA]?.let { update(tk, it, bytes) } ?: create(tk, DATA, bytes)
-        val local = photoDir(ctx).listFiles().orEmpty().filter { it.isFile }.associateBy { "photo-" + it.name }
+        val local = photoDir(ctx).listFiles().orEmpty().filter { it.isFile }.associateBy { "photo-" + it.name } +
+            App.store.state.value.notes.items.flatMap { it.photos }.map { File(noteDir(ctx), it) }.filter { it.isFile }.associateBy { "note-" + it.name }
         for ((name, f) in local) if (name !in files) create(tk, name, f.readBytes())
-        for ((name, id) in files) if (name.startsWith("photo-") && name !in local) delete(tk, id)
+        for ((name, id) in files) if ((name.startsWith("photo-") || name.startsWith("note-")) && name !in local) delete(tk, id)
         prefs(ctx).edit().putLong("last", System.currentTimeMillis()).putBoolean("signin", false).apply()
         true
     }
@@ -149,6 +150,9 @@ object DriveSync {
         val dir = photoDir(ctx)
         for ((name, fid) in files) if (name.startsWith("photo-")) {
             val f = File(dir, name.removePrefix("photo-"))
+            if (!f.exists()) f.writeBytes(download(tk, fid))
+        } else if (name.startsWith("note-")) {
+            val f = File(noteDir(ctx), name.removePrefix("note-"))
             if (!f.exists()) f.writeBytes(download(tk, fid))
         }
         s
