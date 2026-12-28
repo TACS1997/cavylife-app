@@ -28,7 +28,7 @@ A fasting, food, exercise and habits log for Android, kept company by a guinea p
 
 > **CavyLife is a work in progress.** I'm still working on it, so some things may change or not work yet. If you have a suggestion, an idea or a problem to report, [open an issue on GitHub](https://github.com/TACS1997/cavylife-app/issues). English and Portuguese are both fine.
 
-**[Download the latest version](https://github.com/TACS1997/cavylife-app/releases/latest)** · [Privacy](PRIVACY.md) · [Report a problem](https://github.com/TACS1997/cavylife-app/issues) · [Buy me a coffee](https://buymeacoffee.com/tacs1997)
+**[Download the latest version](https://github.com/TACS1997/cavylife-app/releases/latest)** · [Tutorial](TUTORIAL.md) · [Privacy](PRIVACY.md) · [Report a problem](https://github.com/TACS1997/cavylife-app/issues) · [Buy me a coffee](https://buymeacoffee.com/tacs1997)
 
 > **CavyLife is not a medical device and gives no medical advice.** Its numbers are estimates. Talk to a doctor before fasting if you have diabetes, take blood-pressure or heart medication, are pregnant or breastfeeding, are under 18, are underweight or have had an eating disorder. Stop the fast if you feel unwell.
 
@@ -80,7 +80,7 @@ Um registo de jejum, alimentação, exercício e hábitos para Android, na compa
 
 > **O CavyLife ainda está em desenvolvimento.** Continuo a trabalhar nele, por isso algumas coisas podem mudar ou ainda não funcionar. Sugestões, ideias e problemas são bem-vindos: [abre um tema no GitHub](https://github.com/TACS1997/cavylife-app/issues), em português ou em inglês.
 
-**[Transferir a última versão](https://github.com/TACS1997/cavylife-app/releases/latest)** · [Privacidade](PRIVACY.md#português) · [Comunicar um problema](https://github.com/TACS1997/cavylife-app/issues) · [Pagar-me um café](https://buymeacoffee.com/tacs1997)
+**[Transferir a última versão](https://github.com/TACS1997/cavylife-app/releases/latest)** · [Tutorial](TUTORIAL.md#português) · [Privacidade](PRIVACY.md#português) · [Comunicar um problema](https://github.com/TACS1997/cavylife-app/issues) · [Pagar-me um café](https://buymeacoffee.com/tacs1997)
 
 > **O CavyLife não é um dispositivo médico nem dá conselhos médicos.** Os números são estimativas. Fala com um médico antes de fazer jejum se tens diabetes, tomas medicação para a tensão ou o coração, estás grávida ou a amamentar, tens menos de 18 anos, estás abaixo do peso ou já tiveste um distúrbio alimentar. Para o jejum se te sentires mal.
 
