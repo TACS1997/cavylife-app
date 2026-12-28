@@ -205,6 +205,7 @@ class ShotTest {
     @Test @Config(qualifiers = "+night") fun notesPicked() = shot("notes_picked", screen = true, edit = written) { NotesPage(it, pickedAtStart = setOf(1, 4)) }
     @Test fun notesEmpty() = shot("notes_empty", screen = true) { NotesPage(it) }
     @Test fun noteOne() = shot("note_one", screen = true, edit = written) { NotePage(it, it.notes.items[0]) }
+    @Test fun noteColour() = shot("note_colour", screen = true, edit = written) { NotePage(it, it.notes.items[1].copy(colour = 0xFF3A7F6B.toInt())) }
     @Test fun noteText() = shot("note_text", screen = true, edit = written) { NotePage(it, it.notes.items[1]) }
     @Test fun notesWidget() { App.store.update { written(it) }
         shot("notes_widget") { androidx.compose.ui.viewinterop.AndroidView({ c -> android.widget.LinearLayout(c).apply { orientation = android.widget.LinearLayout.VERTICAL; setBackgroundColor(c.getColor(R.color.widget_bg))

@@ -58,6 +58,12 @@ class NotesTest {
         assertTrue(noteToTasks(TaskState(), Note(1), 1000).items.isEmpty())
     }
 
+    @Test fun anyColourIsKept() {
+        val own = 0xFF3A5F0B.toInt(); val s = NoteState(listOf(Note(1, "a", colour = own)))
+        assertEquals(s, parseNotes(JSONObject(s.json().toString()))); assertEquals(own, noteHue(own))
+        assertEquals(null, noteHue(0)); assertEquals(NOTE_HUES[3].toInt(), noteHue(3))
+    }
+
     @Test fun json() { assertEquals(st, parseNotes(JSONObject(st.json().toString()))); assertEquals(NoteState(), parseNotes(null)) }
 
     @Test fun backupCarriesTheNotePhotos() {

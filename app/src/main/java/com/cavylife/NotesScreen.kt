@@ -38,7 +38,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.lerp
@@ -122,7 +124,38 @@ private fun openNote(ctx: Context, n: Note, title: String) {
 val NOTE_HUES = longArrayOf(0, 0xFFE57373, 0xFFFFB04A, 0xFFF2D34B, 0xFF7DBB74, 0xFF4DB6AC, 0xFF64A8E8, 0xFFA98BE0, 0xFFE88AB0)
 /** The colour of a note on [on]: a soft tint, so the text reads in light and dark. */
 @Composable
-private fun noteTint(i: Int, on: Color) = if (i !in 1..NOTE_COLOURS) on else lerp(on, Color(NOTE_HUES[i]), 0.3f)
+private fun noteTint(i: Int, on: Color) = noteHue(i)?.let { lerp(on, Color(it), 0.3f) } ?: on
+/** The full colour of a note's [Note.colour], or null for none. */
+fun noteHue(c: Int): Int? = if (c < 0) c else if (c in 1..NOTE_COLOURS) NOTE_HUES[c].toInt() else null
+private val RAINBOW = (0..6).map { Color.hsv(it * 60f % 360f, 0.65f, 0.95f) }
+
+/** Any colour: which one, how strong and how bright, with the note's own look above. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ColourDialog(start: Int, onDismiss: () -> Unit, onOk: (Int) -> Unit) {
+    val hsv = remember { FloatArray(3).also { android.graphics.Color.colorToHSV(start, it) } }
+    var h by remember { mutableFloatStateOf(hsv[0]) }; var s by remember { mutableFloatStateOf(hsv[1]) }; var v by remember { mutableFloatStateOf(hsv[2]) }
+    val c = Color.hsv(h.coerceIn(0f, 360f), s, v)
+    AlertDialog(onDismiss, title = { Text(stringResource(R.string.no_own_colour)) }, confirmButton = { TextButton({ onOk(c.toArgb()) }) { Text(stringResource(R.string.ok)) } },
+        dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } }, text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(noteTint(c.toArgb(), MaterialTheme.colorScheme.background)).padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(28.dp).clip(CircleShape).background(c).border(1.dp, MaterialTheme.colorScheme.outline, CircleShape))
+                    Text(stringResource(R.string.no_note), Modifier.padding(start = 12.dp), color = MaterialTheme.colorScheme.onSurface)
+                }
+                Spacer(Modifier.height(12.dp))
+                @Composable fun bar(name: Int, x: Float, max: Float, track: List<Color>, set: (Float) -> Unit) {
+                    val label = stringResource(name)
+                    Text(label, style = MaterialTheme.typography.labelLarge)
+                    Slider(x, set, Modifier.semantics { contentDescription = label }, valueRange = 0f..max,
+                        track = { Box(Modifier.fillMaxWidth().height(14.dp).clip(CircleShape).background(Brush.horizontalGradient(track))) })
+                }
+                bar(R.string.no_hue, h, 360f, RAINBOW) { h = it }
+                bar(R.string.no_strength, s, 1f, listOf(Color.hsv(h.coerceIn(0f, 360f), 0f, v), Color.hsv(h.coerceIn(0f, 360f), 1f, v))) { s = it }
+                bar(R.string.no_bright, v, 1f, listOf(Color.Black, Color.hsv(h.coerceIn(0f, 360f), s, 1f))) { v = it }
+            }
+        })
+}
 
 @Composable
 private fun NotePhoto(name: String, modifier: Modifier, sample: Int, scale: ContentScale = ContentScale.Crop) {
@@ -346,6 +379,8 @@ fun NotePage(s: AppState, n: Note) {
     val shot = remember { File(ctx.cacheDir, "camera/note.jpg").apply { parentFile?.mkdirs() } }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> picking = false; if (ok) addPhoto(Uri.fromFile(shot)).invokeOnCompletion { shot.delete() } }
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { l -> picking = false; scope.launch { for (u in l) addPhoto(u).join() } }
+    var mixing by remember { mutableStateOf(false) }
+    if (mixing) ColourDialog(noteHue(n.colour) ?: NOTE_HUES[6].toInt(), { mixing = false }) { c -> updNote(n.id) { it.copy(colour = c) }; mixing = false }
     FullPage(stringResource(R.string.no_note), onClose = close, secure = n.lock, tint = if (n.colour == 0) null else noteTint(n.colour, cs.background), action = {
         IconButton({ updNote(n.id) { it.copy(pin = !it.pin, archived = false) } }) { Icon(if (n.pin) Icons.Rounded.PushPin else Icons.Outlined.PushPin, stringResource(if (n.pin) R.string.no_unpin else R.string.no_pin), tint = if (n.pin) cs.primary else cs.onSurfaceVariant) }
         IconButton({ save(); send(ctx, noteText(now())) }) { Icon(Icons.Rounded.Share, stringResource(R.string.share)) }
@@ -366,10 +401,16 @@ fun NotePage(s: AppState, n: Note) {
             }
         }
     }, bottom = {
-        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalArrangement = Arrangement.Center) {
-            val names = stringArrayResource(R.array.no_colours)
-            for (i in 0..NOTE_COLOURS) Box(Modifier.size(40.dp).clip(CircleShape).clickable { updNote(n.id) { it.copy(colour = i) } }.semantics { contentDescription = names[i]; selected = n.colour == i }, Alignment.Center) {
-                Box(Modifier.size(28.dp).clip(CircleShape).background(if (i == 0) cs.surfaceContainerHighest else Color(NOTE_HUES[i])).border(if (n.colour == i) 3.dp else 1.dp, if (n.colour == i) cs.onSurface else cs.outline, CircleShape))
+        // Always one line: the circles share the width. The last one is any other colour.
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
+            val names = stringArrayResource(R.array.no_colours) + stringResource(R.string.no_own_colour)
+            for (i in 0..NOTE_COLOURS + 1) {
+                val own = i > NOTE_COLOURS
+                val on = if (own) n.colour < 0 else n.colour == i
+                val fill = if (i == 0) SolidColor(cs.surfaceContainerHighest) else if (!own) SolidColor(Color(NOTE_HUES[i])) else if (on) SolidColor(Color(n.colour)) else Brush.sweepGradient(RAINBOW)
+                Box(Modifier.weight(1f).height(48.dp).clip(CircleShape).clickable { if (own) mixing = true else updNote(n.id) { it.copy(colour = i) } }.semantics { contentDescription = names[i]; selected = on }, Alignment.Center) {
+                    Box(Modifier.size(28.dp).clip(CircleShape).background(fill).border(if (on) 3.dp else 1.dp, if (on) cs.onSurface else cs.outline, CircleShape))
+                }
             }
         }
     }) {

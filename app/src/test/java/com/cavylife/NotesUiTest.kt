@@ -34,6 +34,16 @@ class NotesUiTest {
         rule.onAllNodesWithContentDescription(ctx(R.string.back)).onLast().performClick(); rule.waitForIdle(); assertEquals(4, items.size)
     }
 
+    @Test fun coloursInOneLineAndAnyOther() {
+        rule.onNodeWithText("One").performClick(); rule.waitForIdle()
+        val names = App.instance.resources.getStringArray(R.array.no_colours).toList() + ctx(R.string.no_own_colour)
+        assertEquals(1, names.map { rule.onNodeWithContentDescription(it).getUnclippedBoundsInRoot().top }.distinct().size)
+        rule.onNodeWithContentDescription(names.last()).performClick(); rule.waitForIdle()
+        rule.onNodeWithText(ctx(R.string.ok)).performClick(); rule.waitForIdle()
+        assertTrue(items.first { it.title == "One" }.colour < 0)
+        rule.onNodeWithContentDescription(names[1]).performClick(); assertEquals(1, items.first { it.title == "One" }.colour)
+    }
+
     @Test fun lockedShowsOnlyItsTitle() { rule.onNodeWithText("Safe", substring = true).assertExists(); rule.onNodeWithText("hidden words").assertDoesNotExist() }
 
     @Test fun holdPickBinAndUndo() {

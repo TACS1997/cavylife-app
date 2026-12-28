@@ -63,7 +63,7 @@ class NoteRows(private val app: Context) : RemoteViewsService.RemoteViewsFactory
         val ctx = app.localized()
         val v = RemoteViews(ctx.packageName, R.layout.widget_note_row)
         val n = rows.getOrNull(i) ?: return v
-        v.setInt(R.id.bar, "setBackgroundColor", if (n.colour in 1..NOTE_COLOURS) NOTE_HUES[n.colour].toInt() else ctx.getColor(R.color.carrot))
+        v.setInt(R.id.bar, "setBackgroundColor", noteHue(n.colour) ?: ctx.getColor(R.color.carrot))
         val title = if (n.lock) "🔒 " + n.title.ifBlank { ctx.getString(R.string.no_locked) } else n.title.ifBlank { if (n.empty() || n.body().isEmpty()) ctx.getString(R.string.no_photo) else "" }
         val body = if (n.lock) "" else n.body()
         v.setTextViewText(R.id.name, title); v.setViewVisibility(R.id.name, if (title.isEmpty()) View.GONE else View.VISIBLE)

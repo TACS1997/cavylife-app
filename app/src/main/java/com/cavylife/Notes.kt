@@ -8,7 +8,7 @@ import org.json.JSONObject
 data class NoteLine(val text: String, val done: Boolean = false)
 
 /**
- * [lines]: a list to tick instead of [text]. [colour] 0 = none, else 1..[NOTE_COLOURS]. [photos]: file names in files/notes. [lock]: asks for the
+ * [lines]: a list to tick instead of [text]. [colour] 0 = none, 1..[NOTE_COLOURS], or any other colour as ARGB (always below 0). [photos]: file names in files/notes. [lock]: asks for the
  * fingerprint or PIN; only its title shows outside. [gone]: in the bin since then. [at]: last changed.
  */
 data class Note(val id: Long, val title: String = "", val text: String = "", val lines: List<NoteLine>? = null, val colour: Int = 0, val pin: Boolean = false, val labels: Set<String> = emptySet(),
@@ -80,7 +80,7 @@ fun NoteState.json(): JSONObject = JSONObject().put("labels", JSONArray(labels))
     JSONObject().put("id", n.id).put("at", n.at).apply {
         if (n.title.isNotEmpty()) put("n", n.title); if (n.text.isNotEmpty()) put("t", n.text)
         n.lines?.let { l -> put("l", JSONArray(l.map { JSONArray(listOf(it.text, it.done)) })) }
-        if (n.colour > 0) put("c", n.colour); if (n.pin) put("p", true); if (n.labels.isNotEmpty()) put("tags", JSONArray(n.labels.toList())); if (n.photos.isNotEmpty()) put("ph", JSONArray(n.photos))
+        if (n.colour != 0) put("c", n.colour); if (n.pin) put("p", true); if (n.labels.isNotEmpty()) put("tags", JSONArray(n.labels.toList())); if (n.photos.isNotEmpty()) put("ph", JSONArray(n.photos))
         if (n.lock) put("k", true); if (n.archived) put("a", true); n.gone?.let { put("x", it) } } }))
 
 fun parseNotes(o: JSONObject?): NoteState {
