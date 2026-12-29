@@ -332,7 +332,7 @@ object LiveNotification {
         val colour = stageColor(st).toInt()
         val n = NotificationCompat.Builder(ctx, CH_LIVE)
             .setSmallIcon(ringIcon(ctx, s, done))
-            .setLargeIcon(ringPicture(s, now, done, colour))
+            .setLargeIcon(ringPicture(ctx, s, done, colour))
             .setColor(stageColor(st).toInt()) // the stage's colour
             .setContentTitle("${stageEmoji(st)} ${ctx.resources.getStringArray(R.array.stage_names)[st.ordinal]}".calmIf(s))
             .setContentText(ctx.getString(R.string.live_text, fmtGoal(f.goalMin), fmtClock(f.start + f.goalMin * 60_000L, ZoneId.systemDefault())))
@@ -359,7 +359,7 @@ object LiveNotification {
         val left = if (waiting) 1f else ((wEnd!! - now).toFloat() / (windowTargetMin(s.goalMin) * 60_000L)).coerceIn(0f, 1f)
         val n = NotificationCompat.Builder(ctx, CH_LIVE)
             .setSmallIcon(ringIcon(ctx, s, left))
-            .setLargeIcon(ringPicture(s, now, left, EAT_COLOUR))
+            .setLargeIcon(ringPicture(ctx, s, left, EAT_COLOUR))
             .setColor(EAT_COLOUR)
             .setContentTitle(("🥗 " + ctx.getString(R.string.eat_live_title)).calmIf(s))
             .apply {
@@ -400,12 +400,17 @@ object LiveNotification {
         return androidx.core.graphics.drawable.IconCompat.createWithBitmap(bmp)
     }
 
-    /** The colour picture: the cavy inside the same ring as the Home screen. */
-    private fun ringPicture(s: AppState, now: Long, done: Float, colour: Int): android.graphics.Bitmap {
+    /** The colour picture: the app's icon inside the same ring as the Home screen (only the ring in serious mode). */
+    internal fun ringPicture(ctx: Context, s: AppState, done: Float, colour: Int): android.graphics.Bitmap {
         val px = 192
         val bmp = android.graphics.Bitmap.createBitmap(px, px, android.graphics.Bitmap.Config.ARGB_8888)
         val c = android.graphics.Canvas(bmp)
-        if (!s.serious()) c.drawBitmap(cavyBitmap(cavyLook(s, now, ZoneId.systemDefault()), 150), 21f, 18f, null)
+        if (!s.serious()) {
+            c.save()
+            c.clipPath(android.graphics.Path().apply { addCircle(px / 2f, px / 2f, 72f, android.graphics.Path.Direction.CW) })
+            for (d in listOf(R.drawable.ic_bg, R.drawable.ic_fg)) ContextCompat.getDrawable(ctx, d)?.apply { setBounds(-19, -23, px + 19, px + 15); draw(c) }
+            c.restore()
+        }
         val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.STROKE; strokeWidth = 14f; strokeCap = android.graphics.Paint.Cap.ROUND }
         val r = android.graphics.RectF(9f, 9f, px - 9f, px - 9f)
         p.color = 0x33888888; c.drawOval(r, p)

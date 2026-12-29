@@ -1,5 +1,6 @@
 package com.cavylife
 
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -300,6 +301,8 @@ class ShotTest {
     @Test fun runSummary() = shot("run_summary", scroll = false) { WorkoutSummary(it.copy(workouts = it.workouts + Workout(99, now - 1_800_000, now, Activity.RUN, km = 5.2)), 99) {} }
     @Test fun pcDialog() = shot("pc_dialog", screen = true) { PcDialog {} }
     @Test fun joinRunning() = shot("join", scroll = false) { s -> TrainTogetherDialog(s.copy(workouts = s.workouts + Workout(99, now, null, Activity.WEIGHTS)), null, joining = true) {} }
+    @Test fun statIcons() = shot("stat") { androidx.compose.foundation.layout.Row { for (d in listOf(150, 48, 24)) androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(R.drawable.ic_stat), null, Modifier.size(d.dp), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(androidx.compose.ui.graphics.Color.Black))
+        androidx.compose.foundation.Image(LiveNotification.ringPicture(androidx.compose.ui.platform.LocalContext.current, it, .6f, 0xFF3E7D4F.toInt()).asImageBitmap(), null, Modifier.size(96.dp)) } }
     @Test fun appIcon() = shot("icon") { androidx.compose.foundation.layout.Box(Modifier.size(300.dp)) { for (r in listOf(R.drawable.ic_bg, R.drawable.ic_fg)) androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(r), null, Modifier.size(300.dp)) } }
     @Test fun seriousHabits() = shot("serious_habits", scroll = false, serious = true) { HabitsScreen(it, Modifier) }
     @Test fun seriousMe() = shot("serious_me", scroll = false, serious = true) { MeScreen(it, Modifier, 0) {} }
