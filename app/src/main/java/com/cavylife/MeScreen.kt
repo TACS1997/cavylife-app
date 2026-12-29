@@ -356,7 +356,7 @@ fun MeScreen(s: AppState, modifier: Modifier, reset: Int, startArea: Int? = null
                 HealthConnectSettings(s)
             }
 
-            Area(R.string.me_backup, Icons.Rounded.Backup, stringResource(if (st.backupTree != null) R.string.backup_weekly_on else R.string.backup_manual), open, { area = it }) {
+            Area(R.string.me_backup, Icons.Rounded.Backup, stringResource(if (st.backupTree != null) R.string.backup_daily_on else R.string.backup_manual), open, { area = it }) {
                 Text(stringResource(R.string.backup_note), style = MaterialTheme.typography.bodySmall)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilledTonalButton({ export.launch("CavyLife-backup-${LocalDate.now()}.zip") }) { Text(stringResource(R.string.backup_export)) }

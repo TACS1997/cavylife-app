@@ -53,15 +53,16 @@ fun readBackup(input: InputStream, photos: java.io.File? = null): AppState {
 
 private val BACKUP_NAME = Regex("""CavyLife-backup-\d{4}-\d{2}-\d{2}( \(\d+\))?\.zip""")
 
-/** Weekly backups beyond the newest [keep] (names sort by date). */
-fun filesToDelete(names: List<String>, keep: Int = 4): List<String> =
+/** Daily backups beyond the newest [keep] (names sort by date). */
+fun filesToDelete(names: List<String>, keep: Int = 14): List<String> =
     names.filter { BACKUP_NAME.matches(it) }.sorted().dropLast(keep)
 
 object Backups {
     fun schedule(ctx: Context, runNow: Boolean = false) {
         val wm = WorkManager.getInstance(ctx)
-        wm.enqueueUniquePeriodicWork("weekly-backup", ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<BackupWorker>(7, TimeUnit.DAYS).build())
+        // Daily since 1.103; the name stays so UPDATE turns the weekly job of older versions into this one.
+        wm.enqueueUniquePeriodicWork("weekly-backup", ExistingPeriodicWorkPolicy.UPDATE,
+            PeriodicWorkRequestBuilder<BackupWorker>(1, TimeUnit.DAYS).build())
         if (runNow) wm.enqueue(OneTimeWorkRequestBuilder<BackupWorker>().build())
     }
 

@@ -18,8 +18,8 @@ android {
         applicationId = "com.cavylife"
         minSdk = 30 // Android 11
         targetSdk = 36
-        versionCode = 140
-        versionName = "1.102"
+        versionCode = 141
+        versionName = "1.103"
         buildConfigField("String", "FEEDBACK_TOKEN", "\"${keystoreProps.getProperty("feedbackToken", "")}\"")
     }
 
@@ -62,7 +62,7 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.appcompat:appcompat:1.7.1") // in-app language on Android 11-12
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
-    implementation("androidx.work:work-runtime-ktx:2.12.0") // weekly backup
+    implementation("androidx.work:work-runtime-ktx:2.12.0") // daily backup
     implementation("com.google.android.gms:play-services-auth:21.3.0") // Google Drive auto-sync: sign-in for the hidden app folder
     implementation("com.google.android.gms:play-services-nearby:19.3.0") // two phones: Nearby Connections, no internet
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0") // two phones: read the pairing QR (no camera permission)

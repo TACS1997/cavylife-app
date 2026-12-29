@@ -25,8 +25,8 @@ class BackupTest {
     @Test(expected = IllegalArgumentException::class) fun emptyStateRejected() { readBackup(ByteArrayInputStream(zip("data.json", "{}"))) }
     @Test(expected = IllegalArgumentException::class) fun noProfileRejected() { readBackup(ByteArrayInputStream(zip("data.json", "{\"version\":1}"))) }
 
-    @Test fun keepsNewestFour() {
-        val names = (1..6).map { "CavyLife-backup-2026-11-0$it.zip" } + "unrelated.txt"
-        assertEquals(listOf("CavyLife-backup-2026-11-01.zip", "CavyLife-backup-2026-11-02.zip"), filesToDelete(names.shuffled()))
+    @Test fun keepsNewestFourteen() {
+        val names = (10..25).map { "CavyLife-backup-2026-11-$it.zip" } + "unrelated.txt"
+        assertEquals(listOf("CavyLife-backup-2026-11-10.zip", "CavyLife-backup-2026-11-11.zip"), filesToDelete(names.shuffled()))
     }
 }

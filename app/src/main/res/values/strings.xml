@@ -141,13 +141,13 @@
     <string name="backup_note">Everything stays on your phone. Save a backup to keep your history if you change or reset your phone.</string>
     <string name="backup_export">Save backup</string>
     <string name="backup_import">Restore backup</string>
-    <string name="backup_choose_folder">Weekly backup: choose folder</string>
-    <string name="backup_change_folder">Weekly backup: change folder</string>
+    <string name="backup_choose_folder">Daily backup: choose folder</string>
+    <string name="backup_change_folder">Daily backup: change folder</string>
     <string name="backup_never">No backup yet</string>
-    <string name="backup_last">Last weekly backup: %1$s</string>
+    <string name="backup_last">Last daily backup: %1$s</string>
     <string name="backup_saved">Backup saved</string>
     <string name="backup_failed">Could not save the backup</string>
-    <string name="backup_folder_set">Weekly backups will go to that folder</string>
+    <string name="backup_folder_set">A backup will go to that folder every day (the last 14 are kept)</string>
     <string name="import_confirm">This replaces all data on this phone with the backup. Continue?</string>
     <string name="import_replace">Replace</string>
     <string name="import_done">Backup restored</string>
@@ -189,7 +189,7 @@
     <string name="grp_fasting">Fasting</string>
     <string name="grp_app">App</string>
     <string name="notif_count">%1$d on</string>
-    <string name="backup_weekly_on">Weekly on</string>
+    <string name="backup_daily_on">Daily on</string>
     <string name="backup_manual">Manual</string>
     <string name="palette">Colours</string>
     <string name="dark_mode">Light or dark</string>
@@ -2388,6 +2388,7 @@ So look at the weekly totals and the trend, not single days. For the most even n
     <string-array name="hb_breath_steps"><item>Breathe in</item><item>Hold</item><item>Breathe out</item><item>Hold</item></string-array>
     <string-array name="hb_ideas"><item>\#Health</item><item>💧|Glass of water on waking|0|</item><item>🥦|Vegetables at lunch and dinner|0|</item><item>🍎|Eat fruit|2|pieces</item><item>🦷|Brush teeth|2|times</item><item>🧵|Floss|0|</item><item>☀️|Put on sunscreen|0|</item><item>🛏️|Go to bed early|0|</item><item>🌤️|Morning sunlight|10|min</item><item>🍽️|Eat slowly|0|</item><item>\#Movement</item><item>🚶|Walk|20|min</item><item>🤸|Stretch|10|min</item><item>💪|Push-ups|20|times</item><item>🪜|Take the stairs|0|</item><item>🧍|Stand up every hour|0|</item><item>🚲|Ride a bike|0|</item><item>\#Mind</item><item>🧘|Meditate|0|</item><item>🌬️|Breathe calmly|0|</item><item>📖|Read|20|min</item><item>✍️|Write in a journal|0|</item><item>🌼|Three good things|0|</item><item>🌳|Be outdoors|30|min</item><item>🎵|Listen to music, only that|0|</item><item>\#Home</item><item>🛌|Make the bed|0|</item><item>🧹|Tidy up|10|min</item><item>🍲|Cook at home|0|</item><item>🥪|Prepare tomorrow\'s lunch|0|</item><item>🌱|Water the plants|0|</item><item>🗑️|Take out rubbish and recycling|0|</item><item>\#People</item><item>📞|Call family or a friend|0|</item><item>🤗|Give a hug|0|</item><item>💌|Say thank you to someone|0|</item><item>🐾|Play with your pet|0|</item><item>\#Learn and work</item><item>🗣️|Practise a language|15|min</item><item>🎸|Play an instrument|0|</item><item>🧠|Learn something new|0|</item><item>📝|Plan the day|0|</item><item>📥|Clear your inbox|0|</item><item>\#Money and screen</item><item>💶|Write down expenses|0|</item><item>🐷|Put money aside|0|</item><item>📵|Phone-free evening|0|</item><item>📱|No phone at the table|0|</item></string-array>
     <string-array name="calm_names"><item>Slate</item><item>Navy</item><item>Forest green</item><item>Burgundy</item><item>Sand</item><item>Black and white</item></string-array>
+    <string-array name="rn_1_103"><item>The automatic backup to a folder is now made every day, and the last 14 are kept (Me → Backup)</item></string-array>
     <string-array name="rn_1_102"><item>Tasks: opening one brings up the keyboard, so you can go on writing</item><item>Tasks: \"Last changed\" shows the tasks of every list, the latest edited first, in the app and on the widget</item><item>After ticking, adding or opening a task on the widget, the app opens on that same list</item><item>Opening the app from a Tasks or Notes widget and going back now lands on Habits</item><item>The button inside a task now says \"Complete task\"</item><item>Tasks and notes: with the keyboard open, the buttons at the bottom stay in sight</item></string-array>
     <string-array name="rn_1_101"><item>Notes: camera, gallery and labels are now at the bottom of the page, above the colours</item></string-array>
     <string-array name="rn_1_100"><item>Notes: the colours now fit on one line, and the last circle lets you choose any other colour</item></string-array>

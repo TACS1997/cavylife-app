@@ -36,7 +36,13 @@ Everything here is in **Me**.
 - **Health Connect** brings in steps, sleep, heart rate, weight and workouts, if you allow it.
 
 ## Don't lose your data
-Your data is only on your phone. In **Me → Backup**, tap **Save backup**, or turn on saving to your own Google Drive. On a new phone, use **Restore backup** in the same place.
+Your data is only on your phone. In **Me → Backup** you can:
+
+- tap **Daily backup: choose folder**, and the app saves a copy there every day. The last 14 are kept
+- turn on saving to your own Google Drive
+- tap **Save backup** to make one now
+
+A folder on the phone is lost with the phone, so copy it somewhere else now and then, or use Google Drive too. On a new phone, use **Restore backup** in the same place.
 
 Something not working? [Report it here](https://github.com/TACS1997/cavylife-app/issues).
 
@@ -78,6 +84,12 @@ Está tudo em **Eu**.
 - **Health Connect** traz passos, sono, batimentos, peso e treinos, se deixares.
 
 ## Não percas os teus dados
-Os dados estão só no telemóvel. Em **Eu → Cópia de segurança**, toca em **Guardar cópia** ou liga a cópia no teu Google Drive. Num telemóvel novo, usa **Restaurar cópia** no mesmo sítio.
+Os dados estão só no telemóvel. Em **Eu → Cópia de segurança** podes:
+
+- tocar em **Cópia diária: escolher pasta**, e a app guarda lá uma cópia todos os dias. Ficam as últimas 14
+- ligar a cópia no teu Google Drive
+- tocar em **Guardar cópia** para fazer uma agora
+
+Uma pasta no telemóvel perde-se com o telemóvel, por isso copia-a para outro sítio de vez em quando ou usa também o Google Drive. Num telemóvel novo, usa **Restaurar cópia** no mesmo sítio.
 
 Alguma coisa não funciona? [Comunica aqui](https://github.com/TACS1997/cavylife-app/issues).

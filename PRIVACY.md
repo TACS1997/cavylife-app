@@ -19,6 +19,7 @@ Every website the app contacts sees your IP address, like any site you visit.
 - **Food search:** when you type a food, the words are sent to Open Food Facts to find products.
 - **Barcodes:** the number you scan is sent to Open Food Facts to find the product.
 - **Prices:** once a week at most, the app downloads a public list of shop prices from Open Food Facts (Open Prices).
+- **Daily backup** (off until you choose a folder): a copy of your data and note pictures goes to that folder every day. If the folder belongs to a cloud app, that app gets the copy.
 - **Google Drive backup** (off until you turn it on): a copy of your data and photos goes to a hidden folder in **your own** Drive. CavyLife can only see that folder.
 
 ## Google Play services
@@ -36,7 +37,7 @@ The barcode scanner, reading a scale screenshot and training on two phones run t
 The feedback button opens this project's GitHub page. What you write there is public, under GitHub's rules. The app sends nothing by itself.
 
 ## Deleting your data
-Uninstalling the app deletes what is on the phone. To delete the Drive backup, go to Google Drive → Settings → Manage apps → CavyLife → Delete hidden app data.
+Uninstalling the app deletes what is on the phone, except the backups in the folder you chose: delete those yourself. To delete the Drive backup, go to Google Drive → Settings → Manage apps → CavyLife → Delete hidden app data.
 
 ## Contact
 Open an issue at https://github.com/TACS1997/cavylife-app/issues (public).
@@ -58,6 +59,7 @@ O CavyLife não tem contas, anúncios, estatísticas nem servidores próprios. O
 - **Procurar alimentos:** as palavras que escreves são enviadas ao Open Food Facts para encontrar produtos.
 - **Códigos de barras:** o número lido é enviado ao Open Food Facts para encontrar o produto.
 - **Preços:** no máximo uma vez por semana, a app transfere uma lista pública de preços do Open Food Facts (Open Prices).
+- **Cópia diária** (desligada até escolheres uma pasta): vai todos os dias para essa pasta uma cópia dos dados e das imagens das notas. Se a pasta for de uma app de nuvem, essa app recebe a cópia.
 - **Cópia no Google Drive** (desligada até a ligares): uma cópia dos dados e das fotografias vai para uma pasta escondida no **teu próprio** Drive. O CavyLife só vê essa pasta.
 
 O leitor de códigos, a leitura da imagem da balança e o treino com dois telemóveis usam os serviços Google Play. A Google pode recolher dados técnicos sobre o seu uso, como diz a sua [política de privacidade](https://policies.google.com/privacy). No treino a dois, os dados passam diretamente entre os telemóveis, por Bluetooth e Wi-Fi.
@@ -70,6 +72,6 @@ Se ligares a partilha no PocketSafe, o CavyLife pode ler quanto sobra nos orçam
 
 **Ideias e problemas:** o botão abre a página do projeto no GitHub. O que lá escreveres é público. A app não envia nada sozinha.
 
-**Apagar os dados:** desinstalar a app apaga o que está no telemóvel. Para a cópia no Drive: Google Drive → Definições → Gerir aplicações → CavyLife → Eliminar dados ocultos.
+**Apagar os dados:** desinstalar a app apaga o que está no telemóvel, exceto as cópias na pasta que escolheste: essas apagas tu. Para a cópia no Drive: Google Drive → Definições → Gerir aplicações → CavyLife → Eliminar dados ocultos.
 
 **Contacto:** https://github.com/TACS1997/cavylife-app/issues (público).
