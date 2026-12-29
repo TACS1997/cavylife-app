@@ -427,8 +427,11 @@ private fun WeeklySetsPage(s: AppState) {
 }
 
 @Composable
-private fun RoutinesPage(s: AppState) {
+fun RoutinesPage(s: AppState) {
     val ctx = LocalContext.current
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) importRoutineAndSay(ctx, uri) }
+    // Any type: chat apps often save the file without saying it is JSON. A wrong file only gets a message.
+    OutlinedButton({ pick.launch(arrayOf("*/*")) }, Modifier.fillMaxWidth()) { Icon(Icons.Rounded.FileOpen, null); Text(" " + stringResource(R.string.routine_import)) }
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     if (s.routines.isEmpty()) EmptyState(stringResource(R.string.routines_empty))

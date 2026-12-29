@@ -279,6 +279,7 @@ class ShotTest {
         return joinWorkouts(s.copy(workouts = listOf(gym(now - h, 60.0).copy(id = 52, end = now - h / 2), gym, run)), setOf(50L, 51L))
     }
     @Test fun joinedPage() = shot("joined_page", scroll = false, edit = ::joinedDay) { WorkoutPage(it, it.workouts.first { w -> w.id == 50L }) {} }
+    @Test fun routines() = shot("routines", edit = { it.copy(routines = listOf(Routine(1, "Pernas", it.workouts.last().steps))) }) { RoutinesPage(it) }
     @Test fun joinDialog() = shot("join_dialog", scroll = false, edit = ::joinedDay) { JoinDialog(it, it.workouts.first { w -> w.id == 50L }, {}) {} }
     @Test fun editPage() = shot("edit_page", scroll = false) { LogEditDialog(it.workouts.last()) {} }
     @Test fun editJoined() = shot("edit_joined", scroll = false, edit = ::joinedDay) { s -> LogEditDialog(s.workouts.first { w -> w.id == 50L }) {} }

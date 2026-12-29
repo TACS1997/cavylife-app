@@ -53,6 +53,14 @@ class WorkoutPageTest {
         rule.onAllNodesWithText(str(R.string.save)).assertCountEquals(0)
     }
 
+    @Test fun aFriendsFileBecomesARoutine() {
+        App.store.update { AppState() }
+        val f = java.io.File(App.instance.cacheDir, "from-chat.bin")
+        f.writeText("hello"); assertEquals(false, importRoutineAndSay(App.instance, android.net.Uri.fromFile(f)))
+        f.writeText(routineFileJson("Legs", listOf(Step("x", listOf(SetLog(8, 40.0, true)))))); assertTrue(importRoutineAndSay(App.instance, android.net.Uri.fromFile(f)))
+        assertEquals(listOf("Legs"), App.store.state.value.routines.map { it.name })
+    }
+
     @Test fun deleteAsksFirst() {
         open(2)
         menu(R.string.delete); assertEquals(2, list().size)

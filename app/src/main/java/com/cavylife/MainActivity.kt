@@ -92,9 +92,7 @@ class MainActivity : AppCompatActivity() { // AppCompat: in-app language on Andr
             val uri = i.data ?: androidx.core.content.IntentCompat.getParcelableExtra(i, Intent.EXTRA_STREAM, android.net.Uri::class.java)
             if (uri != null && i.type?.startsWith("image/") == true) { compImage.value = uri; openTab.value = Tab.PROGRESS } // a Renpho screenshot: read it
             else if (uri != null && App.store.state.value.profile != null) {
-                val name = importRoutineFile(this, uri)
-                android.widget.Toast.makeText(this, if (name != null) getString(R.string.routine_imported, name) else getString(R.string.routine_bad), android.widget.Toast.LENGTH_LONG).show()
-                if (name != null) { exercisePage.intValue = 0; openExercise() }
+                if (importRoutineAndSay(this, uri)) { exercisePage.intValue = 0; openExercise() }
             }
             i.action = null
         }

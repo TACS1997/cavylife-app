@@ -188,7 +188,14 @@ fun shareBitmap(ctx: Context, bmp: Bitmap) = countShare().let { _ ->
     shareFile(ctx, "CavyLife-workout.png", "image/png") { f -> f.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) } }
 }
 
-/** A routine file opened from another app: save it and say so. */
+/** [importRoutineFile], and a message saying how it went. */
+fun importRoutineAndSay(ctx: Context, uri: android.net.Uri): Boolean {
+    val name = importRoutineFile(ctx, uri)
+    android.widget.Toast.makeText(ctx, if (name != null) ctx.getString(R.string.routine_imported, name) else ctx.getString(R.string.routine_bad), android.widget.Toast.LENGTH_LONG).show()
+    return name != null
+}
+
+/** A routine file a friend shared: saves it and returns its name, or null when it is not one. */
 fun importRoutineFile(ctx: Context, uri: android.net.Uri): String? {
     val text = runCatching { ctx.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() } }.getOrNull() ?: return null
     val r = parseRoutineFile(text, System.currentTimeMillis()) ?: return null

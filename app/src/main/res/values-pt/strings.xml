@@ -2388,6 +2388,7 @@ Por isso olha para os totais da semana e para a tendência, não para dias solto
     <string-array name="calm_names"><item>Ardósia</item><item>Azul-marinho</item><item>Verde-floresta</item><item>Bordô</item><item>Areia</item><item>Preto e branco</item></string-array>
     <string-array name="lib_types"><item>Força</item><item>Powerlifting</item><item>Halterofilismo</item><item>Strongman</item><item>Saltos e potência</item><item>Cardio</item><item>Alongamentos</item></string-array>
     <string-array name="lib_levels"><item>Iniciante</item><item>Intermédio</item><item>Avançado</item></string-array>
+    <string-array name="rn_1_111"><item>As minhas rotinas: botão para importar o ficheiro de treino que um amigo partilhou</item></string-array>
     <string-array name="rn_1_110"><item>Página do treino: editar, partilhar e um menu ⋮ no topo, em vez dos botões no fundo</item></string-array>
     <string-array name="rn_1_109"><item>Mudar de menu já não fica preso num menu do meio</item></string-array>
     <string-array name="rn_1_108"><item>Filtros sempre que escolhes um exercício: músculo, equipamento, tipo, nível, favoritos e já feitos</item><item>A biblioteca de exercícios tem os mesmos filtros</item><item>Os treinos juntos são um só: o mesmo exercício fica com as séries todas e o tempo repetido conta uma vez</item><item>Botão Juntar em cada treino, para acrescentar outros do mesmo dia</item><item>Página nova para editar um treino, com um cartão por exercício</item><item>Comida: as kcal do exercício do dia somam às que ainda podes comer</item></string-array>
@@ -2614,4 +2615,5 @@ Por isso olha para os totais da semana e para a tendência, não para dias solto
     <string name="split_done">Separado nos registos originais</string>
     <string name="fd_moved">Meta %1$d + exercício %2$d kcal</string>
     <string name="fd_moved_note">A meta sobe nos dias em que treinas: as kcal do exercício do dia são somadas.</string>
+    <string name="routine_import">Importar de um ficheiro</string>
 </resources>
