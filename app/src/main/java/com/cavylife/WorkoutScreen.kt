@@ -122,7 +122,7 @@ private fun editStep(i: Int, f: (Step) -> Step) = edit { w -> w.copy(steps = w.s
 /** Beep + buzz when the rest is over and the app is open (the notification does it otherwise). */
 fun restAlert(ctx: Context) {
     val st = App.store.state.value.settings
-    if (st.restSound) Sounds.rest(ctx, st.restTone)
+    if (st.restSound) Sounds.rest(ctx, App.store.state.value.restTone())
     if (st.restVibrate) runCatching { ctx.getSystemService(Vibrator::class.java)?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 300, 150, 300), -1)) }
 }
 
@@ -152,6 +152,9 @@ fun WorkoutScreen(s: AppState, w: Workout, modifier: Modifier) {
         if (couples) couplesBack(App.store.state.value)?.let { App.store.replace(it); viewOther.value = null } ?: run { openTab.value = Tab.HOME }
         else if (w.activity == Activity.WEIGHTS && w.current > 0) edit { it.copy(current = it.current - 1) } else openTab.value = Tab.HOME
     }
+
+    var join by remember { mutableStateOf(false) } // someone joins this workout part-way
+    if (join) TrainTogetherDialog(s, null, joining = true) { join = false }
 
     fun finish() {
         val at = System.currentTimeMillis()
@@ -211,6 +214,7 @@ fun WorkoutScreen(s: AppState, w: Workout, modifier: Modifier) {
                                     leadingIcon = { Icon(Icons.Rounded.Delete, null, tint = MaterialTheme.colorScheme.error) })
                                 HorizontalDivider()
                             }
+                            if (w.partner == null && s.has(Module.COUPLES)) DropdownMenuItem({ Text(stringResource(R.string.train_together)) }, { menu = false; join = true }, leadingIcon = { Icon(Icons.Rounded.Groups, null) })
                             if (!locked) DropdownMenuItem({ Text(stringResource(R.string.add_exercise)) }, { menu = false; addingEx.value = true }, leadingIcon = { Icon(Icons.Rounded.Add, null) })
                             DropdownMenuItem({ Text(stringResource(R.string.library)) }, { menu = false; libraryOpen.value = true }, leadingIcon = { Icon(Icons.AutoMirrored.Rounded.MenuBook, null) })
                             if (Link.linked(w) && Link.host) DropdownMenuItem({ Text(stringResource(R.string.tp_partner_edits)) }, { menu = false; Link.setLead(!lead) },
@@ -527,7 +531,7 @@ private fun StrengthPanel(s: AppState, w: Workout, look: CavyLook, now: Long, lo
                     }, contentColor = if (now) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface) {
                         Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                             if (set.done) Icon(Icons.Rounded.Check, null, Modifier.padding(end = 4.dp).size(16.dp))
-                            Text((if (set.warm) "W · " else "$n · ") + setText(set, st.timed), style = MaterialTheme.typography.labelLarge)
+                            Text((if (set.warm) "W · " else "$n · ") + if (set.skipped()) "–" else setText(set, st.timed), style = MaterialTheme.typography.labelLarge)
                         }
                     }
                 }

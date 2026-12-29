@@ -92,7 +92,7 @@ fun WorkoutsTab(s: AppState) {
                 else -> stringResource(R.string.wk_no_plan)
             }, when {
                 todo -> stringResource(R.string.mk_summary, item!!.steps.count { it.kind == "main" }, estimateMin(item.steps))
-                week == null -> stringResource(R.string.wk_no_plan_note)
+                week == null -> plainText(R.string.wk_no_plan_note, R.string.wk_no_plan_note_plain)
                 else -> week.items.firstOrNull { it.day !in done && weekDate(week, it.day).isAfter(today) }
                     ?.let { n -> stringResource(R.string.wk_next, dayName(n.day, TextStyle.FULL), names[Focus.valueOf(n.focus).ordinal]) }
             },
@@ -121,7 +121,7 @@ fun WorkoutsTab(s: AppState) {
                             week != null -> Text(stringResource(R.string.wk_rest_day), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                             else -> {
                                 Text(stringResource(R.string.wk_no_plan), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                                Text(stringResource(R.string.wk_no_plan_note))
+                                Text(plainText(R.string.wk_no_plan_note, R.string.wk_no_plan_note_plain))
                             }
                         }
                         if ((item == null || item.day in done) && next != null) Text(stringResource(R.string.wk_next, dayName(next.day, TextStyle.FULL), names[Focus.valueOf(next.focus).ordinal]),

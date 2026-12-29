@@ -234,7 +234,7 @@ fun CompCard(s: AppState) {
             }
         }
         FatLeanLines(s)
-        if (m["lean"] != null) Text(stringResource(R.string.comp_used), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+        if (m["lean"] != null) Text(plainText(R.string.comp_used, R.string.comp_used_plain), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
         if (s.comps.isNotEmpty()) OutlinedButton({ compPageOpen.value = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.comp_see_all)) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilledTonalButton({ pick.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }) { Text(stringResource(R.string.comp_read)) }
@@ -364,7 +364,7 @@ fun CompTab(s: AppState) {
             val d = prevOf(k)?.let { v - it }?.takeIf { kotlin.math.abs(it) >= 0.05 }
             CompRow(names[COMP_KEYS.indexOf(k)], fmtComp(k, v), d?.let { (if (it < 0) "↓ " else "↑ ") + fmtComp(k, kotlin.math.abs(it)) }, compRange(k, sex))
         }
-        if (compNow(s, System.currentTimeMillis())["lean"] != null) Text(stringResource(R.string.comp_used), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+        if (compNow(s, System.currentTimeMillis())["lean"] != null) Text(plainText(R.string.comp_used, R.string.comp_used_plain), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
         Button({ progress = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.comp_progress)) }
     }
     Part(stringResource(R.string.hr_about)) { Text(stringResource(R.string.comp_info), style = MaterialTheme.typography.bodySmall) }

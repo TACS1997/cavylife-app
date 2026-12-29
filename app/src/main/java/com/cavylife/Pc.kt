@@ -25,8 +25,6 @@ import javax.crypto.spec.PBEKeySpec
 // Two files in the hidden Drive folder, each with one writer, so neither side can overwrite the other:
 // PC_FILE is written by the phone (tasks and notes as they are), PC_EDITS by the page (what was changed there).
 
-/** Off in the public version until the owner decides (edit in apps-publicas/publish.py). */
-const val PC_HERE = false
 const val PC_FILE = "cavylife-pc.json"
 const val PC_EDITS = "cavylife-pc-edits.json"
 const val PC_URL = "https://tacs1997.github.io/cavylife-releases/desk/"

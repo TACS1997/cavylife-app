@@ -454,7 +454,7 @@ internal fun BodyTab(s: AppState) {
     ArrangedCards(s, "body", BODY_CARDS) { card -> val half = LocalHalf.current; when (card) {
     "measures" -> MeasuresCard(s)
     "comp" -> CompCard(s)
-    "shape" -> if (half) HalfCard(Icons.Rounded.Pets, stringResource(R.string.start_vs_now), null,
+    "shape" -> if (half) HalfCard(if (LocalSerious.current) Icons.Rounded.MonitorWeight else Icons.Rounded.Pets, stringResource(R.string.start_vs_now), null,
         sorted.firstOrNull()?.let { f -> latest?.let { l -> "%+.1f kg".format(l.kg - f.kg) } }) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             for ((label, w) in listOf(R.string.start_label to sorted.firstOrNull(), R.string.now_label to latest)) Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -501,10 +501,10 @@ internal fun BodyTab(s: AppState) {
     "recent" -> Section(stringResource(R.string.recent_weights)) {
         val undoScope = rememberCoroutineScope() // a deleted weight can come back from the Undo bar
         if (sorted.isEmpty()) Text(stringResource(R.string.weight_none), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        val dayF = dateFmt("d MMM")
+        val dayF = dateFmt("d MMM"); val clock = dateFmt("d MMM · HH:mm")
         SevenAndAll(sorted.reversed(), stringResource(R.string.recent_weights), { dayF.format(Instant.ofEpochMilli(it.at).atZone(zone)) }) { w ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("${dayF.format(Instant.ofEpochMilli(w.at).atZone(zone))} · %.1f kg".format(w.kg) + if (w.source != "manual") " ⤓" else "", Modifier.weight(1f))
+                Text("${clock.format(Instant.ofEpochMilli(w.at).atZone(zone))} · %.1f kg".format(w.kg) + if (w.source != "manual") " ⤓" else "", Modifier.weight(1f))
                 IconButton({ App.store.update { deleteWeight(it, w.at) }; undoScope.launch { offerUndo(ctx.getString(R.string.weight_deleted, "%.1f".format(w.kg)), ctx.getString(R.string.undo)) { App.store.update { st -> st.copy(weights = (st.weights + w).sortedBy { it.at }) } } } }) { Icon(Icons.Rounded.Delete, stringResource(R.string.delete), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         }
@@ -795,7 +795,7 @@ private fun CoachStatusCard(s: AppState, now: Long, name: String) {
     val title = cavyLine(R.string.cs_title, R.string.cs_title_plain, name)
     val good = (st as? CoachStatus.Building)?.good
     if (LocalHalf.current) {
-        HalfCard(Icons.Rounded.Pets, title, fmtGoal(s.goalMin), text, container = MaterialTheme.colorScheme.secondaryContainer) {
+        HalfCard(if (LocalSerious.current) Icons.Rounded.Flag else Icons.Rounded.Pets, title, fmtGoal(s.goalMin), text, container = MaterialTheme.colorScheme.secondaryContainer) {
             if (good != null) androidx.compose.material3.LinearProgressIndicator({ good / 3f }, Modifier.fillMaxWidth())
         }
         return
@@ -820,7 +820,7 @@ fun CoachCard(s: AppState) {
     val name = s.profile?.cavyName ?: "Bolota"
     val g = coachSuggestion(s, now) ?: return CoachStatusCard(s, now, name)
     if (LocalHalf.current) {
-        HalfCard(Icons.Rounded.Pets, cavyLine(R.string.coach_title, R.string.coach_title_plain, name), fmtGoal(g), stringResource(if (g > s.goalMin) R.string.coach_up else R.string.coach_down, fmtGoal(g)),
+        HalfCard(if (LocalSerious.current) Icons.Rounded.Flag else Icons.Rounded.Pets, cavyLine(R.string.coach_title, R.string.coach_title_plain, name), fmtGoal(g), stringResource(if (g > s.goalMin) R.string.coach_up else R.string.coach_down, fmtGoal(g)),
             container = MaterialTheme.colorScheme.secondaryContainer) {
             Button({ App.store.update { acceptCoach(it, g, System.currentTimeMillis()) } }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.accept), maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
             TextButton({ App.store.update { dismissCoach(it) } }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.not_now), maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }

@@ -154,7 +154,7 @@ fun workoutCard(ctx: Context, s: AppState, w: Workout, tall: Boolean, bg: CardBg
     c.drawText(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy").format(java.time.Instant.ofEpochMilli(w.start).atZone(zone)), W - 60f, 100f, paint(36f, white, align = Paint.Align.RIGHT))
     // The cavy.
     val look = cavyLook(s, System.currentTimeMillis(), zone).copy(headband = w.activity != Activity.YOGA, trophy = false, scene = false)
-    c.drawBitmap(cavyBitmap(look, cavySize), if (small) 45f else (W - cavySize) / 2f, cavyTop, null)
+    if (!s.serious()) c.drawBitmap(cavyBitmap(look, cavySize), if (small) 45f else (W - cavySize) / 2f, cavyTop, null)
     // Title, tiles, then the list; when there is room, everything is centred in the space under the cavy.
     var y = cavyBottom + gap + maxOf(0f, (H - 130f - cavyBottom - gap - head - listH) / 2)
     for (l in lines) { c.drawText(l, W / 2f, y + title.textSize, title); y += lineH }

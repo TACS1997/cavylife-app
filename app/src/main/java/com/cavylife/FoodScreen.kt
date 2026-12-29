@@ -141,7 +141,7 @@ private fun DaySummary(d: FoodDay, t: Targets) {
             Text(stringResource(R.string.fd_protein_meal, t.p / 4), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (d.unknown > 0) Text(stringResource(R.string.fd_unknown, d.unknown), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (t.adjust != 0) Text(stringResource(if (t.adjust < 0) R.string.fd_adjust_down else R.string.fd_adjust_up, kotlin.math.abs(t.adjust)),
+            if (t.adjust != 0) Text(if (t.adjust < 0) plainText(R.string.fd_adjust_down, R.string.fd_adjust_down_plain, -t.adjust) else plainText(R.string.fd_adjust_up, R.string.fd_adjust_up_plain, t.adjust),
                 style = MaterialTheme.typography.bodySmall, color = LocalAccentText.current)
         }
     }
@@ -566,7 +566,7 @@ fun FoodSetup(s: AppState, onDone: (() -> Unit)?) {
     val draft = if (ok) FoodProfile(born.toInt(), sex!!, act, diet, own.toIntOrNull()?.takeIf { it >= 800 }) else null
     val t = draft?.let { foodTargets(s.copy(food = s.food.copy(profile = it)), System.currentTimeMillis(), ZoneId.systemDefault()) }
     val body: @Composable ColumnScope.() -> Unit = {
-        Text(stringResource(R.string.fd_setup_note), style = MaterialTheme.typography.bodyMedium)
+        Text(plainText(R.string.fd_setup_note, R.string.fd_setup_note_plain), style = MaterialTheme.typography.bodyMedium)
         OutlinedTextField(born, { born = it.filter(Char::isDigit).take(4) }, Modifier.fillMaxWidth(), singleLine = true,
             label = { Text(stringResource(R.string.fd_born)) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
         Text(stringResource(R.string.fd_sex), style = MaterialTheme.typography.labelLarge)

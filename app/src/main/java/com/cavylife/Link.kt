@@ -222,7 +222,7 @@ object Link {
                 // Host: a gym workout already running becomes the shared one; else the next one started with this partner.
                 val w = App.store.state.value.activeWorkout
                 if (w != null && w.activity == Activity.WEIGHTS && (linkedId == null || linkedId == w.id)) {
-                    if (w.partner != id) App.store.update { updateActive(it) { x -> x.copy(partner = id) } }
+                    if (w.partner == null) App.store.update { joinPartner(it, id) } else if (w.partner != id) App.store.update { updateActive(it) { x -> x.copy(partner = id) } }
                     linkedId = w.id
                     pushState()
                 } else pickPartner(id)

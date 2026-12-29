@@ -264,8 +264,8 @@ private fun CustomActivityDialog(onDismiss: () -> Unit) {
                 OutlinedTextField(name, { name = it.take(20) }, label = { Text(stringResource(R.string.activity_name)) }, singleLine = true)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) { for (e in EMOJIS) FilterChip(emoji == e, { emoji = e }, { Text(e, fontSize = 20.sp) }) }
                 IntensityChips(intensity) { intensity = it }
-                Text(stringResource(R.string.cavy_move), Modifier.padding(top = 8.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (!LocalSerious.current) Text(stringResource(R.string.cavy_move), Modifier.padding(top = 8.dp))
+                if (!LocalSerious.current) FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     for (m in MOVES_FOR_OWN) FilterChip(move == m, { move = m }, { CavyMoveView(cavyLook(App.store.state.value, System.currentTimeMillis(), ZoneId.systemDefault()), m, Modifier.size(40.dp)) })
                 }
             }

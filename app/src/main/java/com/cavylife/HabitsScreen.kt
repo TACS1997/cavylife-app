@@ -69,7 +69,7 @@ fun HabitDialogs(s: AppState) {
         if (late < 0) delay(-late)
         if (!App.instance.foreground) return@LaunchedEffect // the alarm ends it, with a notification
         upd { endTimer(it, System.currentTimeMillis()) }
-        if (late < 60_000) Sounds.rest(ctx, s.settings.restTone)
+        if (late < 60_000) Sounds.rest(ctx, s.restTone())
     }
 }
 
@@ -123,7 +123,7 @@ private fun HabitRow(s: AppState, h: Habit, d: LocalDate) {
 }
 
 /** The small cards that open another page, two to a row unless changed in Arrange. */
-val HABIT_TILES = setOf("tasks", "notes", "pc", "exercise", "read", "shopping", "water", "sleep", "steps", "stairs", "cravings", "meds", "games", "wardrobe").filter { PC_HERE || it != "pc" }.toSet()
+val HABIT_TILES = setOf("tasks", "notes", "pc", "exercise", "read", "shopping", "water", "sleep", "steps", "stairs", "cravings", "meds", "games", "wardrobe")
 val HABIT_CARDS = listOf("hb_list") + HABIT_TILES + listOf("hb_mind", "hb_quit", "hb_focus")
 
 /** The Habits tab: today, the way to every other page, calm moments, things to quit, focus. */
@@ -153,7 +153,7 @@ fun HabitsScreen(s: AppState, modifier: Modifier) {
             }
             if (s.has(Module.TASKS)) { val n = s.tasks.items.count { it.parent == null && it.done == null }; put("tasks", Triple("☑️", name(Module.TASKS) to if (n == 0) stringResource(R.string.tk_none_short) else pluralStringResource(R.plurals.tk_left, n, n)) { tasksPage.value = true }) }
             if (s.has(Module.NOTES)) { val n = board(s.notes, "").size; put("notes", Triple("🗒️", name(Module.NOTES) to if (n == 0) stringResource(R.string.no_new) else pluralStringResource(R.plurals.no_count, n, n)) { notesPage.value = true }) }
-            if (PC_HERE && (s.has(Module.TASKS) || s.has(Module.NOTES))) put("pc", Triple("💻", stringResource(R.string.pc_title) to "") { pc = true })
+            if (s.has(Module.TASKS) || s.has(Module.NOTES)) put("pc", Triple("💻", stringResource(R.string.pc_title) to "") { pc = true })
             put("read", Triple("📖", name(Module.READING) to if (s.has(Module.READING)) stringResource(R.string.rh_today, pagesOn(s, today, zone), s.settings.readGoal) else stringResource(R.string.hb_try)) {
                 if (!s.has(Module.READING)) App.store.update { it.copy(settings = it.settings.copy(modulesOn = it.settings.modulesOn + Module.READING.name)) }
                 readingPage.value = true })
@@ -166,7 +166,7 @@ fun HabitsScreen(s: AppState, modifier: Modifier) {
             }
             if (s.has(Module.FOOD)) put("cravings", Triple("🍬", stringResource(R.string.cr_title) to "") { cravingsPage.value = true })
             if (s.has(Module.MEDICINE)) put("meds", Triple("💊", name(Module.MEDICINE) to dosesToday(s, now, zone).let { d -> if (d.isEmpty()) "" else "${d.count { (m, due) -> doseLog(s, m.id, due) != null }} / ${d.size}" }) { meds = true })
-            put("games", Triple("🎮", stringResource(R.string.hb_games) to "") { gamesOpen.value = true })
+            if (!s.serious()) put("games", Triple("🎮", stringResource(R.string.hb_games) to "") { gamesOpen.value = true })
             if (s.has(Module.WARDROBE) && !s.serious()) put("wardrobe", Triple("🎩", stringResource(R.string.hb_wardrobe) to "") { wardrobeOpen.value = true })
         }
         ArrangedCards(s, "habits", HABIT_CARDS, halves = HABIT_TILES) { card ->
@@ -409,7 +409,7 @@ internal fun HabitPage(s: AppState, h: Habit) {
     }
     if (edit) HabitForm(h, { edit = false }) { edit = false }
     // Its days stay in the saved data, so carrots and XP already earned are not taken back.
-    if (del) AlertDialog({ del = false }, title = { Text(h.name) }, text = { Text(stringResource(R.string.hb_delete_q)) },
+    if (del) AlertDialog({ del = false }, title = { Text(h.name) }, text = { Text(plainText(R.string.hb_delete_q, R.string.hb_delete_q_plain)) },
         confirmButton = { TextButton({ habitPage.value = null; upd { x -> x.copy(list = x.list.filter { it.id != h.id }) } }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) } },
         dismissButton = { TextButton({ del = false }) { Text(stringResource(R.string.cancel)) } })
 }

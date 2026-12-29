@@ -24,7 +24,7 @@ A guinea pig keeps you company while you fast, eat, train and build habits.
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="24%" alt="Screenshot 6">
 </p>
 
-A fasting, food, exercise and habits log for Android, kept company by a guinea pig. It's free, with no accounts, ads or analytics, and your data stays on your phone. English and Portuguese (Portugal).
+A fasting, food, exercise and habits log for Android, kept company by a guinea pig. It's free, with no accounts or ads, and your data stays on your phone. English and Portuguese (Portugal).
 
 > **CavyLife is a work in progress.** I'm still working on it, so some things may change or not work yet. If you have a suggestion, an idea or a problem to report, [open an issue on GitHub](https://github.com/TACS1997/cavylife-app/issues). English and Portuguese are both fine.
 
@@ -38,7 +38,7 @@ A fasting, food, exercise and habits log for Android, kept company by a guinea p
 - Water, weight, body measurements and sleep
 - Workouts, alone or with a second phone nearby
 - Medicine reminders, habits and reading
-- Tasks and notes, with widgets for the home screen
+- Tasks and notes, with widgets for the home screen, and a page to use them on the PC
 - Reads steps, sleep, heart rate, weight and workouts from Health Connect, if you allow it
 - Optional backup to your own Google Drive
 
@@ -76,7 +76,7 @@ The code is under the [GPL-3.0](LICENSE). Food data, photos and fonts keep their
 
 # Português
 
-Um registo de jejum, alimentação, exercício e hábitos para Android, na companhia de um porquinho-da-índia. É grátis, sem contas, anúncios nem estatísticas, e os teus dados ficam no telemóvel.
+Um registo de jejum, alimentação, exercício e hábitos para Android, na companhia de um porquinho-da-índia. É grátis, sem contas nem anúncios, e os teus dados ficam no telemóvel.
 
 > **O CavyLife ainda está em desenvolvimento.** Continuo a trabalhar nele, por isso algumas coisas podem mudar ou ainda não funcionar. Sugestões, ideias e problemas são bem-vindos: [abre um tema no GitHub](https://github.com/TACS1997/cavylife-app/issues), em português ou em inglês.
 

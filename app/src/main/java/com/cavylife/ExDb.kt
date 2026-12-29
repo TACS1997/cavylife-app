@@ -126,7 +126,7 @@ object PhotoDownload {
     private fun notify(ctx: Context, done: Int, total: Int, bad: Int) {
         if (!Alarms.canNotify(ctx)) return
         val c = ctx.localized()
-        val b = androidx.core.app.NotificationCompat.Builder(c, CH_DOWNLOAD).setSmallIcon(R.drawable.ic_stat).setSilent(true)
+        val b = androidx.core.app.NotificationCompat.Builder(c, CH_DOWNLOAD).setSmallIcon(statIcon()).setSilent(true)
             .setContentIntent(Alarms.openApp(c))
         if (done >= 0) b.setContentTitle(c.getString(R.string.photos_downloading)).setContentText("$done / $total").setProgress(total, done, false).setOngoing(true)
         else b.setContentTitle(c.getString(if (bad == 0) R.string.photos_all_done else R.string.photos_failed, bad)).setAutoCancel(true)

@@ -47,6 +47,7 @@ data class Release(val tag: String, val apkUrl: String, val notes: String)
 
 object Updater {
     private const val LATEST = "https://api.github.com/repos/TACS1997/cavylife-app/releases/latest"
+    private const val COUNT = "https://github.com/TACS1997/cavylife-app/releases/download/count"
     val available = MutableStateFlow<Release?>(null)
     val busy = MutableStateFlow(false)
 
@@ -63,6 +64,22 @@ object Updater {
                 ?: return@withContext null
             Release(o.getString("tag_name"), apk.getString("browser_download_url"), o.optString("body", ""))
         } catch (e: Exception) { null }
+    }
+
+    /**
+     * How many people use the app: once a month every phone downloads that month's one-line file, and GitHub counts the downloads
+     * (read with tools/users.sh). No id, nothing about the person. Off in Me > About.
+     * shortcut: the files exist up to 2030-12 (tools/users.sh make adds more), a missing one is simply not counted.
+     */
+    suspend fun count(month: String = java.time.YearMonth.now().toString()) {
+        val st = App.store.state.value.settings
+        if (BuildConfig.DEBUG || !st.countMe || st.counted == month) return
+        val ok = withContext(Dispatchers.IO) { runCatching {
+            val c = URL("$COUNT/$month.txt").openConnection() as HttpURLConnection
+            c.connectTimeout = 10_000; c.readTimeout = 10_000
+            (c.responseCode == 200).also { c.inputStream.use { it.readBytes() } }
+        }.getOrDefault(false) }
+        if (ok) App.store.update { it.copy(settings = it.settings.copy(counted = month)) }
     }
 
     /** Returns true if a newer version exists. */
@@ -107,6 +124,7 @@ fun UpdateBanner() {
     val busy by Updater.busy.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) {
         if (System.currentTimeMillis() - App.store.state.value.settings.lastUpdateCheck > 24 * 3_600_000L) Updater.check()
+        Updater.count()
     }
     val rel = r ?: return
     Surface(color = MaterialTheme.colorScheme.primaryContainer) {

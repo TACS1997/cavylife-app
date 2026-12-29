@@ -78,14 +78,14 @@ object Alarms {
         val text = listOfNotNull(m.dose.ifBlank { null },
             when (m.food) { 1 -> ctx.getString(R.string.med_with_food); 2 -> ctx.getString(R.string.med_empty); else -> null },
             daysLeft(m)?.takeIf { needsRefill(m) }?.let { ctx.getString(R.string.med_refill, it) }).joinToString(" · ")
-        val b = NotificationCompat.Builder(ctx, CH_REMIND).setSmallIcon(R.drawable.ic_stat)
-            .setContentTitle(if (s.settings.tama.on) petTitle(ctx, s, EventKind.MED, m.name) else ("💊 " + ctx.getString(R.string.med_time, m.name)).calmIf(s)).setContentText(text)
+        val b = NotificationCompat.Builder(ctx, CH_REMIND).setSmallIcon(statIcon())
+            .setContentTitle(if (s.petOn()) petTitle(ctx, s, EventKind.MED, m.name) else ("💊 " + ctx.getString(R.string.med_time, m.name)).calmIf(s)).setContentText(text)
             .setContentIntent(openApp(ctx)).setAutoCancel(true)
             .addAction(0, ctx.getString(R.string.med_taken), act("take", 0))
             .addAction(0, ctx.getString(R.string.med_snooze), act("snooze", 1))
             .addAction(0, ctx.getString(R.string.med_skip), act("skip", 2))
         // Not mandatory: one quiet reminder in the shade, not sent to the watch.
-        if (m.optional) { if (s.settings.tama.on) petStyle(ctx, s, EventKind.MED, b); notifyGrouped(ctx, id, b.setSilent(true)); return }
+        if (m.optional) { if (s.petOn()) petStyle(ctx, s, EventKind.MED, b); notifyGrouped(ctx, id, b.setSilent(true)); return }
         send(ctx, s, EventKind.MED, id, b)
     }
 
@@ -101,7 +101,7 @@ object Alarms {
     /** For the watch: its own alerting channel, no group (watch apps skip grouped ones); else the usual group. */
     @Suppress("MissingPermission")
     private fun send(ctx: Context, s: AppState, k: EventKind, id: Int, b: NotificationCompat.Builder): Unit {
-        if (s.settings.tama.on) petStyle(ctx, s, k, b)
+        if (s.petOn()) petStyle(ctx, s, k, b)
         sendNow(ctx, s, k, id, b)
     }
 
@@ -142,7 +142,7 @@ object Alarms {
         channels(ctx)
         if ((nm.getNotificationChannel(CH_WATCH)?.importance ?: 0) == NotificationManagerCompat.IMPORTANCE_NONE) return "channel"
         android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-            nm.notify(9_101, NotificationCompat.Builder(ctx, CH_WATCH).setSmallIcon(R.drawable.ic_stat)
+            nm.notify(9_101, NotificationCompat.Builder(ctx, CH_WATCH).setSmallIcon(statIcon())
                 .setContentTitle(ctx.getString(R.string.watch_test_title)).setContentText(ctx.getString(R.string.watch_test_text))
                 .setPriority(NotificationCompat.PRIORITY_HIGH).setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setContentIntent(openApp(ctx)).setAutoCancel(true).build())
@@ -154,7 +154,7 @@ object Alarms {
     @Suppress("MissingPermission")
     fun milestone(context: Context, s: AppState, title: String, text: String) {
         if (!s.settings.notif.watchMilestones || !canNotify(context) || !inReminderHours(s, System.currentTimeMillis())) return
-        NotificationManagerCompat.from(context).notify(9_100, NotificationCompat.Builder(context, CH_WATCH).setSmallIcon(R.drawable.ic_stat)
+        NotificationManagerCompat.from(context).notify(9_100, NotificationCompat.Builder(context, CH_WATCH).setSmallIcon(statIcon())
             .setContentTitle(title.calmIf(s)).setContentText(text).setPriority(NotificationCompat.PRIORITY_HIGH)
             .setContentIntent(openApp(context)).setAutoCancel(true).build())
     }
@@ -172,7 +172,7 @@ object Alarms {
         if (shown.size < 2) return
         val inbox = NotificationCompat.InboxStyle()
         for (n in shown) n.notification.extras.getCharSequence(android.app.Notification.EXTRA_TITLE)?.let { inbox.addLine(it) }
-        nm.notify(SUMMARY_ID, NotificationCompat.Builder(ctx, CH_REMIND).setSmallIcon(R.drawable.ic_stat)
+        nm.notify(SUMMARY_ID, NotificationCompat.Builder(ctx, CH_REMIND).setSmallIcon(statIcon())
             .setContentTitle(ctx.getString(R.string.n_group, shown.size)).setStyle(inbox)
             .setGroup(GROUP).setGroupSummary(true).setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
             .setContentIntent(openApp(ctx)).setAutoCancel(true).build())
@@ -205,7 +205,7 @@ object Alarms {
             EventKind.MED -> { postMed(ctx, s, e); return }
             EventKind.GLUCOSE -> {
                 if (!s.has(Module.DIABETES)) return
-                val b = NotificationCompat.Builder(ctx, CH_REMIND).setSmallIcon(R.drawable.ic_stat)
+                val b = NotificationCompat.Builder(ctx, CH_REMIND).setSmallIcon(statIcon())
                     .setContentTitle(ctx.getString(R.string.gl_n_title)).setContentText(ctx.getString(R.string.gl_n_text))
                     .setContentIntent(openApp(ctx)).setAutoCancel(true)
                     .addAction(0, ctx.getString(R.string.gl_log_short), PendingIntent.getActivity(ctx, 44, Intent(ctx, GlucosePopup::class.java)
@@ -224,7 +224,7 @@ object Alarms {
                 if (App.instance.foreground && !s.settings.notif.watchRest) return
                 val next = w.steps.getOrNull(w.current)?.let { st -> setOnScreen(w)?.let { j ->
                     ExDb.byId(ctx, st.exId)?.let { ex -> ctx.getString(R.string.n_next_set, ExDb.name(ctx, ex), j + 1, st.sets.size) } } }
-                val b = NotificationCompat.Builder(ctx, CH_REST).setSmallIcon(R.drawable.ic_stat)
+                val b = NotificationCompat.Builder(ctx, CH_REST).setSmallIcon(statIcon())
                     .setContentTitle(ctx.getString(R.string.rest_over_title)).setContentText(next ?: ctx.cavyLine(s, R.string.rest_over_text, R.string.rest_over_text_plain, name))
                     .setContentIntent(openApp(ctx)).setAutoCancel(true).setTimeoutAfter(60_000)
                     .setSilent(!s.settings.restSound && !s.settings.restVibrate && !s.settings.notif.watchRest)
@@ -244,7 +244,7 @@ object Alarms {
                 val h = s.habits.localized(ctx).list.firstOrNull { it.id == e.med } ?: return
                 val d = java.time.Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault()).toLocalDate()
                 if (s.habits.mark(h.id, d)?.let { it.done || it.skip } == true || h.perWeek > 0 && weekCount(s.habits, h, d) >= h.perWeek) return
-                val b = NotificationCompat.Builder(ctx, CH_REMIND).setSmallIcon(R.drawable.ic_stat)
+                val b = NotificationCompat.Builder(ctx, CH_REMIND).setSmallIcon(statIcon())
                     .setContentTitle((h.emoji + " " + h.name).calmIf(s)).setContentText(ctx.getString(R.string.n_habit)).setContentIntent(openApp(ctx)).setAutoCancel(true)
                 send(ctx, s, e.kind, 30_000 + (h.id % 10_000).toInt(), b) // one line per habit
                 return
@@ -253,7 +253,7 @@ object Alarms {
                 val t = s.tasks.task(e.med)?.takeIf { it.done == null } ?: return
                 fun act(kind: String, code: Int) = PendingIntent.getBroadcast(ctx, taskNotifId(t.id) * 2 + code, Intent(ctx, TaskReceiver::class.java).putExtra("kind", kind).putExtra("task", t.id),
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                val b = NotificationCompat.Builder(ctx, CH_REMIND).setSmallIcon(R.drawable.ic_stat).setContentTitle(("☑️ " + t.name).calmIf(s)).setContentText(t.note.ifBlank { ctx.getString(R.string.tk_title) })
+                val b = NotificationCompat.Builder(ctx, CH_REMIND).setSmallIcon(statIcon()).setContentTitle(("☑️ " + t.name).calmIf(s)).setContentText(t.note.ifBlank { ctx.getString(R.string.tk_title) })
                     .setContentIntent(openTask(ctx, t.id)).setAutoCancel(true)
                     .addAction(0, ctx.getString(R.string.tk_finish), act("done", 0)).addAction(0, ctx.getString(R.string.tk_snooze), act("snooze", 1))
                 send(ctx, s, e.kind, taskNotifId(t.id), b)
@@ -267,7 +267,7 @@ object Alarms {
             }
             EventKind.WEEKLY -> {
                 val text = weekText(ctx, weekReport(s, now, ZoneId.systemDefault()))
-                val b = NotificationCompat.Builder(ctx, CH_REMIND).setSmallIcon(R.drawable.ic_stat)
+                val b = NotificationCompat.Builder(ctx, CH_REMIND).setSmallIcon(statIcon())
                     .setContentTitle(ctx.getString(R.string.wr_title)).setContentText(text.lineSequence().first())
                     .setStyle(NotificationCompat.BigTextStyle().bigText(text)).setContentIntent(openApp(ctx)).setAutoCancel(true)
                     .addAction(0, ctx.getString(R.string.share), PendingIntent.getActivity(ctx, 45,
@@ -278,7 +278,7 @@ object Alarms {
             }
         }
         val b = NotificationCompat.Builder(ctx, CH_REMIND)
-            .setSmallIcon(R.drawable.ic_stat).setContentTitle(title.calmIf(s)).setContentText(text.calmIf(s))
+            .setSmallIcon(statIcon()).setContentTitle(title.calmIf(s)).setContentText(text.calmIf(s))
             .setStyle(NotificationCompat.BigTextStyle().bigText(text.calmIf(s)))
             .setContentIntent(openApp(ctx)).setAutoCancel(true)
         if (e.kind == EventKind.WATER) b.addAction(0, ctx.getString(R.string.add_glass), waterAction(ctx))
@@ -331,7 +331,7 @@ object LiveNotification {
         val done = ((now - f.start).toFloat() / (f.goalMin * 60_000L)).coerceIn(0f, 1f)
         val colour = stageColor(st).toInt()
         val n = NotificationCompat.Builder(ctx, CH_LIVE)
-            .setSmallIcon(ringIcon(ctx, done))
+            .setSmallIcon(ringIcon(ctx, s, done))
             .setLargeIcon(ringPicture(s, now, done, colour))
             .setColor(stageColor(st).toInt()) // the stage's colour
             .setContentTitle("${stageEmoji(st)} ${ctx.resources.getStringArray(R.array.stage_names)[st.ordinal]}".calmIf(s))
@@ -358,7 +358,7 @@ object LiveNotification {
         if (!s.settings.eatNotif || last == null || (!waiting && (wEnd == null || wEnd <= now))) { nm.cancel(LIVE_ID); return }
         val left = if (waiting) 1f else ((wEnd!! - now).toFloat() / (windowTargetMin(s.goalMin) * 60_000L)).coerceIn(0f, 1f)
         val n = NotificationCompat.Builder(ctx, CH_LIVE)
-            .setSmallIcon(ringIcon(ctx, left))
+            .setSmallIcon(ringIcon(ctx, s, left))
             .setLargeIcon(ringPicture(s, now, left, EAT_COLOUR))
             .setColor(EAT_COLOUR)
             .setContentTitle(("🥗 " + ctx.getString(R.string.eat_live_title)).calmIf(s))
@@ -387,12 +387,12 @@ object LiveNotification {
         am.set(AlarmManager.RTC, minOf(now + 5 * 60_000L, until.takeIf { it > now } ?: Long.MAX_VALUE), pi)
     }
 
-    /** Status bar icon: the cavy inside a ring filled to [done] (Android draws it in one colour, so the track is see-through). */
-    private fun ringIcon(ctx: Context, done: Float): androidx.core.graphics.drawable.IconCompat {
+    /** Status bar icon: the cavy (not in serious mode) inside a ring filled to [done] (Android draws it in one colour, so the track is see-through). */
+    private fun ringIcon(ctx: Context, s: AppState, done: Float): androidx.core.graphics.drawable.IconCompat {
         val px = 96
         val bmp = android.graphics.Bitmap.createBitmap(px, px, android.graphics.Bitmap.Config.ARGB_8888)
         val c = android.graphics.Canvas(bmp)
-        ContextCompat.getDrawable(ctx, R.drawable.ic_stat)?.apply { setBounds(22, 22, px - 22, px - 22); setTint(android.graphics.Color.WHITE); draw(c) }
+        if (!s.serious()) ContextCompat.getDrawable(ctx, R.drawable.ic_stat)?.apply { setBounds(22, 22, px - 22, px - 22); setTint(android.graphics.Color.WHITE); draw(c) }
         val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.STROKE; strokeWidth = 9f; color = android.graphics.Color.WHITE; strokeCap = android.graphics.Paint.Cap.ROUND }
         val r = android.graphics.RectF(6f, 6f, px - 6f, px - 6f)
         p.alpha = 80; c.drawOval(r, p)
@@ -439,7 +439,7 @@ object LiveNotification {
                 if (w.activity == Activity.WEIGHTS && j != null && st?.sets?.getOrNull(j)?.done == false && !resting) addAction(0, ctx.getString(R.string.done), act("done", 0))
                 if (resting) { addAction(0, "+30 s", act("more", 1)); addAction(0, ctx.getString(R.string.skip), act("skip", 2)) }
             }
-            .setSmallIcon(R.drawable.ic_stat)
+            .setSmallIcon(statIcon())
             .setContentTitle("${activityEmoji(w.activity)} ${activityName(ctx, w)}".calmIf(s)).setContentText(text)
             .setUsesChronometer(true).setChronometerCountDown(resting).setWhen(if (resting) s.restUntil else w.start).setShowWhen(true)
             .setOngoing(true).setOnlyAlertOnce(true).setSilent(true)

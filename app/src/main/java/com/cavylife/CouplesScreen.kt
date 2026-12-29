@@ -44,7 +44,9 @@ private fun trainLevel(e: Experience) = stringResource(when (e) { Experience.NEW
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TrainTogetherDialog(s: AppState, onPlan: (() -> Unit)?, onDismiss: () -> Unit) {
+// joining: someone comes into the workout already running, instead of starting one.
+fun TrainTogetherDialog(s: AppState, onPlan: (() -> Unit)?, joining: Boolean = false, onDismiss: () -> Unit) {
+    if (joining && s.activeWorkout?.partner != null) LaunchedEffect(Unit) { onDismiss() } // the other phone is in
     var who by remember { mutableStateOf(s.partners.lastOrNull()?.id) }
     var editing by remember { mutableStateOf<Partner?>(null) }
     var adding by remember { mutableStateOf(false) }
@@ -65,7 +67,7 @@ fun TrainTogetherDialog(s: AppState, onPlan: (() -> Unit)?, onDismiss: () -> Uni
                 Text(stringResource(if (two) R.string.tp_note else R.string.cp_one_note), style = MaterialTheme.typography.bodySmall)
                 if (two) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilledTonalButton({ phones = true }, Modifier.weight(1f)) { Text(stringResource(R.string.tp_show_qr), maxLines = 2) }
-                    FilledTonalButton({ phones = false }, Modifier.weight(1f)) { Text(stringResource(R.string.tp_scan), maxLines = 2) }
+                    if (!joining) FilledTonalButton({ phones = false }, Modifier.weight(1f)) { Text(stringResource(R.string.tp_scan), maxLines = 2) }
                 }
                 if (!two) Text(stringResource(R.string.cp_who), style = MaterialTheme.typography.titleSmall)
                 if (!two) for (p in s.partners) Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable { who = p.id }
@@ -78,12 +80,14 @@ fun TrainTogetherDialog(s: AppState, onPlan: (() -> Unit)?, onDismiss: () -> Uni
                 }
                 if (!two) TextButton({ adding = true }) { Icon(Icons.Rounded.PersonAdd, null); Text(" " + stringResource(R.string.cp_add)) }
                 val id = (if (!two) who else Link.partnerId.takeIf { link == Link.Status.CONNECTED && Link.host })?.takeIf { w -> s.partners.any { it.id == w } }
-                if (id != null) {
+                if (joining) Text(stringResource(R.string.cp_join_note), style = MaterialTheme.typography.bodySmall)
+                if (joining && !two) Button({ Link.stop(); onDismiss(); who?.let { p -> App.store.update { joinPartner(it, p) } } }, Modifier.fillMaxWidth(), enabled = id != null) { Text(stringResource(R.string.cp_join)) }
+                if (id != null && !joining) {
                     // On one phone a link left open from before must not take this workout.
                     fun pick() { if (!two) Link.stop(); pickPartner(id) }
                     Text(stringResource(R.string.cp_how), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
                     if (onPlan != null) Button({ pick(); onDismiss(); onPlan() }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.cp_plan)) }
-                    FilledTonalButton({ pick(); onDismiss(); openMaker(single = true) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.cp_maker)) }
+                    FilledTonalButton({ pick(); onDismiss(); openMaker(single = true) }, Modifier.fillMaxWidth()) { Text(plainText(R.string.cp_maker, R.string.cp_maker_plain)) }
                     FilledTonalButton({ pick(); onDismiss(); workoutsPage.value = "routines" }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.cp_routine)) }
                     OutlinedButton({
                         if (!two) Link.stop(); onDismiss()

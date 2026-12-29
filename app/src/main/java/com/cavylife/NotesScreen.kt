@@ -226,7 +226,7 @@ fun NotesPage(s: AppState, start: String = "", pickedAtStart: Set<Long> = emptyS
                 act(Icons.Rounded.Delete, R.string.delete) { bin = true }
             }
         } else {
-            if (PC_HERE) act(Icons.Rounded.Computer, R.string.pc_title) { pc = true }
+            act(Icons.Rounded.Computer, R.string.pc_title) { pc = true }
             if (all.isNotEmpty()) TextButton({ picked = all.map { it.id }.toSet() }) { Text(stringResource(R.string.no_pick_all)) }
         }
     }, bottom = {

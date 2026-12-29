@@ -107,7 +107,7 @@
     <string name="n_electro_text">Past 24 hours: a pinch of salt in water, plus magnesium and potassium, helps you feel better.</string>
     <string name="widget_small_name">CavyLife timer</string>
     <string name="widget_wide_name">CavyLife timer + water</string>
-    <string name="widget_small_desc">Your cavy and the fast timer</string>
+    <string name="widget_small_desc">The fast timer</string>
     <string name="widget_wide_desc">Timer, stage and a water button</string>
 
     <string name="me_cavy">Your cavy</string>
@@ -1201,8 +1201,8 @@ So look at the weekly totals and the trend, not single days. For the most even n
     <string name="n_water_title_plain">Time to drink water</string>
     <string name="serious_mode">Serious mode</string>
     <string name="serious_on">Serious mode on</string>
-    <string name="serious_off">Back to cavy mode</string>
-    <string name="serious_note">For using the app in public: no cavy, no animations, calm colours and plain words. Carrots and badges are still earned and show up when you turn it off.</string>
+    <string name="serious_off">Turn serious mode off</string>
+    <string name="serious_note">For using the app in public: no cavy anywhere outside these settings (screens, widgets, notifications), no animations, calm colours and plain words. Carrots and badges are still earned and show up when you turn it off.</string>
     <string name="serious_auto">Turn on during workouts</string>
     <string name="serious_auto_note">Serious while a workout is running, back to normal when it ends.</string>
     <string name="cardio_week">%1$d this week · %2$d min</string>
@@ -2388,7 +2388,8 @@ So look at the weekly totals and the trend, not single days. For the most even n
     <string-array name="hb_breath_steps"><item>Breathe in</item><item>Hold</item><item>Breathe out</item><item>Hold</item></string-array>
     <string-array name="hb_ideas"><item>\#Health</item><item>💧|Glass of water on waking|0|</item><item>🥦|Vegetables at lunch and dinner|0|</item><item>🍎|Eat fruit|2|pieces</item><item>🦷|Brush teeth|2|times</item><item>🧵|Floss|0|</item><item>☀️|Put on sunscreen|0|</item><item>🛏️|Go to bed early|0|</item><item>🌤️|Morning sunlight|10|min</item><item>🍽️|Eat slowly|0|</item><item>\#Movement</item><item>🚶|Walk|20|min</item><item>🤸|Stretch|10|min</item><item>💪|Push-ups|20|times</item><item>🪜|Take the stairs|0|</item><item>🧍|Stand up every hour|0|</item><item>🚲|Ride a bike|0|</item><item>\#Mind</item><item>🧘|Meditate|0|</item><item>🌬️|Breathe calmly|0|</item><item>📖|Read|20|min</item><item>✍️|Write in a journal|0|</item><item>🌼|Three good things|0|</item><item>🌳|Be outdoors|30|min</item><item>🎵|Listen to music, only that|0|</item><item>\#Home</item><item>🛌|Make the bed|0|</item><item>🧹|Tidy up|10|min</item><item>🍲|Cook at home|0|</item><item>🥪|Prepare tomorrow\'s lunch|0|</item><item>🌱|Water the plants|0|</item><item>🗑️|Take out rubbish and recycling|0|</item><item>\#People</item><item>📞|Call family or a friend|0|</item><item>🤗|Give a hug|0|</item><item>💌|Say thank you to someone|0|</item><item>🐾|Play with your pet|0|</item><item>\#Learn and work</item><item>🗣️|Practise a language|15|min</item><item>🎸|Play an instrument|0|</item><item>🧠|Learn something new|0|</item><item>📝|Plan the day|0|</item><item>📥|Clear your inbox|0|</item><item>\#Money and screen</item><item>💶|Write down expenses|0|</item><item>🐷|Put money aside|0|</item><item>📵|Phone-free evening|0|</item><item>📱|No phone at the table|0|</item></string-array>
     <string-array name="calm_names"><item>Slate</item><item>Navy</item><item>Forest green</item><item>Burgundy</item><item>Sand</item><item>Black and white</item></string-array>
-    <string-array name="rn_1_105"><item>Two phones connect again: the search for the other phone never started. Both phones need this version</item><item>Train together on one phone is now the first choice, no connection needed</item><item>Superset: only the set of this round shows, with what comes next</item><item>Distance: add the km to runs, walks, rides and cardio machines, and see the pace</item><item>Long times show minutes and seconds</item></string-array>
+    <string-array name="rn_1_106"><item>Someone can join in the middle of your workout: the ⋮ menu, Train together, on one phone or two</item><item>Serious mode hides the cavy everywhere outside the settings: screens, widgets, sounds and notifications</item><item>A calmer app icon</item><item>Weigh-ins show the time</item><item>The app counts how many people use it, once a month and without knowing who. Off in Me > About</item></string-array>
+    <string-array name="rn_1_105"><item>Two phones connect again: the search for the other phone never started. Both phones need this version</item><item>Train together on one phone is now the first choice, no connection needed</item><item>Superset: only the set of this round shows, with what comes next</item><item>Distance: add the km to runs, walks, rides and cardio machines, and see the pace</item><item>Long times show minutes and seconds</item><item>Tasks, Notes and Habits: a button to the page for the PC</item></string-array>
     <string-array name="rn_1_104"><item>Tasks and notes on the PC: see and change them in the browser, through your own Google Drive. Turn it on in Me, Backup</item><item>A PIN of your own opens locked notes there</item></string-array>
     <string-array name="rn_1_103"><item>The automatic backup to a folder is now made every day, and the last 14 are kept (Me → Backup)</item></string-array>
     <string-array name="rn_1_102"><item>Tasks: opening one brings up the keyboard, so you can go on writing</item><item>Tasks: \"Last changed\" shows the tasks of every list, the latest edited first, in the app and on the widget</item><item>After ticking, adding or opening a task on the widget, the app opens on that same list</item><item>Opening the app from a Tasks or Notes widget and going back now lands on Habits</item><item>The button inside a task now says \"Complete task\"</item><item>Tasks and notes: with the keyboard open, the buttons at the bottom stay in sight</item></string-array>
@@ -2581,4 +2582,16 @@ So look at the weekly totals and the trend, not single days. For the most even n
     <string name="pc_open">Open the page</string>
     <string name="pc_first">Turn it on first in Me, Backup: the page reads your tasks and notes from your own Google Drive.</string>
     <string name="pc_turn_on">Turn it on</string>
+    <string name="cp_join_note">The sets you have done stay yours. The other person joins from the next one.</string>
+    <string name="cp_join">Continue together</string>
+    <string name="wk_no_plan_note_plain">Make your week and each day is planned for you.</string>
+    <string name="cp_maker_plain">Make one for us</string>
+    <string name="fd_setup_note_plain">Your daily calories and protein are worked out from your weight, height, age, goal and workouts.</string>
+    <string name="fd_adjust_down_plain">%1$d kcal taken away: your weight is not moving the way your goal needs.</string>
+    <string name="fd_adjust_up_plain">%1$d kcal added: your weight is moving faster than is healthy for your goal.</string>
+    <string name="comp_used_plain">Used for your calories (Katch-McArdle), protein and water goal.</string>
+    <string name="hb_delete_q_plain">Delete this habit?</string>
+    <string name="tk_delete_done_q_plain">The completed tasks of this list will be deleted.</string>
+    <string name="count_on">Count me once a month</string>
+    <string name="count_note">Once a month the app downloads a tiny file from its GitHub page, so its maker can see how many people use it. Nothing about you or your data is sent.</string>
 </resources>

@@ -11,6 +11,7 @@ import androidx.compose.material.icons.rounded.FitnessCenter
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.TaskAlt
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Pets
 import androidx.compose.material.icons.rounded.ShowChart
 import androidx.compose.material3.Icon
@@ -126,7 +127,7 @@ fun AppScreen(saved: AppState) {
         App.store.update { it.copy(settings = it.settings.copy(notesSeen = BuildConfig.VERSION_CODE)) }
     } else if (s.profile != null) { LevelUpPopup(s); RecapPopup(s); HintPopup() } // one popup at a time: notes first
     // Tamagotchi mode: the whole app is the pet device (the dialogs above still open over it).
-    if (s.settings.tama.on) { TamaScreen(s); return }
+    if (s.petOn()) { TamaScreen(s); return }
     if (gamesOpen.value) androidx.compose.ui.window.Dialog({ gamesOpen.value = false }, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         LaunchedEffect(Unit) { TamaUi.reset(); TamaUi.go("games") }
         TamaScreen(s, gamesOnly = true) { gamesOpen.value = false; TamaUi.reset() }
@@ -154,13 +155,13 @@ fun AppScreen(saved: AppState) {
                         val sub = info != null || (t == Tab.HABITS && (libraryOpen.value || makerOpen.value || exercising && !working && s.has(Module.HABITS))) || (t == Tab.ME && meAreaOpen.value)
                         if (tab == t && !sub) scrollTop[t] = (scrollTop[t] ?: 0) + 1
                         // The secret way in: 10 taps on Home within 4 s.
-                        if (t == Tab.HOME && homeTaps.tap(System.currentTimeMillis())) { switchTama(true); return@NavigationBarItem }
+                        if (t == Tab.HOME && !s.serious() && homeTaps.tap(System.currentTimeMillis())) { switchTama(true); return@NavigationBarItem }
                         tab = t; info = null
                         barTap.value = t to ((barTap.value?.second ?: 0) + 1)
                         when (t) { Tab.ME -> meReset++; Tab.HABITS -> { libraryOpen.value = false; makerOpen.value = false; if (!working) exerciseOpen.value = false }; else -> {} }
                     },
                     // One line always: a long word (Progresso, Exercício) shrinks a little instead of breaking.
-                    icon = { Icon(if (t == Tab.HABITS && !s.has(Module.HABITS)) Icons.Rounded.FitnessCenter else t.icon, null) }, label = { Text(stringResource(if (t == Tab.HABITS && !s.has(Module.HABITS)) R.string.tab_exercise else t.label), maxLines = 1, softWrap = false,
+                    icon = { Icon(if (t == Tab.HABITS && !s.has(Module.HABITS)) Icons.Rounded.FitnessCenter else if (t == Tab.ME && s.serious()) Icons.Rounded.Person else t.icon, null) }, label = { Text(stringResource(if (t == Tab.HABITS && !s.has(Module.HABITS)) R.string.tab_exercise else t.label), maxLines = 1, softWrap = false,
                         autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = MaterialTheme.typography.labelMedium.fontSize)) },
                 )
             }

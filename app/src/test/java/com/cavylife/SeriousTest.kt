@@ -14,6 +14,20 @@ class SeriousTest {
         assertEquals("16h 15m", calm("16h 15m"))
     }
 
+    @Test fun nothingOfTheCavyIsLeft() {
+        val s = AppState().let { it.copy(settings = it.settings.copy(serious = true, restTone = 2, tama = it.settings.tama.copy(on = true))) }
+        val normal = s.copy(settings = s.settings.copy(serious = false))
+        assertFalse(s.petOn()); assertTrue(normal.petOn())
+        assertEquals(0, s.restTone()); assertEquals(2, normal.restTone())
+        assertEquals(R.drawable.ic_stat_plain, statIcon(s)); assertEquals(R.drawable.ic_stat, statIcon(normal))
+    }
+
+    @Test fun theMonthlyCountIsKept() {
+        val s = AppState().let { it.copy(settings = it.settings.copy(countMe = false, counted = "2027-01")) }
+        parseState(s.toJson()).settings.let { assertFalse(it.countMe); assertEquals("2027-01", it.counted) }
+        assertTrue(parseState("{}").settings.countMe)
+    }
+
     @Test fun onBySwitchOrDuringWorkouts() {
         val s = AppState()
         assertFalse(s.serious())

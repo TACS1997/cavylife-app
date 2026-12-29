@@ -938,7 +938,7 @@ fun startWorkout(
 /** Ends the running workout. Unticked sets are dropped; a strength workout with nothing ticked is not kept. */
 fun finishWorkout(s: AppState, now: Long): AppState {
     val w = s.activeWorkout ?: return s
-    val steps = w.steps.map { st -> st.copy(sets = st.sets.filter { it.done }, pSets = st.pSets.filter { it.done }) }.filter { it.sets.isNotEmpty() || it.pSets.isNotEmpty() }
+    val steps = w.steps.map { st -> st.copy(sets = st.sets.filter { it.done && !(w.partner != null && it.skipped()) }, pSets = st.pSets.filter { it.done && !it.skipped() }) }.filter { it.sets.isNotEmpty() || it.pSets.isNotEmpty() }
     val keep = w.activity != Activity.WEIGHTS || steps.isNotEmpty()
     val rest = s.workouts.filter { it.id != w.id }
     return s.copy(workouts = if (keep) rest + w.copy(end = now, steps = steps) else rest, restUntil = 0)

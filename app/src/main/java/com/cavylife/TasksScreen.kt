@@ -273,7 +273,7 @@ fun TasksPage(s: AppState, typed: String = "", showDone: Boolean = false) {
                 if (list.any { it.done == null }) item(R.string.share, Icons.Rounded.Share) { send(ctx, text(view)) }
                 if (st.lists.size > 1 && st.items.any { it.done == null }) item(R.string.tk_share_all, Icons.Rounded.Share) { send(ctx, st.lists.filter { l -> open(st, l.id, now, today).any { it.done == null } }.joinToString("\n\n") { text(it.id) }) }
                 if (canPinTasks(ctx)) item(R.string.tk_pin, Icons.Rounded.Widgets) { pinTasks(ctx, view) }
-                if (PC_HERE) item(R.string.pc_title, Icons.Rounded.Computer) { pc = true }
+                item(R.string.pc_title, Icons.Rounded.Computer) { pc = true }
                 item(R.string.tk_new_list, Icons.Rounded.Add) { newList = true }
                 if (view > 0) item(R.string.tk_rename, Icons.Rounded.Edit) { rename = true }
                 if (done.isNotEmpty() && view > 0) item(R.string.tk_delete_done, Icons.Rounded.DoneAll) { delDone = true }
@@ -329,7 +329,7 @@ fun TasksPage(s: AppState, typed: String = "", showDone: Boolean = false) {
     @Composable fun sure(title: Int, text: Int, close: () -> Unit, go: () -> Unit) = AlertDialog(close, title = { Text(stringResource(title)) }, text = { Text(stringResource(text)) },
         confirmButton = { TextButton({ go(); close() }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) } }, dismissButton = { TextButton(close) { Text(stringResource(R.string.cancel)) } })
     if (delList) sure(R.string.tk_delete_list, R.string.tk_delete_list_q, { delList = false }) { upd { deleteList(it, view) } }
-    if (delDone) sure(R.string.tk_delete_done, R.string.tk_delete_done_q, { delDone = false }) { upd { deleteTasks(it, done.map { t -> t.id }.toSet()) } }
+    if (delDone) sure(R.string.tk_delete_done, if (s.serious()) R.string.tk_delete_done_q_plain else R.string.tk_delete_done_q, { delDone = false }) { upd { deleteTasks(it, done.map { t -> t.id }.toSet()) } }
 }
 
 /** Starred, today, last changed and every list, with how many are left in each. */

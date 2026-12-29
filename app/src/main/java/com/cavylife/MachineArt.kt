@@ -42,7 +42,7 @@ val MACHINE_ART = setOf(
     "cl_slider_hamstring_curl", "cl_slider_mountain_climber", "cl_ghd_situp", "Kettlebell_Halo", "Kettlebell_Halo_With_Overhead_Extension",
 )
 
-private class Art(val c: Canvas, val look: CavyLook, val t: Float) {
+private class Art(val c: Canvas, val look: CavyLook, val t: Float, val plain: Boolean) {
     val p = Paint(Paint.ANTI_ALIAS_FLAG)
     val u = (1 - cos(2 * PI.toFloat() * t)) / 2 // 0 → 1 → 0 over a rep
     val s = sin(2 * PI.toFloat() * t)
@@ -89,6 +89,7 @@ private class Art(val c: Canvas, val look: CavyLook, val t: Float) {
 
     /** The cavy, its feet centred on ([x], [y]), [size] wide, turned [deg] around its feet. */
     fun cavy(x: Float, y: Float, size: Float, deg: Float = 0f, sx: Float = 1f, sy: Float = 1f) {
+        if (plain) return
         c.save()
         c.translate(x, y); c.rotate(deg); c.scale(size * sx, size * sy); c.translate(-0.5f, -0.92f)
         drawCavy(c, 1f, look.copy(scene = false), t)
@@ -108,9 +109,9 @@ private class Art(val c: Canvas, val look: CavyLook, val t: Float) {
 }
 
 /** Draws the picture for exercise [id] (one of [MACHINE_ART]). */
-fun drawMachineArt(c: Canvas, size: Float, look: CavyLook, id: String, t: Float) {
+fun drawMachineArt(c: Canvas, size: Float, look: CavyLook, id: String, t: Float, plain: Boolean = false) { // plain: the machine alone (serious mode)
     c.save(); c.scale(size, size)
-    with(Art(c, look, t)) {
+    with(Art(c, look, t, plain)) {
         when (id) {
             "cl_hip_thrust_machine" -> {
                 floor()
@@ -262,5 +263,6 @@ fun drawMachineArt(c: Canvas, size: Float, look: CavyLook, id: String, t: Float)
 fun ExCavyView(look: CavyLook, e: Ex, modifier: Modifier) {
     if (e.id !in MACHINE_ART) { CavyMoveView(look, drawMoveFor(e), modifier); return }
     val t by rememberInfiniteTransition(label = "art").animateFloat(0f, 1f, infiniteRepeatable(tween(2400, easing = LinearEasing), RepeatMode.Restart), label = "t")
-    ComposeCanvas(modifier.aspectRatio(1f)) { drawIntoCanvas { drawMachineArt(it.nativeCanvas, size.minDimension, look, e.id, t) } }
+    val plain = LocalSerious.current
+    ComposeCanvas(modifier.aspectRatio(1f)) { drawIntoCanvas { drawMachineArt(it.nativeCanvas, size.minDimension, look, e.id, t, plain) } }
 }

@@ -47,6 +47,15 @@ fun withPartnerSets(s: AppState, w: Workout): Workout {
     })
 }
 
+/** A set the partner was not there for (they joined part-way): marked done with nothing in it, and dropped when the workout ends. */
+fun SetLog.skipped() = done && reps == 0
+
+/** Partner [id] joins the running workout: what I have done stays mine alone, every set still to do gets one of theirs. */
+fun joinPartner(s: AppState, id: Long): AppState = if (s.activeWorkout?.partner != null) s else updateActive(s) { w ->
+    withPartnerSets(s, w.copy(partner = id, pTurn = false, steps = w.steps.map { it.copy(pSets = emptyList()) }))
+        .let { x -> x.copy(steps = x.steps.map { st -> st.copy(pSets = st.pSets.mapIndexed { j, q -> if (st.sets[j].done) SetLog(0, done = true, warm = q.warm) else q }) }) }
+}
+
 /**
  * Done on a couples workout. My set: the partner goes next, no rest (their set is my rest). The partner's set: back to
  * me, then the usual rest and moving on, as if my set had just been ticked. Unticking my set works as before.
@@ -207,11 +216,12 @@ fun mergeRejoin(host: Workout, guest: Workout): Workout {
 }
 
 /** The other phone's workout ([wire], host's side) on this phone: replaces the running one, or starts it here. */
-fun applyLinked(s: AppState, wire: Workout, restUntil: Long, guest: Boolean, partner: Long): AppState {
+fun applyLinked(s: AppState, wire: Workout, restUntil: Long, guest: Boolean, partner: Long, now: Long = System.currentTimeMillis()): AppState {
     val local = if (guest) wire.mirrored() else wire
     val w = s.activeWorkout
     val nw = w?.copy(steps = local.steps, current = local.current, pTurn = local.pTurn, name = local.name, pFirst = guest)
-        ?: local.copy(id = maxOf(wire.start, (s.workouts.maxOfOrNull { it.id } ?: 0) + 1), end = null, partner = partner, place = null,
+        // Joined part-way: this phone's workout starts now, not when the other person started.
+        ?: local.copy(start = if (local.steps.any { st -> st.sets.any { it.skipped() } }) now else wire.start, id = maxOf(wire.start, (s.workouts.maxOfOrNull { it.id } ?: 0) + 1), end = null, partner = partner, place = null,
             focus = null, planDay = null, pFirst = guest)
     return s.copy(workouts = if (w == null) s.workouts + nw else s.workouts.map { if (it.id == w.id) nw else it }, restUntil = restUntil)
 }
@@ -247,6 +257,8 @@ private fun stepBackHost(s: AppState): AppState {
     if (j != null) {
         if (st.isTogether()) return set { o -> o.copy(sets = o.sets.mapIndexed { m, q -> if (m == j) q.copy(done = false) else q },
             pSets = o.pSets.mapIndexed { m, q -> if (m == j) q.copy(done = false) else q }) }
+        // A set from before they joined: only mine to undo.
+        if (st.pSets.getOrNull(j)?.skipped() == true) return set { o -> o.copy(sets = o.sets.mapIndexed { m, q -> if (m == j) q.copy(done = false) else q }) }
         return set { o -> o.copy(pSets = o.pSets.mapIndexed { m, q -> if (m == j) q.copy(done = false) else q }) }.let { x -> updateActive(x) { it.copy(pTurn = true) } }
     }
     return if (i > 0) updateActive(s) { it.copy(current = i - 1, pTurn = false) } else s

@@ -62,6 +62,7 @@ data class Settings(
     val backupTree: String? = null,
     val lastBackupAt: Long = 0,
     val lastUpdateCheck: Long = 0,
+    val countMe: Boolean = true, val counted: String = "", // the monthly count: on, and the last month counted ("2027-01")
     val palette: Palette = Palette.HAY,
     val autoAdjust: Boolean = true, // the coach may suggest a new goal (it always asks first)
     val coachHandled: Long = 0, // id of the newest finished fast the coach suggestion was answered for
@@ -257,7 +258,7 @@ fun AppState.toJson(): String {
         .put("settings", JSONObject()
             .put("maxFastMin", st.maxFastMin).put("glassMl", st.glassMl).put("waterTargetMl", st.waterTargetMl ?: NULL)
             .put("dark", st.dark.name).put("awakeFromMin", st.awakeFromMin).put("awakeToMin", st.awakeToMin)
-            .put("backupTree", st.backupTree ?: NULL).put("lastBackupAt", st.lastBackupAt).put("lastUpdateCheck", st.lastUpdateCheck)
+            .put("backupTree", st.backupTree ?: NULL).put("lastBackupAt", st.lastBackupAt).put("lastUpdateCheck", st.lastUpdateCheck).put("countMe", st.countMe).put("counted", st.counted)
             .put("palette", st.palette.name).put("autoAdjust", st.autoAdjust)
             .put("coachHandled", st.coachHandled).put("lastIncreaseAt", st.lastIncreaseAt)
             .put("healthConnect", st.healthConnect).put("lastHcImport", st.lastHcImport)
@@ -333,6 +334,7 @@ private fun parseRaw(json: String): AppState {
             backupTree = s.strOrNull("backupTree"),
             lastBackupAt = s.optLong("lastBackupAt", ds.lastBackupAt),
             lastUpdateCheck = s.optLong("lastUpdateCheck", ds.lastUpdateCheck),
+            countMe = s.optBoolean("countMe", ds.countMe), counted = s.optString("counted", ds.counted),
             palette = s.strOrNull("palette")?.let { runCatching { Palette.valueOf(it) }.getOrNull() } ?: ds.palette,
             autoAdjust = s.optBoolean("autoAdjust", ds.autoAdjust),
             coachHandled = s.optLong("coachHandled", ds.coachHandled),

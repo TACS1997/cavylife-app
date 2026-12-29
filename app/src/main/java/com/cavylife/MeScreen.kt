@@ -108,7 +108,7 @@ private val SEARCH_KEYS = mapOf(
     R.string.how_fasting_works to emptyList(),
     R.string.health_title to emptyList(),
     R.string.me_reset to listOf(R.string.reset_button),
-    R.string.me_about to listOf(R.string.check_updates, R.string.share_app, R.string.feedback, R.string.licences, R.string.whats_new, R.string.github_page),
+    R.string.me_about to listOf(R.string.check_updates, R.string.share_app, R.string.feedback, R.string.licences, R.string.whats_new, R.string.github_page, R.string.count_on),
 )
 
 private fun areaMatches(ctx: android.content.Context, title: Int, q: String) =
@@ -401,6 +401,8 @@ fun MeScreen(s: AppState, modifier: Modifier, reset: Int, startArea: Int? = null
                     val text = ctx.getString(R.string.share_app_text, "https://github.com/TACS1997/cavylife-app/releases/latest/download/CavyLife.apk")
                     ctx.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text), null))
                 }) { Text("📤 " + stringResource(R.string.share_app)) }
+                Toggle(stringResource(R.string.count_on), st.countMe) { v -> upd { it.copy(countMe = v) } }
+                Text(stringResource(R.string.count_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 var fb by remember { mutableStateOf(false) }
                 TextButton({ fb = true }) { Text("💬 " + stringResource(R.string.feedback)) }
                 if (fb) FeedbackDialog { fb = false }
@@ -514,7 +516,7 @@ private fun Group(label: Int, open: Int?, content: @Composable () -> Unit) {
 private fun Header(s: AppState, p: Profile) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         CavyView(cavyLook(s, rememberNow(), ZoneId.systemDefault()), Modifier.size(130.dp), tappable = true, name = p.cavyName)
-        Text(p.cavyName, style = MaterialTheme.typography.headlineSmall)
+        if (!s.serious()) Text(p.cavyName, style = MaterialTheme.typography.headlineSmall)
         Text("${goalName(p.mainGoal)} · ${planName(s.goalMin)}", color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (!s.serious()) Box(Modifier.padding(top = 6.dp)) { LevelBadge(s) }
     }

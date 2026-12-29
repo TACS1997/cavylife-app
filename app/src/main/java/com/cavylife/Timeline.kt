@@ -115,7 +115,7 @@ fun timelineDay(s: AppState, day: LocalDate, zone: ZoneId, now: Long, ledger: Li
         }
         s.stepCounts[day.toString()]?.takeIf { it > 0 }?.let { out += TEntry(minOf(to - 60_000, maxOf(from, now)), TKind.STEPS, it.toLong()) }
     }
-    if (s.has(Module.WARDROBE)) {
+    if (s.has(Module.WARDROBE) && !s.serious()) {
         for (c in ledger) if (c.n > 0 && inDay(c.at)) out += TEntry(c.at, TKind.COINS, c.n.toLong(), text = c.kind)
         for ((id, t) in s.badgeDates) if (inDay(t)) out += TEntry(t, TKind.BADGE, text = id)
     }

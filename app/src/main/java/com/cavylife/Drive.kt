@@ -268,7 +268,7 @@ fun DriveSection(setup: Boolean = false) {
                 else androidx.compose.ui.res.stringResource(R.string.drive_last, java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm").format(java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneId.systemDefault()))) },
                 style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
         }
-        if (PC_HERE && !setup && on) PcSection()
+        if (!setup && on) PcSection()
         if (busy) androidx.compose.material3.LinearProgressIndicator(androidx.compose.ui.Modifier.fillMaxWidth())
         msg?.let { androidx.compose.material3.Text(it, style = androidx.compose.material3.MaterialTheme.typography.bodySmall) }
     }

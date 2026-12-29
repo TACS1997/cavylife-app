@@ -2,7 +2,7 @@ package com.cavylife
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Pets
+import androidx.compose.material.icons.rounded.Work
 import androidx.compose.material.icons.rounded.WorkOutline
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -23,6 +23,19 @@ val LocalSerious = staticCompositionLocalOf { false }
 @Composable
 fun cavyLine(@StringRes cavy: Int, @StringRes plain: Int, name: String, vararg more: Any) =
     if (LocalSerious.current) stringResource(plain, *more) else stringResource(cavy, name, *more)
+
+/** [cavy], or [plain] in serious mode, for lines that speak of the cavy without its name. */
+@Composable
+fun plainText(@StringRes cavy: Int, @StringRes plain: Int, vararg more: Any) = stringResource(if (LocalSerious.current) plain else cavy, *more)
+
+/** The pet device (Tamagotchi mode) is on; serious mode puts it away. */
+fun AppState.petOn() = settings.tama.on && !serious()
+
+/** The icon of a notification in the status bar: a plain clock in serious mode. */
+fun statIcon(s: AppState = App.store.state.value) = if (s.serious()) R.drawable.ic_stat_plain else R.drawable.ic_stat
+
+/** The rest-over sound: a plain beep in place of the cavy's wheek in serious mode. */
+fun AppState.restTone() = settings.restTone.takeUnless { serious() && it == 2 } ?: 0
 
 private val EMOJI = Regex("[\\x{1F000}-\\x{1FAFF}\\x{2600}-\\x{27BF}\\x{2B00}-\\x{2BFF}\\x{2190}-\\x{21FF}\\x{FE0F}\\x{200D}\\x{20E3}]")
 
@@ -50,6 +63,6 @@ fun toggleSerious() = App.store.update { st ->
 fun SeriousButton(s: AppState) {
     val on = s.serious()
     IconButton(::toggleSerious) {
-        Icon(if (on) Icons.Rounded.Pets else Icons.Rounded.WorkOutline, stringResource(if (on) R.string.serious_off else R.string.serious_on))
+        Icon(if (on) Icons.Rounded.Work else Icons.Rounded.WorkOutline, stringResource(if (on) R.string.serious_off else R.string.serious_on))
     }
 }

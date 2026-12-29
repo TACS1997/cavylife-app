@@ -27,7 +27,7 @@ class MainActivity : AppCompatActivity() { // AppCompat: in-app language on Andr
             androidx.compose.runtime.DisposableEffect(keepOn) { view.keepScreenOn = keepOn; onDispose { view.keepScreenOn = false } }
             CavyTheme(s.settings.dark, s.settings.palette, s.serious(), s.settings.calm) {
                 // Tamagotchi mode: every screen and dialog of the app in the pixel style (LCD colours, pixel font).
-                val tama = s.settings.tama.on && s.profile != null
+                val tama = s.petOn() && s.profile != null
                 @Composable fun content() = Surface {
                     // Debug only: `am start ... --ez preview true` shows every cavy look.
                     if (BuildConfig.DEBUG && intent.getBooleanExtra("preview", false)) CavyPreview()

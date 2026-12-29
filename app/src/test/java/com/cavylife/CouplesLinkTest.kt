@@ -53,6 +53,27 @@ class CouplesLinkTest {
         assertTrue(st.sets[0].done && st.pSets[0].done)
     }
 
+    @Test fun joiningPartWayStartsAtTheNextSet() {
+        val mine = listOf(SetLog(8, 60.0, true), SetLog(8, 60.0), SetLog(8, 60.0))
+        val w = Workout(1, T, null, Activity.WEIGHTS, steps = listOf(Step("done", List(2) { SetLog(10, 40.0, true) }), Step("now", mine, restSec = 60)), current = 1)
+        var s = joinPartner(AppState(workouts = listOf(w), partners = listOf(Partner(2, "Ana"))), 2)
+        fun a() = s.activeWorkout!!
+        assertEquals(1, couplesSet(a().steps[1], a().pTurn))
+        // The other phone joins now, and shows the same set as the host's turn.
+        val g = applyLinked(AppState(), send(s), 0, guest = true, partner = 1, now = T + 900_000).activeWorkout!!
+        assertEquals(T + 900_000, g.start); assertTrue(g.pTurn); assertEquals(1, couplesSet(g.steps[1], g.pTurn, g.pFirst))
+        // My set 2, their set 2, then my set 3.
+        s = tickCouples(s, 1, 1, T); assertTrue(a().pTurn); assertEquals(1, couplesSet(a().steps[1], true))
+        s = tickCouples(s, 1, 1, T); assertFalse(a().pTurn); assertEquals(2, couplesSet(a().steps[1], false))
+        // Back: their set 2, my set 2, then my set 1 alone (they were not there for it).
+        val b = couplesBack(couplesBack(couplesBack(s)!!)!!)!!.activeWorkout!!
+        assertFalse(b.pTurn); assertFalse(b.steps[1].sets[0].done)
+        // What they were not there for is not in the finished workout.
+        val end = finishWorkout(s, T + 1_000_000).workouts.single()
+        assertEquals(listOf(0, 1), end.steps.map { it.pSets.size }); assertEquals(listOf(2, 2), end.steps.map { it.sets.size })
+        assertEquals(s, joinPartner(s, 3)) // someone is already in
+    }
+
     @Test fun mirrorTwiceIsTheSame() {
         val w = hostW.copy(pTurn = true)
         assertEquals(w, w.mirrored().mirrored())

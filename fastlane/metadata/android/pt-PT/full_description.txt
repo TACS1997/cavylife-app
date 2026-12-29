@@ -1,6 +1,6 @@
 O CavyLife regista os teus jejuns, comida, exercício e hábitos, com um porquinho-da-índia que reage ao teu dia.
 
-Não tem contas, anúncios nem estatísticas. O que registas fica no telemóvel, com cópia opcional no teu próprio Google Drive.
+Não tem contas nem anúncios. O que registas fica no telemóvel, com cópia opcional no teu próprio Google Drive.
 
 * Temporizador de jejum com objetivos, lembretes e histórico
 * Refeições e alimentos, com leitor de códigos de barras e lista de compras

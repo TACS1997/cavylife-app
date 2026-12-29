@@ -1,6 +1,6 @@
 CavyLife keeps track of your fasts, food, exercise and habits, with a guinea pig that reacts to your day.
 
-It has no accounts, ads or analytics. What you log stays on your phone, with an optional backup to your own Google Drive.
+It has no accounts or ads. What you log stays on your phone, with an optional backup to your own Google Drive.
 
 * Fasting timer with goals, reminders and history
 * Meals and foods, with a barcode scanner and a shopping list
