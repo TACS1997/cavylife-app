@@ -1,5 +1,7 @@
 package com.cavylife
 
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
+import kotlinx.coroutines.isActive
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -186,9 +188,7 @@ fun AppScreen(saved: AppState) {
             val pager = androidx.compose.foundation.pager.rememberPagerState(tabs.indexOf(tab).coerceAtLeast(0)) { tabs.size }
             mainPager = pager; mainTabs = tabs
             androidx.compose.runtime.DisposableEffect(pager) { onDispose { if (mainPager === pager) mainPager = null } }
-            // A bottom-bar tap moves the pager; a swipe moves the tab. Never animate while a finger is moving the pages (that fought the swipe).
-            LaunchedEffect(tab, tabs) { val i = tabs.indexOf(tab); if (i >= 0 && pager.settledPage != i && !pager.isScrollInProgress) pager.animateScrollToPage(i) }
-            LaunchedEffect(pager.settledPage) { tabs.getOrNull(pager.settledPage)?.let { if (it != tab) tab = it } }
+            FollowTab(pager, tab, tabs) { tab = it }
             SnapWhenStuck(pager)
             // Workout, maker and library have their own side swipes.
             val busy = s.activeWorkout != null || makerOpen.value || libraryOpen.value
@@ -213,6 +213,25 @@ private val Tab.label get() = when (this) {
 }
 
 
+
+/** A bottom-bar tap moves the pager; a swipe moves the tab. Never animates while a finger is moving the pages (that fought the swipe). */
+@Composable
+fun FollowTab(pager: androidx.compose.foundation.pager.PagerState, tab: Tab, tabs: List<Tab>, set: (Tab) -> Unit) {
+    // Only a finger counts as "moving": while the pages still slide from the tap before, a new tap must win.
+    val dragged by pager.interactionSource.collectIsDraggedAsState()
+    var going by remember { mutableStateOf(false) } // a tap is moving the pages: where they pass is not a choice
+    LaunchedEffect(tab, tabs) {
+        val i = tabs.indexOf(tab)
+        if (i < 0 || dragged || pager.settledPage == i && !pager.isScrollInProgress) return@LaunchedEffect
+        going = true
+        try { pager.goTo(i) } finally { if (isActive) going = false } // cancelled by the next tap: that one goes on
+    }
+    LaunchedEffect(pager.settledPage, going) { if (!going) tabs.getOrNull(pager.settledPage)?.let { if (it != tab) set(it) } }
+}
+
+/** Slides to the page next door; a page further away opens at once (sliding there had to draw every page between, and looked stuck). */
+suspend fun androidx.compose.foundation.pager.PagerState.goTo(i: Int) =
+    if (kotlin.math.abs(currentPage - i) <= 1) animateScrollToPage(i) else scrollToPage(i)
 
 /** The main-tab pager while main swipe is on (null otherwise). */
 var mainPager: androidx.compose.foundation.pager.PagerState? = null

@@ -106,7 +106,7 @@ private fun ExerciseTabs(s: AppState, modifier: Modifier) {
     Column(modifier) {
         PrimaryTabRow(pager.currentPage) {
             for ((i, r) in listOf(R.string.e_workouts, R.string.e_move, R.string.e_records).withIndex())
-                Tab(pager.currentPage == i, { scope.launch { pager.animateScrollToPage(i) } }, text = { Text(stringResource(r)) })
+                Tab(pager.currentPage == i, { scope.launch { pager.goTo(i) } }, text = { Text(stringResource(r)) })
         }
         HorizontalPager(pager, Modifier.fillMaxSize().keepSwipeInside(), flingBehavior = easySwipe(pager), verticalAlignment = Alignment.Top) { page ->
             Column(Modifier.fillMaxSize().verticalScroll(rememberTopScroll(Tab.HABITS)).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {

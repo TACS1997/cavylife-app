@@ -104,7 +104,7 @@ fun ProgressScreen(s: AppState, modifier: Modifier) {
     Column(modifier) {
         PrimaryScrollableTabRow(pager.currentPage, edgePadding = 0.dp) { // scrolls: four tabs (Timeline) do not fit side by side
             for ((i, r) in pages.withIndex())
-                Tab(pager.currentPage == i, { scope.launch { pager.animateScrollToPage(i) } }, text = { Text(stringResource(r)) })
+                Tab(pager.currentPage == i, { scope.launch { pager.goTo(i) } }, text = { Text(stringResource(r)) })
         }
         HorizontalPager(pager, Modifier.fillMaxSize().keepSwipeInside(), flingBehavior = easySwipe(pager), verticalAlignment = Alignment.Top) { page ->
             if (pages[page] == R.string.p_timeline) { TimelineList(s, Modifier.fillMaxSize().padding(horizontal = 8.dp)); return@HorizontalPager } // its own scrolling list

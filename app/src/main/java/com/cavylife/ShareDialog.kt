@@ -77,7 +77,7 @@ fun ShareDialog(s: AppState, w: Workout, onDismiss: () -> Unit) {
                     Text(stringResource(R.string.share), style = MaterialTheme.typography.titleLarge)
                 }
                 PrimaryTabRow(pager.currentPage) {
-                    for ((i, t) in tabs.withIndex()) Tab(pager.currentPage == i, { scope.launch { pager.animateScrollToPage(i) } }, text = { Text(stringResource(t)) })
+                    for ((i, t) in tabs.withIndex()) Tab(pager.currentPage == i, { scope.launch { pager.goTo(i) } }, text = { Text(stringResource(t)) })
                 }
                 HorizontalPager(pager, Modifier.weight(1f), verticalAlignment = Alignment.Top) { page ->
                     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp),

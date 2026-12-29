@@ -156,7 +156,7 @@ internal fun PlanPage(s: AppState, days: List<String>, byKey: Map<String, PlanOp
                 }
                 if (days.isEmpty()) { EmptyState(stringResource(R.string.plan_none)); return@Column }
                 ScrollableTabRow(pager.currentPage.coerceAtMost(days.lastIndex), edgePadding = 8.dp) {
-                    for ((k, d) in days.withIndex()) Tab(pager.currentPage == k, { scope.launch { pager.animateScrollToPage(k) } }, text = { Text(dayLabel(d, today)) })
+                    for ((k, d) in days.withIndex()) Tab(pager.currentPage == k, { scope.launch { pager.goTo(k) } }, text = { Text(dayLabel(d, today)) })
                 }
                 androidx.compose.foundation.pager.HorizontalPager(pager, Modifier.fillMaxSize()) { k ->
                     val d = days.getOrNull(k)
