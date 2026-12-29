@@ -176,7 +176,7 @@ fun WorkoutsTab(s: AppState) {
                 HalfCard(Icons.Rounded.FitnessCenter, stringResource(R.string.card_last), title,
                     "${dayFmt().format(Instant.ofEpochMilli(w.start).atZone(zone))} · ${fmtClock(w.start, zone)}" +
                         (w.place?.let { id -> s.places.firstOrNull { it.id == id } }?.let { "\n" + placeName(ctx, it) } ?: ""), onClick = { page = true }) {
-                    Text(stringResource(R.string.wk_last_line, sets, ((w.end!! - w.start) / 60_000).toInt()), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.wk_last_line, sets, durationMin(w, 0)), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
                     if (!LocalSerious.current) SetSlices(w, 48.dp)
                     for (st in w.steps.filter { it.kind == "main" }.take(3)) ExDb.byId(ctx, st.exId)?.let {
                         Text("• " + ExDb.name(ctx, it), style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
@@ -192,7 +192,7 @@ fun WorkoutsTab(s: AppState) {
                         val title = w.focus?.let { f -> runCatching { names[Focus.valueOf(f).ordinal] }.getOrNull() } ?: w.name.ifBlank { activityName(ctx, w.activity) }
                         val sets = w.steps.sumOf { st -> st.sets.count { it.done && !it.warm } }
                         Text("$title · ${dayFmt().format(Instant.ofEpochMilli(w.start).atZone(zone))} · " +
-                            stringResource(R.string.wk_last_line, sets, ((w.end!! - w.start) / 60_000).toInt()), fontWeight = FontWeight.SemiBold)
+                            stringResource(R.string.wk_last_line, sets, durationMin(w, 0)), fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

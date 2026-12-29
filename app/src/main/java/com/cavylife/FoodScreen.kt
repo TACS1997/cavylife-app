@@ -60,7 +60,7 @@ fun FoodScreen(s: AppState, modifier: Modifier) {
     fun fastingAsk(go: () -> Unit) { if (day == LocalDate.now(zone) && s.activeFast != null) askFast = go else go() }
     Column(modifier.verticalScroll(rememberTopScroll(Tab.FOOD)).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (s.food.profile == null) { FoodSetup(s, null); return@Column }
-        val t = remember(s.food, s.weights, s.workouts, s.profile) { foodTargets(s, now, zone) }
+        val t = remember(s.food, s.weights, s.workouts, s.profile, day) { foodTargets(s, now, zone, day) }
         val d = remember(s.meals, day) { foodDay(s.meals, day, zone) }
         // Day: ‹ date ›, and the targets button.
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -116,6 +116,7 @@ private fun DaySummary(d: FoodDay, t: Targets) {
             Text(if (left >= 0) stringResource(R.string.fd_left, left) else stringResource(R.string.fd_over, -left),
                 style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = if (left >= 0) Color.Unspecified else MaterialTheme.colorScheme.error)
             Text(stringResource(R.string.fd_eaten, kcal, t.kcal), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (t.moved > 0) Text(stringResource(R.string.fd_moved, t.kcal - t.moved, t.moved), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
             LinearProgressIndicator({ (kcal.toFloat() / t.kcal).coerceIn(0f, 1f) }, Modifier.fillMaxWidth().height(8.dp), color = areaColour(Area.FOOD))
             val mc = macroColours()
             // Where today's kcal came from (protein and carbs 4 kcal/g, fat 9), once something is eaten.
@@ -564,7 +565,7 @@ fun FoodSetup(s: AppState, onDone: (() -> Unit)?) {
     val year = LocalDate.now().year
     val ok = born.toIntOrNull()?.let { it in (year - 100)..(year - 14) } == true && sex != null
     val draft = if (ok) FoodProfile(born.toInt(), sex!!, act, diet, own.toIntOrNull()?.takeIf { it >= 800 }) else null
-    val t = draft?.let { foodTargets(s.copy(food = s.food.copy(profile = it)), System.currentTimeMillis(), ZoneId.systemDefault()) }
+    val t = draft?.let { foodTargets(s.copy(food = s.food.copy(profile = it)), System.currentTimeMillis(), ZoneId.systemDefault(), LocalDate.MIN) }
     val body: @Composable ColumnScope.() -> Unit = {
         Text(plainText(R.string.fd_setup_note, R.string.fd_setup_note_plain), style = MaterialTheme.typography.bodyMedium)
         OutlinedTextField(born, { born = it.filter(Char::isDigit).take(4) }, Modifier.fillMaxWidth(), singleLine = true,
@@ -578,7 +579,8 @@ fun FoodSetup(s: AppState, onDone: (() -> Unit)?) {
             for ((i, l) in stringArrayResource(R.array.fd_diets).withIndex()) OneChip(diet.ordinal == i, { diet = Diet.entries[i] }, { Text(l) })
         }
         numField(stringResource(R.string.fd_own_kcal), own, { own = it.filter(Char::isDigit).take(4) }, Modifier.fillMaxWidth())
-        if (t != null) Text(stringResource(R.string.fd_target_line, t.kcal, t.p, t.c, t.f), style = MaterialTheme.typography.titleSmall, color = LocalAccentText.current)
+        if (t != null) Text(stringResource(R.string.fd_target_line, t.kcal - t.moved, t.p, t.c, t.f), style = MaterialTheme.typography.titleSmall, color = LocalAccentText.current)
+        Text(stringResource(R.string.fd_moved_note), style = MaterialTheme.typography.bodySmall)
         if (s.profile == null) Text(stringResource(R.string.fd_need_profile), color = MaterialTheme.colorScheme.error)
     }
     fun save() { if (draft != null) App.store.update { it.copy(food = it.food.copy(profile = draft)) }; onDone?.invoke() }
@@ -622,6 +624,7 @@ fun FoodCard(s: AppState, now: Long, zone: ZoneId) {
                         LinearProgressIndicator({ (kcal.toFloat() / t.kcal).coerceIn(0f, 1f) }, Modifier.fillMaxWidth(), color = areaColour(Area.FOOD))
                         Text("${stringResource(R.string.fd_protein)} ${d.total.p.roundToInt()}/${t.p} g · ${stringResource(R.string.fd_eaten, kcal, t.kcal)}",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (t.moved > 0) Text(stringResource(R.string.fd_moved, t.kcal - t.moved, t.moved), style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }

@@ -155,7 +155,7 @@ fun shopTips(s: AppState, l: List<ShopItem>, foods: (String) -> Food?, left: Dou
     }
     if (treats.size >= (if (lose) 3 else 4) && treats.size * 4 >= food.size) out += ShopTip(if (lose) "sweets_lose" else "sweets", listOf(treats.size))
     val kcal = l.sumOf { drinkKcal(it, foods(it.key)) }
-    val target = foodTargets(s, now, zone)?.kcal ?: 2000
+    val target = foodTargets(s, now, zone, day = null)?.kcal ?: 2000
     if (kcal >= target * 0.5) out += ShopTip("drinks", listOf((kcal / 10).toInt() * 10, (kcal * 100 / target).toInt()))
     if (food.size >= 6) {
         if (food.none { it.aisle == "veg" || it.aisle == "fruit" }) out += ShopTip("noveg")

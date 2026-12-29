@@ -42,7 +42,7 @@ private val GROUPS = listOf("veg", "fruit", "meat", "fish", "egg", "dairy", "leg
 /** A fresh week plan from today with the current preferences and target; past days are dropped, the shopping list starts again. */
 private fun newPlan(s: AppState, all: List<PlanOption>, foods: Map<String, Food>, zone: ZoneId): AppState {
     val diet = s.food.profile?.diet ?: Diet.BALANCED
-    val kcal = foodTargets(s, System.currentTimeMillis(), zone)?.kcal
+    val kcal = foodTargets(s, System.currentTimeMillis(), zone, day = null)?.kcal
     return s.copy(food = s.food.copy(plan = makePlan(LocalDate.now(zone), all, diet, s.food.prefs, foods, kcal, System.nanoTime(), autoSlots(s)), bought = emptySet(), have = emptySet()))
 }
 
@@ -95,7 +95,7 @@ fun PlanCard(s: AppState, onLog: (List<FoodEntry>, () -> Unit) -> Unit) {
         MealPage(o, pm, onDismiss = { open = null },
             onChange = {
                 App.store.update { st -> st.copy(food = st.food.copy(plan = changePlanned(st.food.plan, i, all, st.food.profile?.diet ?: Diet.BALANCED, st.food.prefs, foods,
-                    foodTargets(st, System.currentTimeMillis(), zone)?.kcal, System.nanoTime(), autoSlots(st)))) }
+                    foodTargets(st, System.currentTimeMillis(), zone, day = null)?.kcal, System.nanoTime(), autoSlots(st)))) }
             },
             onOut = { App.store.update { st -> st.copy(food = st.food.copy(plan = st.food.plan.mapIndexed { j, q -> if (j == i) q.copy(out = !q.out) else q })) } },
             onLog = if (pm.day == today.toString() && !pm.logged && !pm.out) ({ log(i, o, pm); open = null }) else null)

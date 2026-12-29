@@ -79,20 +79,20 @@ import kotlinx.coroutines.launch
 /** The exercise library is open (from the Workouts tab or the 📚 in a workout). */
 val libraryOpen = mutableStateOf(false)
 
-/** Every exercise: search, filter by muscle / gear / my gym / favourites, and a detail page. */
+/** Every exercise: search, filters ([ExFilters]) plus my gym, and a detail page. */
 @Composable
 fun LibraryScreen(s: AppState, modifier: Modifier) {
     val ctx = LocalContext.current
     var q by remember { mutableStateOf("") }
-    var muscles by remember { mutableStateOf(setOf<String>()) }
-    var gears by remember { mutableStateOf(setOf<String>()) }
+    var f by remember { mutableStateOf(ExFilter()) }
     var titleAlpha by remember { mutableFloatStateOf(0f) }
     var mine by remember { mutableStateOf(false) }
-    var favs by remember { mutableStateOf(false) }
     var detail by remember { mutableStateOf<Ex?>(null) }
     BackHandler { if (detail != null) { detail = null; titleAlpha = 0f } else libraryOpen.value = false }
     val place = s.places.firstOrNull { it.id == s.settings.lastPlace } ?: s.places.firstOrNull()
     val all = remember(s.ownExercises) { ExDb.all(ctx).map { it to ExDb.name(ctx, it) }.sortedBy { it.second } }
+    val pool = remember(all) { all.map { it.first } }
+    val done = remember(s.workouts) { doneExercises(s.workouts) }
     val texts = remember(all) { all.associate { it.first.id to exSearchTexts(ctx, it.first) } }
 
     Column(modifier) {
@@ -108,29 +108,15 @@ fun LibraryScreen(s: AppState, modifier: Modifier) {
         if (d != null) { ExDetail(s, d, { titleAlpha = it }) { detail = null; titleAlpha = 0f }; return@Column }
         val shown = all.filter { (e, n) ->
             matches(q, texts[e.id].orEmpty()) &&
-                (muscles.isEmpty() || e.primary.any { it in muscles } || e.secondary.any { it in muscles }) &&
-                (gears.isEmpty() || gearFor(e).any { grp -> grp.any { it in gears } } || ("body" in gears && gearFor(e).isEmpty())) &&
-                (!mine || place == null || gearOk(e, place.equipment)) && (!favs || e.id in s.settings.favs)
-        }.sortedByDescending { it.first.id in s.settings.favs } // favourites first, then A-Z
+                f.ok(e, s.settings.favs, done) && (!mine || place == null || gearOk(e, place.equipment))
+        }.sortedWith(compareByDescending<Pair<Ex, String>> { it.first.id in s.settings.favs }.thenByDescending { f.main(it.first) }) // favourites, the picked muscle as the main one, A-Z
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             OutlinedTextField(q, { q = it }, label = { Text(stringResource(R.string.search)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            val byName = remember { ExDb.all(ctx).associateBy { it.name } }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MultiDropdown(stringResource(R.string.lib_muscle), MUSCLES, muscles, { muscles = it }, { muscleName(ctx, it) }, Modifier.weight(1f)) { m ->
-                    MiniBody(setOf(m), Modifier.size(36.dp))
-                }
-                MultiDropdown(stringResource(R.string.lib_gear), GEAR, gears, { gears = it }, { gearName(ctx, it) }, Modifier.weight(1f)) { g ->
-                    GEAR_PHOTO[g]?.let { byName[it] }?.let { ExPhoto(it, Modifier.size(36.dp), zoom = false) }
-                }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                place?.let { ManyChip(mine, { mine = !mine }, { Text("🏋️ " + placeName(ctx, it)) }) }
-                ManyChip(favs, { favs = !favs }, { Text("⭐") })
-            }
-            Text(stringResource(R.string.lib_count, shown.size), style = MaterialTheme.typography.bodySmall)
         }
         // Same list as every exercise picker: photo cards, ☆ and ⓘ; tapping one opens it.
-        ExerciseGrid(shown.map { it.first }, Modifier.fillMaxSize(), top = listOf(q, muscles, gears, mine, favs), onInfo = { detail = it }) { detail = it }
+        ExerciseGrid(shown.map { it.first }, Modifier.fillMaxSize(), top = listOf(q, f, mine), header = {
+            ExFilters(f, pool, shown.size, chips = { place?.let { ManyChip(mine, { mine = !mine }, { Text("🏋️ ".calmIf() + placeName(ctx, it)) }) } }) { f = it }
+        }, onInfo = { detail = it }) { detail = it }
     }
 }
 
@@ -254,21 +240,21 @@ fun PhotoViewer(e: Ex, onDismiss: () -> Unit) {
     }
 }
 
-/** A dropdown button ("Muscle: Any ▾" / "Muscle: 2 ▾") whose list has a tick box per value; it stays open while ticking. */
+/** A dropdown button ("Muscle ▾" / "Muscle: 2 ▾") whose list has a tick box per value; it stays open while ticking. */
 @Composable
 fun <T> MultiDropdown(label: String, values: List<T>, sel: Set<T>, set: (Set<T>) -> Unit, name: (T) -> String, modifier: Modifier,
-                      icon: @Composable (T) -> Unit) {
+                      any: String? = null, icon: (@Composable (T) -> Unit)? = null) {
     var open by remember { mutableStateOf(false) }
     Box(modifier) {
         OutlinedButton({ open = true }, Modifier.fillMaxWidth()) {
-            Text("$label: " + when (sel.size) { 0 -> stringResource(R.string.lib_any); 1 -> name(sel.first()); else -> "${sel.size}" },
+            Text(when (sel.size) { 0 -> any ?: label; 1 -> name(sel.first()); else -> "$label: ${sel.size}" },
                 Modifier.weight(1f), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             Icon(Icons.Rounded.ArrowDropDown, null)
         }
         DropdownMenu(open, { open = false }) {
-            DropdownMenuItem({ Text(stringResource(R.string.lib_any), fontWeight = FontWeight.SemiBold) }, { set(emptySet()); open = false })
+            DropdownMenuItem({ Text(any ?: stringResource(R.string.lib_any), fontWeight = FontWeight.SemiBold) }, { set(emptySet()); open = false })
             for (v in values) DropdownMenuItem({ Text(name(v)) }, { set(if (v in sel) sel - v else sel + v) },
-                leadingIcon = { icon(v) }, trailingIcon = { Checkbox(v in sel, { set(if (v in sel) sel - v else sel + v) }) })
+                leadingIcon = icon?.let { { it(v) } }, trailingIcon = { Checkbox(v in sel, { set(if (v in sel) sel - v else sel + v) }) })
         }
     }
 }

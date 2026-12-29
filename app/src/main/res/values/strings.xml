@@ -1281,7 +1281,6 @@ So look at the weekly totals and the trend, not single days. For the most even n
     <string name="ring_open">Open</string>
     <string name="es_machine_rest">Extra rest when changing exercise</string>
     <string name="es_machine_rest_hint">Time to walk to the next machine, added to the rest after the last set of an exercise.</string>
-    <string name="same_muscle">Same muscle</string>
     <string-array name="rn_1_30">
         <item>Took the stairs: log flights from Home, Move, the exercise widget or the notification. Daily goal, calories, carrots and badges</item>
         <item>The Home ring shows what you did: workouts, stairs, medicine, meals, hunger and water. Tap one to see it or open it</item>
@@ -2388,6 +2387,9 @@ So look at the weekly totals and the trend, not single days. For the most even n
     <string-array name="hb_breath_steps"><item>Breathe in</item><item>Hold</item><item>Breathe out</item><item>Hold</item></string-array>
     <string-array name="hb_ideas"><item>\#Health</item><item>💧|Glass of water on waking|0|</item><item>🥦|Vegetables at lunch and dinner|0|</item><item>🍎|Eat fruit|2|pieces</item><item>🦷|Brush teeth|2|times</item><item>🧵|Floss|0|</item><item>☀️|Put on sunscreen|0|</item><item>🛏️|Go to bed early|0|</item><item>🌤️|Morning sunlight|10|min</item><item>🍽️|Eat slowly|0|</item><item>\#Movement</item><item>🚶|Walk|20|min</item><item>🤸|Stretch|10|min</item><item>💪|Push-ups|20|times</item><item>🪜|Take the stairs|0|</item><item>🧍|Stand up every hour|0|</item><item>🚲|Ride a bike|0|</item><item>\#Mind</item><item>🧘|Meditate|0|</item><item>🌬️|Breathe calmly|0|</item><item>📖|Read|20|min</item><item>✍️|Write in a journal|0|</item><item>🌼|Three good things|0|</item><item>🌳|Be outdoors|30|min</item><item>🎵|Listen to music, only that|0|</item><item>\#Home</item><item>🛌|Make the bed|0|</item><item>🧹|Tidy up|10|min</item><item>🍲|Cook at home|0|</item><item>🥪|Prepare tomorrow\'s lunch|0|</item><item>🌱|Water the plants|0|</item><item>🗑️|Take out rubbish and recycling|0|</item><item>\#People</item><item>📞|Call family or a friend|0|</item><item>🤗|Give a hug|0|</item><item>💌|Say thank you to someone|0|</item><item>🐾|Play with your pet|0|</item><item>\#Learn and work</item><item>🗣️|Practise a language|15|min</item><item>🎸|Play an instrument|0|</item><item>🧠|Learn something new|0|</item><item>📝|Plan the day|0|</item><item>📥|Clear your inbox|0|</item><item>\#Money and screen</item><item>💶|Write down expenses|0|</item><item>🐷|Put money aside|0|</item><item>📵|Phone-free evening|0|</item><item>📱|No phone at the table|0|</item></string-array>
     <string-array name="calm_names"><item>Slate</item><item>Navy</item><item>Forest green</item><item>Burgundy</item><item>Sand</item><item>Black and white</item></string-array>
+    <string-array name="lib_types"><item>Strength</item><item>Powerlifting</item><item>Olympic weightlifting</item><item>Strongman</item><item>Jumps and power</item><item>Cardio</item><item>Stretching</item></string-array>
+    <string-array name="lib_levels"><item>Beginner</item><item>Intermediate</item><item>Advanced</item></string-array>
+    <string-array name="rn_1_108"><item>Filters whenever you pick an exercise: muscle, equipment, type, level, favourites and done before</item><item>The exercise library has the same filters</item><item>Joined workouts are one workout: the same exercise keeps all its sets, and time logged twice counts once</item><item>A Join button on every workout, to add others from the same day</item><item>New page to edit a workout, with a card per exercise</item><item>Food: the kcal of the day\'s exercise are added to what you can still eat</item></string-array>
     <string-array name="rn_1_107"><item>Notifications use the new icon</item></string-array>
     <string-array name="rn_1_106"><item>Someone can join in the middle of your workout: the ⋮ menu, Train together, on one phone or two</item><item>Serious mode hides the cavy everywhere outside the settings: screens, widgets, sounds and notifications</item><item>A calmer app icon</item><item>Weigh-ins show the time</item><item>The app counts how many people use it, once a month and without knowing who. Off in Me > About</item></string-array>
     <string-array name="rn_1_105"><item>Two phones connect again: the search for the other phone never started. Both phones need this version</item><item>Train together on one phone is now the first choice, no connection needed</item><item>Superset: only the set of this round shows, with what comes next</item><item>Distance: add the km to runs, walks, rides and cardio machines, and see the pace</item><item>Long times show minutes and seconds</item><item>Tasks, Notes and Habits: a button to the page for the PC</item></string-array>
@@ -2595,4 +2597,20 @@ So look at the weekly totals and the trend, not single days. For the most even n
     <string name="tk_delete_done_q_plain">The completed tasks of this list will be deleted.</string>
     <string name="count_on">Count me once a month</string>
     <string name="count_note">Once a month the app downloads a tiny file from its GitHub page, so its maker can see how many people use it. Nothing about you or your data is sent.</string>
+    <string name="lib_type">Type</string>
+    <string name="lib_level">Level</string>
+    <string name="lib_favs">Favourites</string>
+    <string name="lib_done">Done before</string>
+    <string name="lib_clear">Clear filters</string>
+    <string name="lib_same">Same muscle</string>
+    <string name="ed_joined">This workout was joined from several entries. To change their length or effort, split it first.</string>
+    <string name="ed_change">Change exercise</string>
+    <string name="ed_up">Move up</string>
+    <string name="ed_down">Move down</string>
+    <string name="ed_leave">Discard the changes?</string>
+    <string name="ed_stay">Keep editing</string>
+    <string name="join_with">Join with…</string>
+    <string name="split_done">Split into the original entries</string>
+    <string name="fd_moved">Goal %1$d + exercise %2$d kcal</string>
+    <string name="fd_moved_note">Your goal grows on the days you train: the kcal of the day\'s exercise are added to it.</string>
 </resources>

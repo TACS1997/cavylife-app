@@ -153,7 +153,7 @@ fun ExInfoDialog(e: Ex, onDismiss: () -> Unit, onPick: (() -> Unit)?) {
     }
 }
 
-/** Pick an exercise: full screen, search (both languages), 🎲 pick for me, new own exercise, then the grid. */
+/** Pick an exercise: full screen, search (both languages), filters, 🎲 pick for me, new own exercise, then the grid. */
 @Composable
 fun ExercisePicker(options: List<Ex>, onDismiss: () -> Unit, surprise: Boolean = false, others: List<Ex> = emptyList(), onPick: (Ex) -> Unit) {
     val ctx = LocalContext.current
@@ -162,46 +162,38 @@ fun ExercisePicker(options: List<Ex>, onDismiss: () -> Unit, surprise: Boolean =
     val options = remember { options }
     val others = remember { others }
     var q by remember { mutableStateOf("") }
-    // Swapping: same muscle first; the chips switch to any other muscle, and search looks through everything.
-    var muscle by remember { mutableStateOf<String?>(null) }
-    val searching = q.isNotBlank()
-    val pool = remember(searching, muscle) { when {
-        others.isEmpty() -> options
-        searching -> options + others.filter { o -> options.none { it.id == o.id } }
-        muscle == null -> options
-        else -> others.filter { it.primary.firstOrNull() == muscle }
-    } }
+    // Swapping: the same muscle until another one is picked or searched for, then everything.
+    var f by remember { mutableStateOf(ExFilter()) }
+    val wide = q.isNotBlank() || f.muscles.isNotEmpty()
+    val every = remember { (options + others).distinctBy { it.id } }
+    val pool = if (wide) every else options
     var newOwn by remember { mutableStateOf(false) }
     if (newOwn) OwnExerciseDialog { newOwn = false }
     val optionIds = remember { options.map { it.id }.toSet() }
     val named = remember(pool) { pool.sortedBy { ExDb.name(ctx, it) }.sortedByDescending { it.id in optionIds } }
     val texts = remember(pool) { pool.associate { it.id to exSearchTexts(ctx, it) } }
     val favs = App.store.state.value.settings.favs
-    // Favourites first, then A-Z.
-    val shown = remember(named, q, favs) { named.filter { matches(q, texts[it.id].orEmpty()) }.sortedByDescending { it.id in favs } }
+    val st = App.store.state.value
+    val done = remember(st.workouts) { doneExercises(st.workouts) }
+    // Favourites first, then the picked muscle as the main one, then A-Z.
+    val shown = remember(named, q, favs, f, done) { named.filter { f.ok(it, favs, done) && matches(q, texts[it.id].orEmpty()) }.sortedWith(compareByDescending<Ex> { it.id in favs }.thenByDescending { f.main(it) }) }
     Dialog(onDismiss, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column {
                 Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onDismiss) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back)) }
-                    Text(stringResource(if (surprise && muscle == null) R.string.pick_same_muscle else R.string.pick_exercise), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                    Text(stringResource(if (surprise && !wide) R.string.pick_same_muscle else R.string.pick_exercise), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                     TextButton({ newOwn = true }) { Icon(Icons.Rounded.Add, null); Text(stringResource(R.string.new_exercise)) }
                 }
                 Column(Modifier.padding(horizontal = 12.dp)) {
-                    if (surprise && pool.isNotEmpty()) Button({ onPick(pool.random()) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.pick_for_me)) }
-                    if (others.isNotEmpty()) {
-                        val same = options.firstOrNull()?.primary?.firstOrNull()
-                        val muscles = remember { others.mapNotNull { it.primary.firstOrNull() }.distinct().filter { it != same }.sortedBy { muscleName(ctx, it) } }
-                        ScrollRow(Modifier.padding(vertical = 6.dp)) {
-                            OneChip(muscle == null, { muscle = null }, { Text(stringResource(R.string.same_muscle)) })
-                            for (m in muscles) OneChip(muscle == m, { muscle = m }, { Text(muscleName(ctx, m)) })
-                        }
-                    }
+                    if (surprise && shown.isNotEmpty()) Button({ onPick(shown.random()) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.pick_for_me)) }
                     OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(R.string.search)) },
                         leadingIcon = { Icon(Icons.Rounded.Search, null) })
-                    if (shown.isEmpty()) Text(stringResource(R.string.no_exercises), Modifier.padding(top = 8.dp))
                 }
-                ExerciseGrid(shown, Modifier.fillMaxSize(), top = q to muscle, onPick = onPick)
+                // The filters scroll away with the list, so it keeps the whole screen.
+                ExerciseGrid(shown, Modifier.fillMaxSize(), top = listOf(q, f), header = {
+                    ExFilters(f, every, shown.size, anyMuscle = if (others.isEmpty()) null else stringResource(R.string.lib_same)) { f = it }
+                }, onPick = onPick)
             }
         }
     }

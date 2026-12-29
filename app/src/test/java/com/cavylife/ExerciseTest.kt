@@ -395,6 +395,26 @@ class ExerciseTest {
         assertEquals(150, back.workouts[1].avgHr)
     }
 
+    @Test fun joinedIsOneWorkout() {
+        fun sets(vararg kg: Double) = kg.map { SetLog(8, it, true) }
+        val gym = Workout(1, T, T + 37 * M, Activity.WEIGHTS, steps = listOf(Step("Bike", listOf(SetLog(900, done = true)), timed = true), Step("Bench", sets(40.0))))
+        val watch = Workout(2, T + 5 * M, T + 36 * M, Activity.RUN, avgHr = 169)
+        val later = Workout(3, T + 3 * H, T + 3 * H + 4 * M, Activity.WEIGHTS, steps = listOf(Step("Bench", sets(45.0, 50.0))))
+        val walk = Workout(4, T + 4 * H, T + 4 * H + 20 * M, Activity.WALK)
+        val s = AppState(workouts = listOf(gym, watch, later, walk))
+        assertEquals(listOf(2L, 3L, 4L), sameDay(s, gym, java.time.ZoneOffset.UTC).map { it.id })
+        val w = joinWorkouts(s, setOf(1L, 2L, 3L)).workouts.first { it.id == 1L }
+        assertEquals(listOf("Bike", "Bench"), w.steps.map { it.exId }) // the same exercise once, with every set
+        assertEquals(listOf(40.0, 45.0, 50.0), w.steps[1].sets.map { it.kg })
+        assertEquals(41, durationMin(w, 0)) // 37 + 4 min: not the hours between, nor the watch's time twice
+        // 31 min at the run's kcal, the other 6 at the gym's, and the later 4 min.
+        val g = kcal(gym, 80.0, 0); val r = kcal(watch, 80.0, 0)
+        assertEquals(r + g * 6.0 / 37 + kcal(later, 80.0, 0), kcal(w, 80.0, 0).toDouble(), 1.0)
+        assertEquals(kcalOf(listOf(gym, watch), 80.0, 0), kcalOf(joinWorkouts(s, setOf(1L, 2L)).workouts.first().parts, 80.0, 0))
+        assertEquals(emptyList<Workout>(), ownParts(w)); assertEquals(169, heartOf(w))
+        assertEquals(listOf(4L), ownParts(joinWorkouts(s, setOf(1L, 2L, 4L)).workouts.first()).map { it.id }) // a walk of its own stays
+    }
+
     @Test fun adjustPlannedWorkoutForToday() {
         val steps = listOf(Step("Squat", List(3) { SetLog(10) }), Step("Push-Up", List(3) { SetLog(10) }))
         val gear = setOf("body")

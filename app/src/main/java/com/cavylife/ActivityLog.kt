@@ -117,6 +117,9 @@ private fun DuplicateCard(s: AppState, ids: List<Long>) {
     }
 }
 
+/** Undo bars started on a page that closes right after. */
+private val undoScope = kotlinx.coroutines.MainScope()
+
 /** Join, with Undo for a few seconds (Split stays in the entry afterwards). */
 private fun joinWithUndo(scope: kotlinx.coroutines.CoroutineScope, ctx: android.content.Context, ids: Set<Long>) {
     val first = App.store.state.value.workouts.filter { it.id in ids }.minByOrNull { it.start }?.id ?: return
@@ -155,7 +158,7 @@ private fun LogRow(s: AppState, w: Workout, selected: Boolean?, onClick: () -> U
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f)) {
             ScrollText(workoutTitle(ctx, w), fontWeight = FontWeight.SemiBold)
-            val hr = w.avgHr?.let { " · ❤️ $it" } ?: ""
+            val hr = heartOf(w)?.let { " · ❤️ $it" } ?: ""
             Text("${fmt.format(Instant.ofEpochMilli(w.start).atZone(zone))} ${fmtClock(w.start, zone)} · ${lengthText(w, 0)} · ~${kcal(w, metKg(s), 0)} kcal$hr" +
                 (s.partners.firstOrNull { it.id == w.partner }?.let { " · 💞 ${it.name}".calmIf() } ?: ""),
                 style = MaterialTheme.typography.bodySmall)
@@ -220,86 +223,6 @@ fun restoreWorkouts(s: AppState, ws: List<Workout>) =
     s.copy(workouts = (s.workouts + ws.filter { w -> s.workouts.none { it.id == w.id } }).sortedBy { it.start }, hcGone = s.hcGone - ws.mapNotNull { it.hcId }.toSet())
 
 
-/** Add or edit an entry: type, start, length, intensity; for a gym workout also its exercises and sets. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun LogEditDialog(w: Workout?, onDismiss: () -> Unit) {
-    val ctx = LocalContext.current
-    val zone = ZoneId.systemDefault()
-    var activity by remember { mutableStateOf(w?.activity ?: Activity.WALK) }
-    var name by remember { mutableStateOf(w?.name ?: "") }
-    var minutes by remember { mutableStateOf(w?.let { durationMin(it, 0).toString() } ?: "30") }
-    var intensity by remember { mutableIntStateOf(w?.intensity ?: 1) }
-    var start by remember { mutableStateOf(w?.start ?: (System.currentTimeMillis() - 30 * 60_000L)) }
-    var km by remember { mutableDoubleStateOf(w?.km ?: 0.0) }
-    var pickTime by remember { mutableStateOf(false) }
-    var adding by remember { mutableStateOf(false) }
-    val steps = remember { mutableStateListOf(*(w?.steps ?: emptyList()).toTypedArray()) }
-    val min = minutes.toIntOrNull()?.takeIf { it in 1..1440 }
-    val fmt = dayFmt()
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(if (w == null) R.string.log_activity else R.string.edit_entry)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    for (a in Activity.entries - Activity.STAIRS) OneChip(activity == a, { activity = a }, { Text("${activityEmoji(a)} ${activityName(ctx, a)}".calmIf()) })
-                }
-                if (activity == Activity.OTHER) OutlinedTextField(name, { name = it.take(30) }, label = { Text(stringResource(R.string.activity_name)) }, singleLine = true)
-                TextButton({ pickTime = true }) { Text(stringResource(R.string.started_at, "${fmt.format(Instant.ofEpochMilli(start).atZone(zone))} ${fmtClock(start, zone)}")) }
-                NumField(minutes, { minutes = it }, stringResource(R.string.minutes))
-                if (activity.goesFar()) KmField(km) { km = it }
-                IntensityChips(intensity) { intensity = it }
-                if (activity == Activity.WEIGHTS) {
-                    Text(stringResource(R.string.exercises), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp))
-                    for ((i, st) in steps.withIndex()) {
-                        val e = ExDb.byId(ctx, st.exId)
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(e?.let { ExDb.name(ctx, it) } ?: st.exId, Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
-                            IconButton({ steps.removeAt(i) }) { Icon(Icons.Rounded.Delete, stringResource(R.string.delete), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
-                        }
-                        for ((j, set) in st.sets.withIndex()) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            fun put(n: SetLog) { steps[i] = st.copy(sets = st.sets.mapIndexed { k, o -> if (k == j) n else o }) }
-                            if (e?.category == "cardio" && st.timed) {
-                                SmallNum(fmtKg(set.reps / 60.0), "min", Modifier.weight(1f)) { v -> v.toNum()?.let { put(set.copy(reps = Math.round(it * 60).toInt().coerceIn(1, 36_000))) } }
-                                KmField(set.km, Modifier.weight(1f), st.sets.size) { put(set.copy(km = it)) }
-                            } else SmallNum("${set.reps}", if (st.timed) "s" else stringResource(R.string.reps), Modifier.weight(1f)) { v -> v.toIntOrNull()?.let { put(set.copy(reps = it.coerceIn(1, if (st.timed) 3600 else 999))) } }
-                            if (!st.timed) SmallNum(wNum(set.kg), wUnit(), Modifier.weight(1f)) { v -> v.toNum()?.let { put(set.copy(kg = typedKg(it.coerceAtLeast(0.0)))) } }
-                            IconButton({ steps[i] = st.copy(sets = st.sets.filterIndexed { k, _ -> k != j }) }) { Icon(Icons.Rounded.Close, stringResource(R.string.delete)) }
-                        }
-                        TextButton({ steps[i] = st.copy(sets = st.sets + (st.sets.lastOrNull() ?: SetLog(st.repsLo)).again().copy(done = true)) }) {
-                            Icon(Icons.Rounded.Add, null); Text(stringResource(R.string.add_set))
-                        }
-                    }
-                    TextButton({ adding = true }) { Icon(Icons.Rounded.Add, null); Text(stringResource(R.string.add_exercise)) }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton({
-                val base = w ?: Workout(System.currentTimeMillis(), start, null, activity)
-                val kept = if (activity == Activity.WEIGHTS) steps.map { it.copy(sets = it.sets.map { x -> x.copy(done = true) }) }.filter { it.sets.isNotEmpty() } else base.steps
-                App.store.update { logWorkout(it, base.copy(start = start, end = start + min!! * 60_000L, activity = activity,
-                    name = if (activity == Activity.OTHER) name.trim() else base.name.takeIf { activity == base.activity }.orEmpty(), intensity = intensity, steps = kept, km = if (activity.goesFar()) km else if (activity == base.activity) base.km else 0.0)) }
-                onDismiss()
-            }, enabled = min != null && (activity != Activity.OTHER || name.isNotBlank())) { Text(stringResource(R.string.save)) }
-        },
-        dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
-    )
-    if (pickTime) TimeDialog(stringResource(R.string.started), "", start, { pickTime = false }) { start = it; pickTime = false; null }
-    if (adding) ExercisePicker(remember { ExDb.all(ctx) }, { adding = false }) { e ->
-        steps.add(Step(e.id, listOf(SetLog(10, 0.0, true)), timed = e.timedOwn || e.category == "stretching")); adding = false
-    }
-}
-
-/** A small number box that saves as you type (blank or bad input is ignored). */
-@Composable
-private fun SmallNum(value: String, unit: String, modifier: Modifier, set: (String) -> Unit) {
-    var t by remember(value) { mutableStateOf(value) }
-    OutlinedTextField(t, { t = it.take(6); set(it.replace(',', '.')) }, modifier, singleLine = true, suffix = { Text(unit) },
-        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal))
-}
-
 /** Delete [n] entries? (they can still be brought back with Undo right after). */
 @Composable
 fun ConfirmDelete(n: Int, onDismiss: () -> Unit, onYes: () -> Unit) = AlertDialog(
@@ -351,6 +274,8 @@ fun WorkoutPage(s: AppState, w: Workout, onDismiss: () -> Unit) {
     var editing by remember { mutableStateOf(false) }
     var sharing by remember { mutableStateOf(false) }
     var askDelete by remember { mutableStateOf(false) }
+    var joining by remember { mutableStateOf(false) }
+    if (joining) JoinDialog(s, w, { joining = false }) { ids -> joining = false; joinWithUndo(undoScope, ctx, ids); onDismiss() }
     val recList = remember(s.workouts) { records(s.workouts).filter { it.at == w.start } }
     val recs = recList.map { it.exId }.toSet()
     var showRecs by remember { mutableStateOf(false) }
@@ -392,14 +317,11 @@ fun WorkoutPage(s: AppState, w: Workout, onDismiss: () -> Unit) {
                     if (main.isNotEmpty() && !LocalSerious.current) SetSlices(w, 140.dp, Modifier.align(Alignment.CenterHorizontally).padding(bottom = 4.dp), tappable = true) // one slice per set, one colour per exercise
                     Text(stringResource(R.string.today_move, durationMin(w, 0), kcal(w, metKg(s), 0)))
                     paceText(w)?.let { Text(it) }
-                    if (main.isNotEmpty()) Text(stringResource(R.string.wp_sets_volume, sets, "%.0f".format(volume)))
-                    if (w.avgHr != null) Text(stringResource(R.string.heart_rate, w.avgHr, w.maxHr ?: w.avgHr))
+                    if (main.any { !it.timed }) Text(stringResource(R.string.wp_sets_volume, sets, "%.0f".format(volume)))
+                    heartOf(w)?.let { Text(stringResource(R.string.heart_rate, it, w.maxHr ?: it)) }
                     if (recs.isNotEmpty()) Text(("🏆 " + stringResource(R.string.wp_records, recs.size)).calmIf() + " ›", Modifier.clickable { showRecs = true },
                         color = LocalAccentText.current, fontWeight = FontWeight.SemiBold)
                     if (w.source == "healthconnect") Text(stringResource(R.string.from_hc), style = MaterialTheme.typography.bodySmall)
-                    // A joined entry: each part with its own time and calories.
-                    for (pt in w.parts.filter { it.steps.isEmpty() }) Text("${pt.emoji.ifEmpty { activityEmoji(pt.activity) }} ${activityName(ctx, pt)} · ${fmtClock(pt.start, zone)} · " +
-                        ("${lengthText(pt, 0)} · ~${kcal(pt, metKg(s), 0)} kcal" + (pt.avgHr?.let { " · ❤️ $it" } ?: "")).calmIf(), fontWeight = FontWeight.SemiBold)
                 }
                 // Couples: what the partner did, exercise by exercise.
                 s.partners.firstOrNull { it.id == w.partner }?.let { p -> Part(stringResource(R.string.cp_with, p.name)) {
@@ -412,12 +334,21 @@ fun WorkoutPage(s: AppState, w: Workout, onDismiss: () -> Unit) {
                     MiniBody(muscles, Modifier.fillMaxWidth().height(180.dp))
                     Text(muscles.joinToString(" · ") { muscleName(ctx, it) }, style = MaterialTheme.typography.bodySmall)
                 }
-                if (w.steps.isNotEmpty()) Part(stringResource(R.string.wp_exercises)) {
+                if (w.steps.isNotEmpty() || w.parts.isNotEmpty()) Part(stringResource(R.string.wp_exercises)) {
+                    // A joined entry: its runs, walks... stand in the list too, before or after the gym part.
+                    val gymAt = w.parts.firstOrNull { it.steps.isNotEmpty() }?.start ?: 0
+                    val (before, after) = ownParts(w).partition { it.start < gymAt }
+                    @Composable fun line(pt: Workout) {
+                        Text("${pt.emoji.ifEmpty { activityEmoji(pt.activity) }} ${activityName(ctx, pt)}".calmIf(), fontWeight = FontWeight.SemiBold)
+                        Text(("${fmtClock(pt.start, zone)} · ${lengthText(pt, 0)} · ~${kcal(pt, metKg(s), 0)} kcal" + (pt.avgHr?.let { " · ❤️ $it" } ?: "")).calmIf(), style = MaterialTheme.typography.bodySmall)
+                    }
+                    for (pt in before) line(pt)
                     for (st in w.steps) {
                         val e = ExDb.byId(ctx, st.exId) ?: continue
                         Text(((if (st.exId in recs) "🏆 " else "") + ExDb.name(ctx, e)).calmIf(), fontWeight = FontWeight.SemiBold)
                         Text(st.sets.joinToString("  ") { setText(it, st.timed) }, style = MaterialTheme.typography.bodySmall)
                     }
+                    for (pt in after) line(pt)
                 }
                 // Actions right on the page: edit comes back here updated; delete closes the page.
                 routineName?.let { OutlinedTextField(it, { v -> routineName = v.take(30) }, label = { Text(stringResource(R.string.routine_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth()) }
@@ -429,7 +360,16 @@ fun WorkoutPage(s: AppState, w: Workout, onDismiss: () -> Unit) {
                     FilledTonalButton({ editing = true }) { Text(stringResource(R.string.edit)) }
                     FilledTonalButton({ sharing = true }) { Text(stringResource(R.string.share)) }
                     if (w.steps.isNotEmpty()) FilledTonalButton({ routineName = "" }) { Text(stringResource(R.string.save_routine)) }
-                    if (w.parts.isNotEmpty()) FilledTonalButton({ App.store.update { splitWorkout(it, w.id) }; onDismiss() }) { Text(stringResource(R.string.split)) }
+                    if (sameDay(s, w, zone).isNotEmpty()) FilledTonalButton({ joining = true }) { Text(stringResource(R.string.join)) }
+                    // Undo also brings back what was changed after joining.
+                    if (w.parts.isNotEmpty()) FilledTonalButton({
+                        val was = App.store.state.value
+                        App.store.update { splitWorkout(it, w.id) }
+                        val new = App.store.state.value.workouts.map { it.id }.toSet() - was.workouts.map { it.id }.toSet() + w.id
+                        undoScope.launch { offerUndo(ctx.getString(R.string.split_done), ctx.getString(R.string.undo)) { App.store.update { a ->
+                            a.copy(workouts = (a.workouts.filter { it.id !in new } + w).sortedBy { it.start }, hcGone = a.hcGone + w.parts.mapNotNull { it.hcId }) } } }
+                        onDismiss()
+                    }) { Text(stringResource(R.string.split)) }
                     OutlinedButton({ askDelete = true }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
                 }
             }

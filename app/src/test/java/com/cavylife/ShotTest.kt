@@ -263,6 +263,8 @@ class ShotTest {
     @Test fun workouts() = shot("workouts") { WorkoutsTab(it) }
     @Test fun records() = shot("records") { RecordsTab(it) }
     @Test fun me() = shot("me", scroll = false) { MeScreen(it, Modifier, 0) {} }
+    @Test fun exPicker() = shot("ex_picker", scroll = false) { ExercisePicker(ExDb.all(androidx.compose.ui.platform.LocalContext.current).filter { e -> e.category != "stretching" }, {}) {} }
+    @Test fun exSwap() = shot("ex_swap", scroll = false) { ExDb.all(androidx.compose.ui.platform.LocalContext.current).let { l -> ExercisePicker(l.filter { e -> e.primary.firstOrNull() == "chest" }, {}, surprise = true, others = l) {} } }
     @Test fun library() = shot("library", scroll = false) { LibraryScreen(it, Modifier) }
     @Test fun maker() = shot("maker", scroll = false) { MakerScreen(it, Modifier) }
     @Test fun wardrobe() = shot("wardrobe", scroll = false) { WardrobeDialog(it) }
@@ -270,6 +272,17 @@ class ShotTest {
         val w = it.workouts.last().copy(id = 99, start = now - 600_000, end = null, steps = it.workouts.last().steps.map { st -> st.copy(sets = st.sets.map { x -> x.copy(done = false) }) })
         WorkoutScreen(it.copy(workouts = it.workouts + w), w, Modifier)
     }
+    private fun joinedDay(s: AppState): AppState {
+        val at = now - 2 * h
+        val gym = Workout(50, at, at + 37 * 60_000L, Activity.WEIGHTS, steps = listOf(Step("Jogging_Treadmill", listOf(SetLog(1205, done = true)), timed = true), Step("Bicycling_Stationary", listOf(SetLog(900, done = true)), timed = true)))
+        val run = Workout(51, at + 5 * 60_000L, at + 36 * 60_000L, Activity.RUN, avgHr = 169, maxHr = 188)
+        return joinWorkouts(s.copy(workouts = listOf(gym(now - h, 60.0).copy(id = 52, end = now - h / 2), gym, run)), setOf(50L, 51L))
+    }
+    @Test fun joinedPage() = shot("joined_page", scroll = false, edit = ::joinedDay) { WorkoutPage(it, it.workouts.first { w -> w.id == 50L }) {} }
+    @Test fun joinDialog() = shot("join_dialog", scroll = false, edit = ::joinedDay) { JoinDialog(it, it.workouts.first { w -> w.id == 50L }, {}) {} }
+    @Test fun editPage() = shot("edit_page", scroll = false) { LogEditDialog(it.workouts.last()) {} }
+    @Test fun editJoined() = shot("edit_joined", scroll = false, edit = ::joinedDay) { s -> LogEditDialog(s.workouts.first { w -> w.id == 50L }) {} }
+    @Test fun foodMoved() = shot("food_moved", scroll = false, edit = { joinedDay(it).copy(food = FoodState(FoodProfile(1990, Sex.MALE, 1))) }) { FoodScreen(it, Modifier) }
     @Test fun workoutPage() = shot("workout_page", scroll = false) { WorkoutPage(it, it.workouts.last()) {} }
     private fun couples(s: AppState, pTurn: Boolean, done: Boolean): Workout {
         val base = s.workouts.last()

@@ -155,7 +155,7 @@ internal fun MoveTab(s: AppState) {
     ArrangedCards(s, "move", MOVE_CARDS) { card -> when (card) {
         "today" -> if (LocalHalf.current) {
             val steps = todaySteps(s, now, zone)
-            val kcal = todayWorkouts(s.workouts, now, zone).sumOf { kcal(it, metKg(s), now) } + stepsKcal(steps, kg)
+            val kcal = kcalOf(todayWorkouts(s.workouts, now, zone), metKg(s), now) + stepsKcal(steps, kg)
             HalfCard(Icons.AutoMirrored.Rounded.DirectionsRun, stringResource(R.string.today), "${todayMinutes(s.workouts, now, zone)} min", "~$kcal kcal", container = MaterialTheme.colorScheme.primaryContainer) {
                 for (w in todayWorkouts(s.workouts, now, zone).take(3)) Text("${w.emoji.ifEmpty { activityEmoji(w.activity) }} ${workoutTitle(ctx, w)} · ${lengthText(w, now)}".calmIf(),
                     style = MaterialTheme.typography.bodySmall, maxLines = 1)
@@ -171,7 +171,7 @@ internal fun MoveTab(s: AppState) {
                 Column(Modifier.weight(1f)) {
                     val today = todayWorkouts(s.workouts, now, zone)
                     val steps = todaySteps(s, now, zone)
-                    val kcal = today.sumOf { kcal(it, metKg(s), now) } + stepsKcal(steps, kg)
+                    val kcal = kcalOf(today, metKg(s), now) + stepsKcal(steps, kg)
                     Text(stringResource(R.string.today), style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(R.string.today_move, todayMinutes(s.workouts, now, zone), kcal), fontWeight = FontWeight.SemiBold)
                     if (s.settings.healthConnect) Column(Modifier.clickable { stepsOpen.value = true }) {

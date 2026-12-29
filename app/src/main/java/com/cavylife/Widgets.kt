@@ -137,7 +137,7 @@ private fun updateExerciseWidgets(ctx: Context, m: AppWidgetManager, ids: IntArr
         for ((b, _, _) in btns) v.setViewVisibility(b, View.GONE)
     } else {
         v.setViewVisibility(R.id.timer, View.GONE)
-        val kcal = todayWorkouts(s.workouts, now, zone).sumOf { kcal(it, metKg(s, now), now) } + stepsKcal(steps, kg)
+        val kcal = kcalOf(todayWorkouts(s.workouts, now, zone), metKg(s, now), now) + stepsKcal(steps, kg)
         v.setTextViewText(R.id.title, ctx.getString(R.string.widget_ex_today, todayMinutes(s.workouts, now, zone), kcal))
         v.setTextViewText(R.id.sub, if (s.settings.healthConnect) ctx.getString(R.string.steps_of, steps, s.settings.stepGoal) else ctx.getString(R.string.widget_ex_hint))
         // Stairs always has a button (logged in a popup, the app does not open).

@@ -53,6 +53,17 @@ class FoodTest {
         assertNull(foodTargets(AppState(profile = profile), now, zone)) // no Food setup yet
     }
 
+    @Test fun theDaysExerciseIsAddedToTheGoal() {
+        val run = Workout(1, at(10), at(10) + 30 * 60_000L, Activity.RUN)
+        val s = state().copy(workouts = listOf(run))
+        val burned = kcal(run, metKg(s, now), now)
+        val t = foodTargets(s, now, zone, day)!!
+        assertTrue(burned > 100); assertEquals(burned, t.moved); assertEquals(1720 + burned, t.kcal); assertEquals(128, t.p)
+        assertEquals(1720, foodTargets(s, now, zone, day.minusDays(1))!!.kcal) // a day without exercise
+        assertEquals(0, foodTargets(s, now, zone, day = null)!!.moved) // plans: the 2-week average instead
+        assertEquals(2000 + burned, foodTargets(state(own = 2000).copy(workouts = listOf(run)), now, zone, day)!!.kcal)
+    }
+
     @Test fun neverBelowRestingEnergy() {
         val tiny = state(weights = listOf(Weight(now - D, 45.0))).let { it.copy(profile = it.profile!!.copy(heightCm = 150), food = it.food.copy(profile = it.food.profile!!.copy(sex = Sex.FEMALE))) }
         assertTrue(foodTargets(tiny, now, zone)!!.kcal >= 1200)

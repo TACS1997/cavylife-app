@@ -97,22 +97,24 @@ fun trendAdjust(s: AppState, now: Long): Int {
     }
 }
 
-data class Targets(val kcal: Int, val p: Int, val c: Int, val f: Int, val adjust: Int)
+/** [kcal] for the day: the goal plus [moved], what the day's exercise burned. */
+data class Targets(val kcal: Int, val p: Int, val c: Int, val f: Int, val adjust: Int, val moved: Int = 0)
 
-/** Daily targets, or null before the Food setup (or without a profile). Workouts of the last 2 weeks count as extra activity. */
-fun foodTargets(s: AppState, now: Long, zone: ZoneId): Targets? {
+/** Daily targets, or null before the Food setup (or without a profile). The exercise of [day] is added to it; null (plans for other days): the average of the last 2 weeks. */
+fun foodTargets(s: AppState, now: Long, zone: ZoneId, day: LocalDate? = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()): Targets? {
     val fp = s.food.profile ?: return null
     val pr = s.profile ?: return null
     val kg = currentKg(s)
     val age = (Instant.ofEpochMilli(now).atZone(zone).year - fp.birthYear).coerceIn(14, 100)
     // With lean mass from a smart scale: Katch-McArdle; otherwise Mifflin-St Jeor from height, age and sex.
     val rest = compNow(s, now)["lean"]?.let { katchBmr(it) } ?: bmr(kg, pr.heightCm, age, fp.sex)
-    val workouts = s.workouts.filter { it.end != null && it.start in (now - 14 * DAY)..now }.sumOf { kcal(it, metKg(s, now), now) } * 0.85 / 14
+    val workouts = if (day != null) 0.0 else kcalOf(s.workouts.filter { it.end != null && it.start in (now - 14 * DAY)..now }, metKg(s, now), now) * 0.85 / 14
+    val moved = if (day == null) 0 else kcalOf(s.workouts.filter { it.end != null && it.counts() && Instant.ofEpochMilli(it.start).atZone(zone).toLocalDate() == day }, metKg(s, now), now)
     val tdee = rest * listOf(1.2, 1.375, 1.55)[fp.activity.coerceIn(0, 2)] + workouts
     val adjust = trendAdjust(s, now)
     val goalFactor = when (pr.mainGoal) { Goal.LOSE_WEIGHT -> 0.8; Goal.MUSCLE -> 1.1; else -> 1.0 }
     val floor = maxOf(rest, if (fp.sex == Sex.MALE) 1500.0 else 1200.0)
-    val kcal = fp.kcal ?: (((tdee * goalFactor + adjust).coerceAtLeast(floor)) / 10).roundToInt() * 10
+    val kcal = (fp.kcal ?: (((tdee * goalFactor + adjust).coerceAtLeast(floor)) / 10).roundToInt() * 10) + moved
     val pPerKg = if (pr.mainGoal == Goal.MUSCLE || fp.diet == Diet.HIGH_PROTEIN) 2.0 else 1.6
     val p = (refKg(s, now) * pPerKg).roundToInt()
     // Keto / low-carb: carbs fixed (30 / 100 g), fat is the rest. Others: fat 30 % of kcal, carbs the rest.
@@ -120,7 +122,7 @@ fun foodTargets(s: AppState, now: Long, zone: ZoneId): Targets? {
     val f: Double; val c: Double
     if (fixedCarbs != null) { c = fixedCarbs; f = ((kcal - p * 4 - c * 4) / 9.0).coerceAtLeast(0.0) }
     else { f = kcal * 0.30 / 9; c = ((kcal - p * 4 - f * 9) / 4).coerceAtLeast(0.0) }
-    return Targets(kcal, p, c.roundToInt(), f.roundToInt(), if (fp.kcal == null) adjust else 0)
+    return Targets(kcal, p, c.roundToInt(), f.roundToInt(), if (fp.kcal == null) adjust else 0, moved)
 }
 
 private const val DAY = 86_400_000L

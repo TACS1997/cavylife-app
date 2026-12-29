@@ -91,9 +91,23 @@ fun met(a: Activity, intensity: Int): Double {
 /** Walks under 10 minutes are not a workout: hidden from the log, no kcal, coins or badges (steps still count). */
 fun Workout.counts() = !(activity == Activity.WALK && end != null && end - start < 10 * 60_000L)
 
-fun durationMin(w: Workout, now: Long) = (((w.end ?: now) - w.start) / 60_000L).toInt().coerceAtLeast(0)
+/** A joined entry counts the time of the entries in it (once where they overlap), not the hours between them. */
+fun durationMin(w: Workout, now: Long): Int =
+    ((if (w.parts.isEmpty()) (w.end ?: now) - w.start else overlaps(w.parts, now).sumOf { (len, _) -> len }) / 60_000L).toInt().coerceAtLeast(0)
+
+/** The stretches of time [ws] cover: how long each is, and which of them run in it. */
+private fun overlaps(ws: List<Workout>, now: Long): List<Pair<Long, List<Workout>>> =
+    ws.flatMap { listOf(it.start, it.end ?: now) }.distinct().sorted().zipWithNext { a, b -> (b - a) to ws.filter { it.start <= a && (it.end ?: now) >= b } }.filter { it.second.isNotEmpty() }
+
+/** kcal of several entries. The same time logged twice (the gym here and a run on the watch) counts once, at the higher of the two. */
+fun kcalOf(ws: List<Workout>, kg: Double, now: Long): Int {
+    val flat = ws.flatMap { it.parts.ifEmpty { listOf(it) } }
+    val each = flat.associateWith { kcal(it, kg, now).toDouble() }
+    val (none, long) = flat.partition { (it.end ?: now) <= it.start }
+    return Math.round(none.sumOf { each.getValue(it) } + overlaps(long, now).sumOf { (len, on) -> on.maxOf { each.getValue(it) / ((it.end ?: now) - it.start) } * len }).toInt()
+}
 fun kcal(w: Workout, kg: Double, now: Long): Int =
-    if (w.parts.isNotEmpty()) w.parts.sumOf { kcal(it, kg, now) }
+    if (w.parts.isNotEmpty()) kcalOf(w.parts, kg, now)
     else if (w.activity == Activity.STAIRS) Math.round(met(w.activity, 1) * kg * w.flights * STAIR_SEC / 3600.0).toInt() // about 15 s a flight
     else (met(w.activity, w.intensity) * kg * durationMin(w, now) / 60.0).toInt()
 /** About 0.04 kcal per step for 80 kg. */
@@ -973,11 +987,28 @@ fun joinWorkouts(s: AppState, ids: Set<Long>): AppState {
     val main = parts.firstOrNull { it.steps.isNotEmpty() } ?: parts.maxBy { it.end!! - it.start }
     val joined = chosen.first().copy(
         start = parts.first().start, end = parts.maxOf { it.end!! }, activity = main.activity, name = main.name, emoji = main.emoji, move = main.move,
-        intensity = parts.maxOf { it.intensity }, km = parts.sumOf { it.km }, steps = parts.flatMap { it.steps }, source = "manual", hcId = null,
+        intensity = parts.maxOf { it.intensity }, km = parts.sumOf { it.km }, steps = sameTogether(parts.flatMap { it.steps }), source = "manual", hcId = null,
         avgHr = main.avgHr, maxHr = parts.mapNotNull { it.maxHr }.maxOrNull(), focus = main.focus, parts = parts,
+        place = main.place, partner = main.partner, planDay = parts.firstNotNullOfOrNull { it.planDay },
     )
     return s.copy(workouts = (s.workouts.filter { it.id !in ids } + joined).sortedBy { it.start }, hcGone = s.hcGone + parts.mapNotNull { it.hcId })
 }
+
+/** The same exercise in two joined entries becomes one, with the sets of both. */
+fun sameTogether(steps: List<Step>): List<Step> = steps.groupBy { Triple(it.exId, it.kind, it.timed) }.values.map { l -> l[0].copy(sets = l.flatMap { it.sets }, pSets = l.flatMap { it.pSets }) }
+
+/**
+ * The runs, walks... inside a joined entry that are something of their own. One recorded while the gym workout was going on
+ * (at least half of it) is the watch's copy of that workout: it gives its heart rate and kcal, but is no exercise of its own.
+ */
+fun ownParts(w: Workout): List<Workout> {
+    val gym = w.parts.filter { it.steps.isNotEmpty() }
+    return w.parts.filter { p -> p.steps.isEmpty() && gym.sumOf { (minOf(it.end!!, p.end!!) - maxOf(it.start, p.start)).coerceAtLeast(0) } * 2 < (p.end!! - p.start).coerceAtLeast(1) }
+}
+
+/** Heart rate of an entry; a joined one without its own takes the average of its parts, by their length. */
+fun heartOf(w: Workout): Int? = w.avgHr ?: w.parts.filter { it.avgHr != null && it.end!! > it.start }.takeIf { it.isNotEmpty() }
+    ?.let { l -> Math.round(l.sumOf { it.avgHr!! * (it.end!! - it.start).toDouble() } / l.sumOf { it.end!! - it.start }).toInt() }
 
 /** Undo a join: the parts come back as their own entries. */
 fun splitWorkout(s: AppState, id: Long): AppState {

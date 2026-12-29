@@ -31,10 +31,13 @@ fun parseRoutineFile(text: String, id: Long): Routine? = runCatching {
 /** "Legs · Squat, Leg press +2" for a gym workout; the activity name otherwise. */
 fun workoutTitle(ctx: Context, w: Workout): String {
     // A join of different activities: "Weights + Run".
-    val kinds = w.parts.map { it.activity }.distinct()
-    if (kinds.size > 1) return w.parts.distinctBy { it.activity }.joinToString(" + ") { "${activityEmoji(it.activity)} ${activityName(ctx, it)}" }.substringAfter(' ')
+    val shown = w.parts.filter { it.steps.isNotEmpty() } + ownParts(w)
+    val kinds = shown.map { it.activity }.distinct()
+    if (kinds.size > 1) return shown.sortedBy { it.start }.distinctBy { it.activity }.joinToString(" + ") { "${activityEmoji(it.activity)} ${activityName(ctx, it)}" }.substringAfter(' ')
     if (w.steps.isEmpty()) return activityName(ctx, w)
-    val focus = w.focus?.let { f -> runCatching { ctx.resources.getStringArray(R.array.focuses)[Focus.valueOf(f).ordinal] }.getOrNull() }
+    // Only machines like the treadmill: their names say it, not a muscle.
+    val cardio = w.steps.all { st -> ExDb.byId(ctx, st.exId)?.category == "cardio" }
+    val focus = if (cardio) null else w.focus?.let { f -> runCatching { ctx.resources.getStringArray(R.array.focuses)[Focus.valueOf(f).ordinal] }.getOrNull() }
         ?: w.steps.flatMap { st -> ExDb.byId(ctx, st.exId)?.primary.orEmpty() }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key?.let { muscleName(ctx, it) }
     val names = w.steps.filter { it.kind == "main" }.ifEmpty { w.steps }.mapNotNull { st -> ExDb.byId(ctx, st.exId)?.let { ExDb.name(ctx, it) } }
     val list = names.take(2).joinToString(", ") + if (names.size > 2) " +${names.size - 2}" else ""
@@ -110,7 +113,7 @@ fun workoutCard(ctx: Context, s: AppState, w: Workout, tall: Boolean, bg: CardBg
     val nameP = paint(if (tall) 44f else 40f, ink, true); val setP = paint(if (tall) 37f else 34f, 0xFF7A6656.toInt())
     val textW = W - 200f
     var prs = 0
-    val rows: List<Pair<String, List<String>>> = w.parts.filter { it.steps.isEmpty() }.map {
+    val rows: List<Pair<String, List<String>>> = ownParts(w).map {
         "${activityEmoji(it.activity)} ${activityName(ctx, it)}" to listOf("${durationMin(it, 0)} min · ${kcal(it, metKg(s), 0)} kcal")
     } + w.steps.mapNotNull { st ->
         val e = ExDb.byId(ctx, st.exId) ?: return@mapNotNull null
@@ -129,7 +132,7 @@ fun workoutCard(ctx: Context, s: AppState, w: Workout, tall: Boolean, bg: CardBg
     val work = w.steps.flatMap { it.sets }.filter { it.done && !it.warm }
     val volume = work.sumOf { it.kg * it.reps }
     val tiles = listOfNotNull("⏱️" to "${durationMin(w, 0)} min", "🔥" to "${kcal(w, metKg(s), 0)} kcal",
-        if (volume > 0) "🏋️" to "${fmtW(volume).substringBefore(' ')} ${wUnit()}" else null, w.avgHr?.let { "❤️" to "$it bpm" },
+        if (volume > 0) "🏋️" to "${fmtW(volume).substringBefore(' ')} ${wUnit()}" else null, heartOf(w)?.let { "❤️" to "$it bpm" },
         if (work.isNotEmpty()) "✅" to ctx.getString(R.string.share_sets, work.size) else null,
         if (prs > 0) "🏆" to ctx.getString(R.string.share_prs, prs) else null)
     val tileRows = (tiles.size + 2) / 3
