@@ -26,7 +26,8 @@ enum class Sex { MALE, FEMALE }
 enum class Diet { BALANCED, LOW_CARB, KETO, HIGH_PROTEIN, VEGETARIAN, VEGAN }
 
 /** [activity]: 0 mostly sitting, 1 on your feet, 2 physical work. [kcal]: your own daily target instead of the calculated one. */
-data class FoodProfile(val birthYear: Int, val sex: Sex, val activity: Int = 0, val diet: Diet = Diet.BALANCED, val kcal: Int? = null)
+data class FoodProfile(val birthYear: Int, val sex: Sex, val activity: Int = 0, val diet: Diet = Diet.BALANCED, val kcal: Int? = null,
+                       val move: Boolean = true) // the kcal of exercise count towards what can be eaten
 
 data class FoodState(
     val profile: FoodProfile? = null, // null = setup not done yet
@@ -108,8 +109,8 @@ fun foodTargets(s: AppState, now: Long, zone: ZoneId, day: LocalDate? = Instant.
     val age = (Instant.ofEpochMilli(now).atZone(zone).year - fp.birthYear).coerceIn(14, 100)
     // With lean mass from a smart scale: Katch-McArdle; otherwise Mifflin-St Jeor from height, age and sex.
     val rest = compNow(s, now)["lean"]?.let { katchBmr(it) } ?: bmr(kg, pr.heightCm, age, fp.sex)
-    val workouts = if (day != null) 0.0 else kcalOf(s.workouts.filter { it.end != null && it.start in (now - 14 * DAY)..now }, metKg(s, now), now) * 0.85 / 14
-    val moved = if (day == null) 0 else kcalOf(s.workouts.filter { it.end != null && it.counts() && Instant.ofEpochMilli(it.start).atZone(zone).toLocalDate() == day }, metKg(s, now), now)
+    val workouts = if (day != null || !fp.move) 0.0 else kcalOf(s.workouts.filter { it.end != null && it.start in (now - 14 * DAY)..now }, metKg(s, now), now) * 0.85 / 14
+    val moved = if (day == null || !fp.move) 0 else kcalOf(s.workouts.filter { it.end != null && it.counts() && Instant.ofEpochMilli(it.start).atZone(zone).toLocalDate() == day }, metKg(s, now), now)
     val tdee = rest * listOf(1.2, 1.375, 1.55)[fp.activity.coerceIn(0, 2)] + workouts
     val adjust = trendAdjust(s, now)
     val goalFactor = when (pr.mainGoal) { Goal.LOSE_WEIGHT -> 0.8; Goal.MUSCLE -> 1.1; else -> 1.0 }
@@ -180,7 +181,7 @@ fun FoodEntry.json(): JSONArray = JSONArray().put(food).put(name).put(g).put(k).
 fun entryFrom(a: JSONArray) = FoodEntry(a.getString(0), a.getString(1), a.getDouble(2), a.getDouble(3), a.getDouble(4), a.getDouble(5), a.getDouble(6))
 
 fun FoodState.json(): JSONObject = JSONObject()
-    .put("profile", profile?.let { JSONObject().put("born", it.birthYear).put("sex", it.sex.name).put("act", it.activity).put("diet", it.diet.name).put("kcal", it.kcal ?: JSONObject.NULL) } ?: JSONObject.NULL)
+    .put("profile", profile?.let { JSONObject().put("born", it.birthYear).put("sex", it.sex.name).put("act", it.activity).put("diet", it.diet.name).put("kcal", it.kcal ?: JSONObject.NULL).put("move", it.move) } ?: JSONObject.NULL)
     .put("mine", JSONArray(mine.map { it.json() }))
     .put("recipes", JSONArray(recipes.map { r -> JSONObject().put("id", r.id).put("name", r.name).put("items", JSONArray(r.items.map { it.json() })) }))
     .put("recent", JSONArray(recent)).put("favs", JSONArray(favs.toList()))
@@ -192,7 +193,7 @@ fun parseFoodState(o: JSONObject?): FoodState {
     val pr = o.optJSONObject("profile")
     return FoodState(
         profile = pr?.let { FoodProfile(it.getInt("born"), runCatching { Sex.valueOf(it.getString("sex")) }.getOrDefault(Sex.FEMALE), it.optInt("act", 0),
-            runCatching { Diet.valueOf(it.optString("diet")) }.getOrDefault(Diet.BALANCED), if (it.isNull("kcal")) null else it.optInt("kcal")) },
+            runCatching { Diet.valueOf(it.optString("diet")) }.getOrDefault(Diet.BALANCED), if (it.isNull("kcal")) null else it.optInt("kcal"), it.optBoolean("move", true)) },
         mine = arr("mine").let { a -> (0 until a.length()).map { foodFrom(a.getJSONObject(it)) } },
         recipes = arr("recipes").let { a -> (0 until a.length()).map { i -> a.getJSONObject(i).let { r ->
             Recipe(r.getLong("id"), r.getString("name"), r.getJSONArray("items").let { x -> (0 until x.length()).map { entryFrom(x.getJSONArray(it)) } }) } } },

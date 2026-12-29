@@ -869,7 +869,7 @@
     <string name="share_picture">Picture</string>
     <string name="share_text">Text</string>
     <string name="share_file">File for CavyLife</string>
-    <string name="share_file_note">A friend opens it with CavyLife and it is saved as a routine.</string>
+    <string name="share_file_note">A friend opens it with CavyLife and it is saved as a routine. The exercises you made go along, with their photos.</string>
     <string name="edit_entry">Edit entry</string>
     <string name="exercises">Exercises</string>
     <string name="no_machine_q">Why? If the machine is missing or taken, say so:</string>
@@ -2389,6 +2389,7 @@ So look at the weekly totals and the trend, not single days. For the most even n
     <string-array name="calm_names"><item>Slate</item><item>Navy</item><item>Forest green</item><item>Burgundy</item><item>Sand</item><item>Black and white</item></string-array>
     <string-array name="lib_types"><item>Strength</item><item>Powerlifting</item><item>Olympic weightlifting</item><item>Strongman</item><item>Jumps and power</item><item>Cardio</item><item>Stretching</item></string-array>
     <string-array name="lib_levels"><item>Beginner</item><item>Intermediate</item><item>Advanced</item></string-array>
+    <string-array name="rn_1_112"><item>A shared workout file brings the exercises you made, with their photos</item><item>Completed tasks are split by list in Starred, Today and Last changed</item><item>Food: choose whether the kcal of exercise count</item></string-array>
     <string-array name="rn_1_111"><item>My routines: a button to import a workout file a friend shared</item></string-array>
     <string-array name="rn_1_110"><item>Workout page: edit, share and a ⋮ menu at the top instead of the buttons at the bottom</item></string-array>
     <string-array name="rn_1_109"><item>Changing menus no longer gets stuck on one in between</item></string-array>
@@ -2617,4 +2618,6 @@ So look at the weekly totals and the trend, not single days. For the most even n
     <string name="fd_moved">Goal %1$d + exercise %2$d kcal</string>
     <string name="fd_moved_note">Your goal grows on the days you train: the kcal of the day\'s exercise are added to it.</string>
     <string name="routine_import">Import from a file</string>
+    <string name="fd_move">Count the kcal of exercise</string>
+    <string name="fd_move_off">Your goal is the same every day: the kcal of exercise are not added.</string>
 </resources>

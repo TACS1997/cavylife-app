@@ -201,8 +201,10 @@ fun wStep() = wholeStep(runCatching { App.store.state.value.settings.wStep }.get
 fun nudge(kg: Double, dir: Int) = typedKg((wShown(kg) + dir * wStep()).coerceAtLeast(0).toDouble())
 
 /** Copies a picked photo for an own exercise into files/own/ (max 1200 px). Returns its path inside files/. */
-fun saveOwnPhoto(ctx: Context, uri: android.net.Uri, id: String): String {
-    val bmp = android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(ctx.contentResolver, uri)) { d, info, _ ->
+fun saveOwnPhoto(ctx: Context, uri: android.net.Uri, id: String) = saveOwnPhoto(ctx, android.graphics.ImageDecoder.createSource(ctx.contentResolver, uri), id)
+
+fun saveOwnPhoto(ctx: Context, from: android.graphics.ImageDecoder.Source, id: String): String {
+    val bmp = android.graphics.ImageDecoder.decodeBitmap(from) { d, info, _ ->
         val big = maxOf(info.size.width, info.size.height)
         if (big > 1200) d.setTargetSize(info.size.width * 1200 / big, info.size.height * 1200 / big)
         d.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE

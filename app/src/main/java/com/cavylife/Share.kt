@@ -16,8 +16,21 @@ import java.time.ZoneId
 
 // ---- Routine file a friend opens in CavyLife (pure, tested) ----
 
-fun routineFileJson(name: String, steps: List<Step>): String = JSONObject().put("cavylife", "routine").put("v", 1).put("name", name)
-    .put("steps", JSONArray(steps.map { st -> stepJson(st.copy(sets = st.sets.map { it.again() })) })).toString()
+/** [own]: the exercises the sender made that are in it, each with its photo (or null). */
+fun routineFileJson(name: String, steps: List<Step>, own: List<Pair<OwnEx, ByteArray?>> = emptyList()): String = JSONObject().put("cavylife", "routine").put("v", 1).put("name", name)
+    .put("steps", JSONArray(steps.map { st -> stepJson(st.copy(sets = st.sets.map { it.again() })) }))
+    .put("own", JSONArray(own.map { (e, photo) -> ownJson(listOf(e.copy(photo = null))).getJSONObject(0).apply { if (photo != null) put("jpg", java.util.Base64.getEncoder().encodeToString(photo)) } })).toString()
+
+/** The sender's own exercises in a shared routine. Someone else wrote the file: only what the app itself could have made gets in (the id becomes a file name). */
+fun parseRoutineOwn(text: String): List<Pair<OwnEx, ByteArray?>> = runCatching {
+    val a = JSONObject(text).optJSONArray("own") ?: return emptyList()
+    (0 until a.length()).mapNotNull { i -> runCatching {
+        val e = parseOwn(JSONArray().put(a.getJSONObject(i))).single()
+        val ok = Regex("own_\\d{1,19}").matches(e.id) && e.name.isNotBlank() && e.primary in MUSCLES && e.gear in GEAR && e.kind in listOf("compound", "isolation", "timed")
+        if (!ok) null else e.copy(name = e.name.take(40), secondary = e.secondary.filter { it in MUSCLES }, steps = e.steps.take(600), photo = null) to
+            a.getJSONObject(i).optString("jpg").takeIf { it.isNotEmpty() }?.let { runCatching { java.util.Base64.getDecoder().decode(it) }.getOrNull() }
+    }.getOrNull() }.distinctBy { it.first.id }
+}.getOrDefault(emptyList())
 
 /** A shared routine, or null if the text is not one. */
 fun parseRoutineFile(text: String, id: Long): Routine? = runCatching {
@@ -75,7 +88,9 @@ fun shareText(ctx: Context, s: AppState, w: Workout) {
 
 fun shareRoutineFile(ctx: Context, w: Workout) {
     val name = workoutTitle(ctx, w)
-    shareFile(ctx, "CavyLife-routine.json", "application/json") { it.writeText(routineFileJson(name, w.steps)) }
+    val used = w.steps.map { it.exId }.toSet()
+    val own = App.store.state.value.ownExercises.filter { it.id in used }.map { e -> e to e.photo?.let { runCatching { File(ctx.filesDir, it).readBytes() }.getOrNull() } }
+    shareFile(ctx, "CavyLife-routine.json", "application/json") { it.writeText(routineFileJson(name, w.steps, own)) }
 }
 
 /** The picture: palette gradient, the cavy in its outfit, title, stat tiles, exercises with PR trophies. [tall] = 9:16 story, else square. */
@@ -197,8 +212,14 @@ fun importRoutineAndSay(ctx: Context, uri: android.net.Uri): Boolean {
 
 /** A routine file a friend shared: saves it and returns its name, or null when it is not one. */
 fun importRoutineFile(ctx: Context, uri: android.net.Uri): String? {
-    val text = runCatching { ctx.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() } }.getOrNull() ?: return null
+    val text = runCatching { ctx.contentResolver.openInputStream(uri)!!.buffered().use {
+        if (it.read() != '{'.code) return null // any file can be picked: do not load a whole video to find out
+        "{" + it.readBytes().decodeToString()
+    } }.getOrNull() ?: return null
     val r = parseRoutineFile(text, System.currentTimeMillis()) ?: return null
-    App.store.update { it.copy(routines = it.routines + r) }
+    val have = App.store.state.value.ownExercises.map { it.id }.toSet()
+    val own = parseRoutineOwn(text).filter { (e, _) -> e.id !in have && r.steps.any { it.exId == e.id } }.map { (e, jpg) ->
+        e.copy(photo = jpg?.let { runCatching { saveOwnPhoto(ctx, android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(it)), e.id) }.getOrNull() }) }
+    App.store.update { it.copy(routines = it.routines + r, ownExercises = it.ownExercises + own) }
     return r.name
 }

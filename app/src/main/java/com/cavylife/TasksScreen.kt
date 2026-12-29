@@ -264,7 +264,7 @@ fun TasksPage(s: AppState, typed: String = "", showDone: Boolean = false) {
     LaunchedEffect(gone) { if (gone != null) { delay(7000); gone = null } }
     fun off(t: Task) { gone = t to App.store.state.value.tasks; upd { deleteTasks(it, setOf(t.id)) } }
     fun text(v: Long) = taskText(viewName(ctx, st, v), open(st, v, now, today), st) { dayText(ctx, it, today) }
-    @Composable fun row(t: Task, m: Modifier = Modifier) = SwipeRow({ taskPage.value = t.id }, { off(t) }) { TaskRow(t, st, today, m, list = view < 0) }
+    @Composable fun row(t: Task, m: Modifier = Modifier, named: Boolean = view < 0) = SwipeRow({ taskPage.value = t.id }, { off(t) }) { TaskRow(t, st, today, m, list = named) }
     FullPage(stringResource(R.string.tk_title), onClose = { tasksPage.value = false }, action = {
         Box {
             IconButton({ menu = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.sh_menu)) }
@@ -321,7 +321,11 @@ fun TasksPage(s: AppState, typed: String = "", showDone: Boolean = false) {
                 Icon(if (doneOpen) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown, stringResource(if (doneOpen) R.string.show_less else R.string.sh_more))
             }
             // shortcut: the last 200 only (a plain column), a lazy list if someone needs older ones.
-            if (doneOpen) ListCard { done.take(200).forEachIndexed { i, t -> if (i > 0) HorizontalDivider(); key(t.id) { row(t) } } }
+            // Starred, today and recent mix every list: here each list has its own part.
+            if (doneOpen) for ((l, ts) in done.take(200).groupBy { it.list }.toList().sortedBy { (l, _) -> st.lists.indexOfFirst { it.id == l } }) {
+                if (view < 0) Text("${viewName(ctx, st, l)} (${done.count { it.list == l }})", Modifier.padding(start = 4.dp, top = 6.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                ListCard { ts.forEachIndexed { i, t -> if (i > 0) HorizontalDivider(); key(t.id) { row(t, named = false) } } }
+            }
         }
     }
     if (newList) NameDialog(stringResource(R.string.tk_new_list), "", { newList = false }) { n -> val id = newList(n); upd { it.copy(at = id) }; newList = false }

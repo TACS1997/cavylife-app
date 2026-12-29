@@ -18,8 +18,8 @@ android {
         applicationId = "com.cavylife"
         minSdk = 30 // Android 11
         targetSdk = 36
-        versionCode = 149
-        versionName = "1.111"
+        versionCode = 150
+        versionName = "1.112"
         buildConfigField("String", "FEEDBACK_TOKEN", "\"${keystoreProps.getProperty("feedbackToken", "")}\"")
     }
 

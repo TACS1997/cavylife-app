@@ -64,6 +64,13 @@ class FoodTest {
         assertEquals(2000 + burned, foodTargets(state(own = 2000).copy(workouts = listOf(run)), now, zone, day)!!.kcal)
     }
 
+    @Test fun exerciseCanBeLeftOut() {
+        val s = state().copy(workouts = listOf(Workout(1, at(10), at(10) + 30 * 60_000L, Activity.RUN)))
+        val off = s.copy(food = s.food.copy(profile = s.food.profile!!.copy(move = false)))
+        for (d in listOf(day, null)) { val t = foodTargets(off, now, zone, d)!!; assertEquals(1720, t.kcal); assertEquals(0, t.moved) }
+        assertEquals(false, parseFoodState(off.food.json()).profile!!.move)
+    }
+
     @Test fun neverBelowRestingEnergy() {
         val tiny = state(weights = listOf(Weight(now - D, 45.0))).let { it.copy(profile = it.profile!!.copy(heightCm = 150), food = it.food.copy(profile = it.food.profile!!.copy(sex = Sex.FEMALE))) }
         assertTrue(foodTargets(tiny, now, zone)!!.kcal >= 1200)

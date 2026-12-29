@@ -61,6 +61,17 @@ class WorkoutPageTest {
         assertEquals(listOf("Legs"), App.store.state.value.routines.map { it.name })
     }
 
+    @Test fun aFriendsOwnExerciseComesAlongOnce() {
+        App.store.update { AppState() }
+        val jpg = java.io.ByteArrayOutputStream().also { android.graphics.Bitmap.createBitmap(20, 10, android.graphics.Bitmap.Config.ARGB_8888).compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, it) }.toByteArray()
+        val f = java.io.File(App.instance.cacheDir, "own.json")
+        f.writeText(routineFileJson("Core", listOf(Step("own_5", listOf(SetLog(8)))), listOf(OwnEx("own_5", "Prancha", "abdominals", emptyList(), "body", "compound", null, "") to jpg)))
+        repeat(2) { assertTrue(importRoutineAndSay(App.instance, android.net.Uri.fromFile(f))) }
+        val own = App.store.state.value.ownExercises.single()
+        assertEquals("own/own_5.jpg", own.photo); assertTrue(java.io.File(App.instance.filesDir, own.photo!!).length() > 0)
+        assertEquals("Prancha", ExDb.byId(App.instance, "own_5")?.name)
+    }
+
     @Test fun deleteAsksFirst() {
         open(2)
         menu(R.string.delete); assertEquals(2, list().size)

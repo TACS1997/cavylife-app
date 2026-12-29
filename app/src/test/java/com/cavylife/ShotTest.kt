@@ -221,6 +221,8 @@ class ShotTest {
     }
     @Test fun seriousArea() = shot("serious_area", scroll = false, serious = true, edit = { it.copy(settings = it.settings.copy(calm = Calm.WINE)) }) { MeScreen(it, Modifier, 0, R.string.serious_mode) {} }
     @Test fun tasks() = shot("tasks", screen = true, edit = busy) { TasksPage(it, "regar as plantas sexta às 18h", showDone = true) }
+    @Test fun tasksStarred() = shot("tasks_starred", screen = true, edit = { s -> busy(s).let { it.copy(tasks = it.tasks.copy(at = STARRED, items = it.tasks.items + Task(30, 2, "Enviar relatório", done = now - day))) } }) { TasksPage(it, showDone = true) }
+    @Test fun foodSetupOff() = shot("food_setup_off", edit = { it.copy(food = FoodState(FoodProfile(1990, Sex.MALE, 1, move = false))) }) { FoodSetup(it, null) }
     @Test fun tasksEmpty() = shot("tasks_empty", screen = true) { TasksPage(it) }
     @Test fun taskOne() = shot("task_one", screen = true, edit = busy) { TaskPage(it, it.tasks.items[0]) }
     @Test fun taskSubs() = shot("task_subs", screen = true, edit = busy) { TaskPage(it, it.tasks.items[1]) }

@@ -562,9 +562,10 @@ fun FoodSetup(s: AppState, onDone: (() -> Unit)?) {
     var act by remember { mutableIntStateOf(fp?.activity ?: 0) }
     var diet by remember { mutableStateOf(fp?.diet ?: Diet.BALANCED) }
     var own by remember { mutableStateOf(fp?.kcal?.toString() ?: "") }
+    var move by remember { mutableStateOf(fp?.move ?: true) }
     val year = LocalDate.now().year
     val ok = born.toIntOrNull()?.let { it in (year - 100)..(year - 14) } == true && sex != null
-    val draft = if (ok) FoodProfile(born.toInt(), sex!!, act, diet, own.toIntOrNull()?.takeIf { it >= 800 }) else null
+    val draft = if (ok) FoodProfile(born.toInt(), sex!!, act, diet, own.toIntOrNull()?.takeIf { it >= 800 }, move) else null
     val t = draft?.let { foodTargets(s.copy(food = s.food.copy(profile = it)), System.currentTimeMillis(), ZoneId.systemDefault(), LocalDate.MIN) }
     val body: @Composable ColumnScope.() -> Unit = {
         Text(plainText(R.string.fd_setup_note, R.string.fd_setup_note_plain), style = MaterialTheme.typography.bodyMedium)
@@ -580,7 +581,10 @@ fun FoodSetup(s: AppState, onDone: (() -> Unit)?) {
         }
         numField(stringResource(R.string.fd_own_kcal), own, { own = it.filter(Char::isDigit).take(4) }, Modifier.fillMaxWidth())
         if (t != null) Text(stringResource(R.string.fd_target_line, t.kcal - t.moved, t.p, t.c, t.f), style = MaterialTheme.typography.titleSmall, color = LocalAccentText.current)
-        Text(stringResource(R.string.fd_moved_note), style = MaterialTheme.typography.bodySmall)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.fd_move), Modifier.weight(1f)); androidx.compose.material3.Switch(move, { move = it })
+        }
+        Text(stringResource(if (move) R.string.fd_moved_note else R.string.fd_move_off), style = MaterialTheme.typography.bodySmall)
         if (s.profile == null) Text(stringResource(R.string.fd_need_profile), color = MaterialTheme.colorScheme.error)
     }
     fun save() { if (draft != null) App.store.update { it.copy(food = it.food.copy(profile = draft)) }; onDone?.invoke() }

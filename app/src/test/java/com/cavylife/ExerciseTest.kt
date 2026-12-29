@@ -369,6 +369,16 @@ class ExerciseTest {
         assertNull(parseRoutineFile("not json", 7))
     }
 
+    @Test fun aSharedRoutineBringsTheSendersOwnExercises() {
+        val mine = OwnEx("own_123", "Prancha do Rui", "abdominals", listOf("glutes"), "body", "timed", "own/own_123.jpg", "Fica quieto")
+        val text = routineFileJson("Core", listOf(Step("own_123", listOf(SetLog(30)))), listOf(mine to byteArrayOf(1, 2, 3)))
+        val (e, jpg) = parseRoutineOwn(text).single()
+        assertEquals(mine.copy(photo = null), e); assertEquals(listOf<Byte>(1, 2, 3), jpg?.toList())
+        assertEquals(emptyList<Any>(), parseRoutineOwn(routineFileJson("Old", emptyList()))) // nothing of their own
+        assertEquals(emptyList<Any>(), parseRoutineOwn(text.replace("own_123", "own_1/../../x"))) // the id names a file
+        assertEquals(emptyList<Any>(), parseRoutineOwn(text.replace("abdominals", "wings")))
+    }
+
     @Test fun duplicatesIdsAndSplit() {
         val a = Workout(T, T, T + 30 * M, Activity.RUN, source = "healthconnect", hcId = "a")
         val b = a.copy(hcId = "b") // same id and values, from another app
