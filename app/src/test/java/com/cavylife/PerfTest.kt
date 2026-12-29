@@ -34,8 +34,8 @@ class PerfTest {
 
     private fun time(name: String, f: () -> Any?): Double {
         repeat(3) { f() } // warm up
-        // The middle one of 20 runs: a pause of a busy computer (it failed two releases) hits a few of them, slow code hits all.
-        val ms = List(20) { val t0 = System.nanoTime(); f(); (System.nanoTime() - t0) / 1e6 }.sorted()[10]
+        // The fastest of 20 runs: a busy computer (a release builds next to the tests; it failed three) only makes runs slower, slow code is slow in all of them.
+        val ms = List(20) { val t0 = System.nanoTime(); f(); (System.nanoTime() - t0) / 1e6 }.min()
         println("PERF %-22s %7.2f ms".format(name, ms))
         return ms
     }
