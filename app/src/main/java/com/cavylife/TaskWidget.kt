@@ -39,6 +39,9 @@ private fun prefs(ctx: Context) = ctx.getSharedPreferences("taskwidget", Context
 /** The list of widget [id]; the first one if it was deleted. */
 private fun viewOf(ctx: Context, id: Int, st: TaskState): Long = prefs(ctx).getLong("w$id", 0).let { if (it < 0) it else st.target(it).id }
 
+/** Something was done on widget [id]: the tasks page opens on the same list next time. */
+private fun worked(ctx: Context, id: Int) { if (id > 0) App.store.update { it.copy(tasks = it.tasks.copy(at = viewOf(ctx, id, it.tasks))) } }
+
 class TaskWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, m: AppWidgetManager, ids: IntArray) {
         // Placed from the app's menu: the launcher does not ask for the list, it is the one that was open.
@@ -167,6 +170,7 @@ class TaskRows(private val app: Context, private val widget: Int) : RemoteViewsS
 class TaskTap : android.app.Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
+        worked(this, intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0))
         intent.getLongExtra("tick", 0).takeIf { it > 0 }?.let { tickTask(it); buzz(); App.store.flush() }
         intent.getLongExtra("open", 0).takeIf { it > 0 }?.let { startActivity(openTaskIntent(this, it)) }
         finish()
@@ -178,6 +182,7 @@ class TaskAddPopup : AppCompatActivity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)
+        worked(this, id)
         setContent {
             val s by App.store.state.collectAsStateWithLifecycle()
             CavyTheme(s.settings.dark, s.settings.palette, s.serious(), s.settings.calm) {
@@ -208,7 +213,7 @@ class TaskWidgetPick : AppCompatActivity() {
         setContent {
             val s by App.store.state.collectAsStateWithLifecycle()
             var new by remember { mutableStateOf(false) }
-            fun show(v: Long) { prefs(this).edit().putLong("w$id", v).commit(); setResult(RESULT_OK, result); updateWidgets(applicationContext); finish() }
+            fun show(v: Long) { prefs(this).edit().putLong("w$id", v).commit(); worked(this, id); setResult(RESULT_OK, result); updateWidgets(applicationContext); finish() }
             CavyTheme(s.settings.dark, s.settings.palette, s.serious(), s.settings.calm) {
                 if (new) NameDialog(getString(R.string.tk_new_list), "", { new = false }) { show(newList(it)); App.store.flush() }
                 else AlertDialog({ finish() }, title = { Text(getString(R.string.tk_pick)) }, text = {

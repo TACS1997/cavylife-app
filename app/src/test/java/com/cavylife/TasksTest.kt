@@ -103,6 +103,16 @@ class TasksTest {
         assertTrue(nextEvents(s.copy(tasks = tick(st, 1, now, zone)), now, zone).none { it.med == 1L })
     }
 
+    @Test fun lastChangedFirst() {
+        val st = TaskState(listOf(TaskList(1, ""), TaskList(2, "Casa")), listOf(t(1), t(2, list = 2), t(3), t(4, parent = 1)))
+        assertEquals(listOf(1L, 3L, 2L), open(st, RECENT, now, today).map { it.id }) // new subtask 4 counts for 1
+        val x = stamped(st, st.copy(items = st.items.map { if (it.id == 2L) it.copy(note = "a") else it }), now)
+        assertEquals(listOf(2L, 1L, 3L), open(x, RECENT, now, today).map { it.id })
+        assertEquals(x, parseState(AppState(tasks = x).toJson()).tasks)
+        val y = tick(x, 3, now, zone); assertEquals(y, stamped(x, y, now + 1)) // ticking moves nothing
+        assertEquals(st.items.reversed(), stamped(st, st.copy(items = st.items.reversed()), now).items) // nor does the order
+    }
+
     @Test fun savedAndShared() {
         val st = TaskState(listOf(TaskList(1, ""), TaskList(5, "Casa")), listOf(t(1, "Limpar", 5, today, 600, "m31", star = true).copy(note = "bem\nmesmo", snooze = 9, from = 7), t(2, "Pó", 5, parent = 1), t(3, "Feita").copy(done = 8)), TODAY, listOf(4L to 5L))
         assertEquals(st, parseState(AppState(tasks = st).toJson()).tasks); assertEquals(TaskState(), parseTasks(null))

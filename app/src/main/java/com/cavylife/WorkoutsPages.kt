@@ -274,6 +274,9 @@ fun FullPage(title: String, onClose: () -> Unit = { workoutsPage.value = null },
     val close = onClose
     androidx.compose.ui.window.Dialog(close, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false,
         securePolicy = if (secure) androidx.compose.ui.window.SecureFlagPolicy.SecureOn else androidx.compose.ui.window.SecureFlagPolicy.Inherit)) {
+        // The page shrinks for the keyboard, so the bottom bar stays in sight above it.
+        val window = (androidx.compose.ui.platform.LocalView.current.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window
+        @Suppress("DEPRECATION") LaunchedEffect(window) { window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE) }
         Surface(Modifier.fillMaxSize(), color = tint ?: MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) {
             Column {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {

@@ -33,9 +33,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -50,7 +52,7 @@ import java.time.format.DateTimeFormatter
 val tasksPage = mutableStateOf(false)
 val taskPage = mutableStateOf<Long?>(null)
 
-private fun upd(f: (TaskState) -> TaskState) = App.store.update { it.copy(tasks = f(it.tasks)) }
+private fun upd(f: (TaskState) -> TaskState) = App.store.update { it.copy(tasks = stamped(it.tasks, f(it.tasks), System.currentTimeMillis())) }
 private fun updTask(id: Long, f: (Task) -> Task) = upd { st -> st.copy(items = st.items.map { if (it.id == id) f(it) else it }) }
 /** Makes a list and gives its id. */
 fun newList(name: String): Long {
@@ -61,7 +63,7 @@ fun newList(name: String): Long {
 fun tickTask(id: Long) = upd { tick(it, id, System.currentTimeMillis(), ZoneId.systemDefault()) }
 
 fun viewName(ctx: Context, st: TaskState, view: Long): String = when (view) {
-    STARRED -> ctx.getString(R.string.tk_starred); TODAY -> ctx.getString(R.string.today)
+    STARRED -> ctx.getString(R.string.tk_starred); TODAY -> ctx.getString(R.string.today); RECENT -> ctx.getString(R.string.tk_recent)
     else -> st.target(view).name.ifEmpty { ctx.getString(R.string.tk_mine) }
 }
 
@@ -327,14 +329,14 @@ fun TasksPage(s: AppState, typed: String = "", showDone: Boolean = false) {
     if (delDone) sure(R.string.tk_delete_done, R.string.tk_delete_done_q, { delDone = false }) { upd { deleteTasks(it, done.map { t -> t.id }.toSet()) } }
 }
 
-/** Starred, today and every list, with how many are left in each. */
+/** Starred, today, last changed and every list, with how many are left in each. */
 @Composable
 fun ViewItems(st: TaskState, view: Long?, now: Long, today: LocalDate, onPick: (Long) -> Unit) {
     val ctx = LocalContext.current
-    for (v in listOf(STARRED, TODAY) + st.lists.map { it.id }) {
+    for (v in listOf(STARRED, TODAY, RECENT) + st.lists.map { it.id }) {
         val n = open(st, v, now, today).count { it.done == null }
         DropdownMenuItem({ Text(viewName(ctx, st, v) + if (n > 0) " ($n)" else "", maxLines = 1, overflow = TextOverflow.Ellipsis) }, { onPick(v) },
-            leadingIcon = { Icon(when (v) { STARRED -> Icons.Rounded.Star; TODAY -> Icons.Rounded.Today; else -> Icons.Rounded.Checklist }, null) }, trailingIcon = { if (v == view) Icon(Icons.Rounded.Check, null) })
+            leadingIcon = { Icon(when (v) { STARRED -> Icons.Rounded.Star; TODAY -> Icons.Rounded.Today; RECENT -> Icons.Rounded.History; else -> Icons.Rounded.Checklist }, null) }, trailingIcon = { if (v == view) Icon(Icons.Rounded.Check, null) })
     }
 }
 
@@ -345,16 +347,20 @@ fun TaskPage(s: AppState, t: Task) {
     val ctx = LocalContext.current
     val st = s.tasks
     val today = LocalDate.now()
-    var name by remember { mutableStateOf(t.name) }
+    var field by remember { mutableStateOf(TextFieldValue(t.name, TextRange(t.name.length))) }
+    val name = field.text
     var note by remember { mutableStateOf(t.note) }
     var date by remember { mutableStateOf(false) }
     var time by remember { mutableStateOf(false) }
     var del by remember { mutableStateOf(false) }
     var noCal by remember { mutableStateOf(false) }
-    fun save() { if (name.isNotBlank() && (name.trim() != t.name || note != t.note)) updTask(t.id) { it.copy(name = name.trim(), note = note) } }
+    fun save() { val name = field.text; if (name.isNotBlank() && (name.trim() != t.name || note != t.note)) updTask(t.id) { it.copy(name = name.trim(), note = note) } }
     LaunchedEffect(name, note) { delay(500); save() }
     val last by rememberUpdatedState(::save)
     DisposableEffect(Unit) { onDispose { last() } } // also when closed right after typing
+    // Opens ready to go on writing, at the end of the name.
+    val ask = remember { androidx.compose.ui.focus.FocusRequester() }
+    if (t.done == null) LaunchedEffect(Unit) { delay(150); runCatching { ask.requestFocus() } }
     val close = { taskPage.value = t.parent?.takeIf { st.task(it) != null } }
     FullPage(stringResource(if (t.parent == null) R.string.tk_name else R.string.tk_box_sub).let { if (t.parent == null) it else st.task(t.parent)?.name ?: it }, onClose = close, action = {
         if (t.parent == null) IconButton({ updTask(t.id) { it.copy(star = !it.star) } }) { Icon(if (t.star) Icons.Rounded.Star else Icons.Rounded.StarBorder, stringResource(R.string.tk_star), tint = if (t.star) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -362,7 +368,7 @@ fun TaskPage(s: AppState, t: Task) {
     }, bottom = {
         Button({ save(); tickTask(t.id); buzz(); if (t.done == null) close() }, Modifier.fillMaxWidth().padding(16.dp)) { Icon(if (t.done == null) Icons.Rounded.Check else Icons.Rounded.Replay, null); Text(" " + stringResource(if (t.done == null) R.string.tk_finish else R.string.tk_reopen)) }
     }) {
-        OutlinedTextField(name, { name = it.take(200) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.tk_name)) }, isError = name.isBlank(), textStyle = MaterialTheme.typography.titleMedium,
+        OutlinedTextField(field, { field = it.copy(text = it.text.take(200)) }, Modifier.fillMaxWidth().focusRequester(ask), label = { Text(stringResource(R.string.tk_name)) }, isError = name.isBlank(), textStyle = MaterialTheme.typography.titleMedium,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences))
         OutlinedTextField(note, { note = it.take(4000) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.tk_note)) }, minLines = 2, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences))
         if (t.parent == null && st.lists.size > 1) DropField(stringResource(R.string.tk_list), st.lists.map { "${it.id}" }, "${t.list}", { viewName(ctx, st, it.toLong()) }) { v -> upd { moveTask(it, t.id, v.toLong()) } }

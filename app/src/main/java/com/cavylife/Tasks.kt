@@ -15,19 +15,20 @@ import java.time.ZoneId
 /**
  * [day] and [min] (minute of that day) are optional. [rep]: "" = once, "d" daily, "b" Monday to Friday, "w" weekly, "m31" monthly on the 31st
  * (or the month's last day), "y29" yearly on the 29th. [parent]: a subtask of that task. [from]: the repeating task this one came after.
- * [snooze]: the reminder comes again then.
+ * [snooze]: the reminder comes again then. [changed]: last edited then (0 = not since it was made, which its id tells).
  */
 data class Task(val id: Long, val list: Long, val name: String, val note: String = "", val day: LocalDate? = null, val min: Int? = null, val rep: String = "",
-                val star: Boolean = false, val done: Long? = null, val parent: Long? = null, val from: Long? = null, val snooze: Long? = null)
+                val star: Boolean = false, val done: Long? = null, val parent: Long? = null, val from: Long? = null, val snooze: Long? = null, val changed: Long = 0)
 
 /** [name] empty = "My tasks" in the app's language. */
 data class TaskList(val id: Long, val name: String)
 
-/** [items] is in your own order. [at]: the list on screen, or [STARRED] or [TODAY]. [past]: ticked tasks since deleted (id, when): their carrots stay. */
+/** [items] is in your own order. [at]: the list on screen, or [STARRED], [TODAY] or [RECENT]. [past]: ticked tasks since deleted (id, when): their carrots stay. */
 data class TaskState(val lists: List<TaskList> = listOf(TaskList(1, "")), val items: List<Task> = emptyList(), val at: Long = 1, val past: List<Pair<Long, Long>> = emptyList())
 
 const val STARRED = -1L
 const val TODAY = -2L
+const val RECENT = -3L
 /** A ticked task stays in its place, crossed out, this long: a second tap brings it back. */
 const val TICK_MS = 5_000L
 
@@ -40,12 +41,19 @@ fun TaskState.target(view: Long = at) = lists.firstOrNull { it.id == view } ?: l
 fun TaskState.newId(now: Long) = maxOf(now, (items.maxOfOrNull { it.id } ?: 0) + 1)
 fun late(t: Task, today: LocalDate) = t.done == null && t.day != null && t.day.isBefore(today)
 
-/** The tasks (not subtasks) of a list, of the starred ones or of today with what is late; those just ticked still show. */
+/** [new] with the time on what was edited in it. Ticking is no edit: the row would jump away from the finger. */
+fun stamped(old: TaskState, new: TaskState, now: Long): TaskState {
+    val by = old.items.associateBy { it.id }
+    return new.copy(items = new.items.map { t -> val o = by[t.id]; if (o != null && o != t && o.done == t.done) t.copy(changed = now) else t })
+}
+
+/** The tasks (not subtasks) of a list, of all by last change (a subtask counts for its task), of the starred ones or of today with what is late; those just ticked still show. */
 fun open(st: TaskState, view: Long, now: Long, today: LocalDate): List<Task> {
     val l = st.items.filter { it.parent == null && (it.done == null || it.done > now - TICK_MS) }
     return when (view) {
         STARRED -> l.filter { it.star }
         TODAY -> l.filter { it.day != null && !it.day.isAfter(today) }.sortedWith(compareBy({ it.day }, { it.min ?: -1 }))
+        RECENT -> { val at = st.items.groupingBy { it.parent ?: it.id }.fold(0L) { a, t -> maxOf(a, t.id, t.changed) }; l.sortedByDescending { at[it.id] } }
         else -> l.filter { it.list == view }
     }
 }
@@ -216,7 +224,7 @@ fun TaskState.json(): JSONObject = JSONObject().put("at", at)
     .put("lists", JSONArray(lists.map { JSONObject().put("id", it.id).put("n", it.name) }))
     .put("items", JSONArray(items.map { t -> JSONObject().put("id", t.id).put("l", t.list).put("n", t.name).apply {
         if (t.note.isNotEmpty()) put("t", t.note); t.day?.let { put("d", it.toString()) }; t.min?.let { put("m", it) }; if (t.rep.isNotEmpty()) put("r", t.rep)
-        if (t.star) put("s", true); t.done?.let { put("ok", it) }; t.parent?.let { put("p", it) }; t.from?.let { put("f", it) }; t.snooze?.let { put("z", it) } } }))
+        if (t.star) put("s", true); t.done?.let { put("ok", it) }; t.parent?.let { put("p", it) }; t.from?.let { put("f", it) }; t.snooze?.let { put("z", it) }; if (t.changed > 0) put("c", t.changed) } }))
     .put("past", JSONArray(past.map { JSONArray(listOf(it.first, it.second)) }))
 
 fun parseTasks(o: JSONObject?): TaskState {
@@ -225,6 +233,6 @@ fun parseTasks(o: JSONObject?): TaskState {
     fun <T> arr(k: String, f: (JSONArray, Int) -> T) = o.optJSONArray(k)?.let { a -> (0 until a.length()).map { f(a, it) } } ?: emptyList()
     return TaskState(arr("lists") { a, i -> a.getJSONObject(i).let { TaskList(it.getLong("id"), it.optString("n")) } }.ifEmpty { TaskState().lists },
         arr("items") { a, i -> a.getJSONObject(i).let { Task(it.getLong("id"), it.getLong("l"), it.getString("n"), it.optString("t"), it.optString("d").ifEmpty { null }?.let(LocalDate::parse),
-            if (it.has("m")) it.getInt("m") else null, it.optString("r"), it.optBoolean("s"), it.long("ok"), it.long("p"), it.long("f"), it.long("z")) } },
+            if (it.has("m")) it.getInt("m") else null, it.optString("r"), it.optBoolean("s"), it.long("ok"), it.long("p"), it.long("f"), it.long("z"), it.optLong("c")) } },
         o.optLong("at", 1), arr("past") { a, i -> a.getJSONArray(i).let { it.getLong(0) to it.getLong(1) } })
 }

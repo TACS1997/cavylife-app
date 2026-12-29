@@ -83,6 +83,21 @@ class TasksUiTest {
         }
     }
 
+    @Test fun openingATaskIsReadyToWrite() {
+        rule.onNodeWithText("Two").performClick(); rule.waitForIdle()
+        // Robolectric gives no focus to a second window: the keyboard was seen on the emulator.
+        rule.onNode(hasSetTextAction() and hasText("Two")).performTextInput("!") // at the end
+        rule.onNodeWithText(ctx(R.string.tk_finish), substring = true).assertExists()
+        rule.mainClock.advanceTimeBy(1000); rule.waitForIdle(); assertEquals("Two!", items[1].name); assertTrue(items[1].changed > 0)
+    }
+
+    @Test fun appFollowsTheWidgetsList() {
+        App.store.update { it.copy(tasks = it.tasks.copy(lists = it.tasks.lists + TaskList(9, "Casa"), at = 1)) }
+        App.instance.getSharedPreferences("taskwidget", 0).edit().putLong("w6", 9).commit()
+        Robolectric.buildActivity(TaskTap::class.java, android.content.Intent(App.instance, TaskTap::class.java).putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, 6).putExtra("tick", 1L)).create()
+        assertEquals(9L, App.store.state.value.tasks.at)
+    }
+
     @Test fun widgetTap() {
         val i = android.content.Intent(App.instance, TaskTap::class.java)
         val a = Robolectric.buildActivity(TaskTap::class.java, i.putExtra("tick", 2L)).create().get()
