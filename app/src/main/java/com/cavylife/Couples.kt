@@ -43,7 +43,7 @@ fun withPartnerSets(s: AppState, w: Workout): Workout {
     if (w.steps.all { it.pSets.size == it.sets.size }) return w
     return w.copy(steps = w.steps.map { st ->
         if (st.pSets.size == st.sets.size) st
-        else st.copy(pSets = st.sets.mapIndexed { j, x -> st.pSets.getOrNull(j) ?: x.copy(done = false, kg = if (x.kg > 0) partnerKg(s, id, st.exId, x.kg) else 0.0) })
+        else st.copy(pSets = st.sets.mapIndexed { j, x -> st.pSets.getOrNull(j) ?: x.again().copy(kg = if (x.kg > 0) partnerKg(s, id, st.exId, x.kg) else 0.0) })
     })
 }
 

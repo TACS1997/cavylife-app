@@ -50,6 +50,8 @@ fun TrainTogetherDialog(s: AppState, onPlan: (() -> Unit)?, onDismiss: () -> Uni
     var adding by remember { mutableStateOf(false) }
     var history by remember { mutableStateOf<Partner?>(null) }
     var phones by remember { mutableStateOf<Boolean?>(null) } // two phones: true = show my QR, false = scan theirs
+    val link by Link.status.collectAsState()
+    var two by remember { mutableStateOf(link != Link.Status.OFF) }
     phones?.let { asHost -> TwoPhonesDialog(s, asHost) { id -> phones = null; if (id != null) who = id else if (!asHost && Link.linked(App.store.state.value.activeWorkout)) onDismiss() } }
     editing?.let { p -> PartnerEditDialog(p) { editing = null } }
     if (adding) PartnerEditDialog(null) { id -> adding = false; if (id != null) who = id }
@@ -59,13 +61,14 @@ fun TrainTogetherDialog(s: AppState, onPlan: (() -> Unit)?, onDismiss: () -> Uni
         title = { Text(stringResource(R.string.train_together)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.tp_title), style = MaterialTheme.typography.titleSmall)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Segmented(listOf(stringResource(R.string.cp_one_phone), stringResource(R.string.tp_title)), if (two) 1 else 0) { two = it == 1 }
+                Text(stringResource(if (two) R.string.tp_note else R.string.cp_one_note), style = MaterialTheme.typography.bodySmall)
+                if (two) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilledTonalButton({ phones = true }, Modifier.weight(1f)) { Text(stringResource(R.string.tp_show_qr), maxLines = 2) }
                     FilledTonalButton({ phones = false }, Modifier.weight(1f)) { Text(stringResource(R.string.tp_scan), maxLines = 2) }
                 }
-                Text(stringResource(R.string.cp_who), style = MaterialTheme.typography.titleSmall)
-                for (p in s.partners) Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable { who = p.id }
+                if (!two) Text(stringResource(R.string.cp_who), style = MaterialTheme.typography.titleSmall)
+                if (!two) for (p in s.partners) Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable { who = p.id }
                     .background(if (who == p.id) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh)
                     .padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     CavyView(partnerLook(s, p), Modifier.size(44.dp), bubble = false)
@@ -73,15 +76,17 @@ fun TrainTogetherDialog(s: AppState, onPlan: (() -> Unit)?, onDismiss: () -> Uni
                     IconButton({ history = p }) { Icon(Icons.Rounded.History, stringResource(R.string.cp_history)) }
                     IconButton({ editing = p }) { Icon(Icons.Rounded.Edit, stringResource(R.string.edit), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
-                TextButton({ adding = true }) { Icon(Icons.Rounded.PersonAdd, null); Text(" " + stringResource(R.string.cp_add)) }
-                val id = who?.takeIf { w -> s.partners.any { it.id == w } }
+                if (!two) TextButton({ adding = true }) { Icon(Icons.Rounded.PersonAdd, null); Text(" " + stringResource(R.string.cp_add)) }
+                val id = (if (!two) who else Link.partnerId.takeIf { link == Link.Status.CONNECTED && Link.host })?.takeIf { w -> s.partners.any { it.id == w } }
                 if (id != null) {
+                    // On one phone a link left open from before must not take this workout.
+                    fun pick() { if (!two) Link.stop(); pickPartner(id) }
                     Text(stringResource(R.string.cp_how), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
-                    if (onPlan != null) Button({ pickPartner(id); onDismiss(); onPlan() }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.cp_plan)) }
-                    FilledTonalButton({ pickPartner(id); onDismiss(); openMaker(single = true) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.cp_maker)) }
-                    FilledTonalButton({ pickPartner(id); onDismiss(); workoutsPage.value = "routines" }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.cp_routine)) }
+                    if (onPlan != null) Button({ pick(); onDismiss(); onPlan() }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.cp_plan)) }
+                    FilledTonalButton({ pick(); onDismiss(); openMaker(single = true) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.cp_maker)) }
+                    FilledTonalButton({ pick(); onDismiss(); workoutsPage.value = "routines" }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.cp_routine)) }
                     OutlinedButton({
-                        onDismiss()
+                        if (!two) Link.stop(); onDismiss()
                         App.store.update { startWorkout(it, Activity.WEIGHTS, System.currentTimeMillis(), partner = id) }
                     }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.cp_free)) }
                 }

@@ -163,6 +163,7 @@ data class AppState(
     val habits: HabitState = HabitState(),
     val tasks: TaskState = TaskState(),
     val notes: NoteState = NoteState(),
+    val pcSeen: Long = 0, // the last change made on the PC page that is already in here
     val weights: List<Weight> = emptyList(),
     val hunger: List<HungerTap> = emptyList(),
     val settings: Settings = Settings(),
@@ -246,7 +247,7 @@ fun AppState.toJson(): String {
         .put("doseLogs", JSONArray(doseLogs.map { JSONArray(listOf(it.medId, it.due, it.at, it.taken)) })).put("snoozed", JSONObject(snoozed)).put("hcGone", JSONArray(hcGone.toList())).put("noJoin", JSONArray(noJoin.toList())).put("keepDupes", JSONArray(keepDupes.toList())).put("coinKeys", coinKeys?.let { JSONArray(it.toList()) } ?: NULL)
         .put("meals", JSONArray(meals.map { JSONObject().put("id", it.id).put("at", it.at).put("size", it.size).put("note", it.note).put("carbs", it.carbs ?: NULL)
             .apply { if (it.foods.isNotEmpty()) put("foods", JSONArray(it.foods.map { e -> e.json() })); if (it.kcal != null) put("kcal", it.kcal); if (it.out) put("out", true) } }))
-        .put("food", food.json()).put("shop", shop.json()).put("habits", habits.json()).put("tasks", tasks.json()).put("notes", notes.json())
+        .put("food", food.json()).put("shop", shop.json()).put("habits", habits.json()).put("tasks", tasks.json()).put("notes", notes.json()).put("pcSeen", pcSeen)
         .put("measures", JSONArray(measures.map { JSONObject().put("id", it.id).put("at", it.at).put("p", it.part).put("cm", it.cm) }))
         .put("ketones", JSONArray(ketones.map { JSONObject().put("at", it.at).put("mmol", it.mmol) }))
         .put("comps", JSONArray(comps.map { JSONObject().put("at", it.at).put("src", it.source).put("v", JSONObject(it.v)) }))
@@ -398,7 +399,7 @@ private fun parseRaw(json: String): AppState {
         noJoin = o.optJSONArray("noJoin")?.let { a -> (0 until a.length()).map { a.getLong(it) }.toSet() } ?: emptySet(),
         meals = o.optJSONArray("meals").objs().map { Meal(it.getLong("id"), it.getLong("at"), it.optInt("size", 1), it.optString("note", ""), it.intOrNull("carbs"),
             it.optJSONArray("foods")?.let { a -> (0 until a.length()).map { i -> entryFrom(a.getJSONArray(i)) } } ?: emptyList(), it.intOrNull("kcal"), it.optBoolean("out", false)) },
-        food = parseFoodState(o.optJSONObject("food")), shop = parseShop(o.optJSONObject("shop")), habits = parseHabits(o.optJSONObject("habits")), tasks = parseTasks(o.optJSONObject("tasks")), notes = parseNotes(o.optJSONObject("notes")),
+        food = parseFoodState(o.optJSONObject("food")), shop = parseShop(o.optJSONObject("shop")), habits = parseHabits(o.optJSONObject("habits")), tasks = parseTasks(o.optJSONObject("tasks")), notes = parseNotes(o.optJSONObject("notes")), pcSeen = o.optLong("pcSeen"),
         measures = o.optJSONArray("measures").objs().map { Measure(it.getLong("id"), it.getLong("at"), it.getString("p"), it.getDouble("cm")) },
         ketones = o.optJSONArray("ketones").objs().map { Ketone(it.getLong("at"), it.getDouble("mmol")) },
         comps = o.optJSONArray("comps").objs().map { c -> val v = c.getJSONObject("v")

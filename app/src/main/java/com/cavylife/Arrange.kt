@@ -91,7 +91,7 @@ fun visibleCards(s: AppState, screen: String, defaults: List<String>) =
 val CARD_NAMES = mapOf(
     "hb_list" to R.string.hb_today, "exercise" to R.string.tab_exercise, "read" to R.string.rh_title, "games" to R.string.hb_games, "wardrobe" to R.string.hb_wardrobe,
     "hb_mind" to R.string.hb_mind, "hb_quit" to R.string.hb_quit, "hb_focus" to R.string.hb_focus,
-    "cravings" to R.string.cr_title, "reading" to R.string.rh_title, "shopping" to R.string.sh_title, "habits" to R.string.hb_today, "tasks" to R.string.tk_title, "notes" to R.string.no_title,
+    "cravings" to R.string.cr_title, "reading" to R.string.rh_title, "shopping" to R.string.sh_title, "habits" to R.string.hb_today, "tasks" to R.string.tk_title, "notes" to R.string.no_title, "pc" to R.string.pc_title,
     "coach" to R.string.card_coach, "food" to R.string.tab_food, "meds" to R.string.med_title, "stairs" to R.string.card_stairs, "partners" to R.string.cp_training_title, "mainpartner" to R.string.cp_main_title, "glucose" to R.string.gl_title, "weight" to R.string.weight, "water" to R.string.card_water, "heart" to R.string.hr_title, "timeline" to R.string.tl_title, "tip" to R.string.todays_tip,
     "streak" to R.string.card_streak, "stats" to R.string.card_stats, "calendar" to R.string.heatmap_title,
     "hunger" to R.string.hunger_by_hour, "history" to R.string.history, "shape" to R.string.start_vs_now,

@@ -42,7 +42,7 @@ val stairsOpen = mutableStateOf(false)
 
 /** How long an entry was, for lists: minutes, or flights for stairs. */
 @Composable
-fun lengthText(w: Workout, now: Long) = if (w.activity == Activity.STAIRS) flightsText(w.flights) else "${durationMin(w, now)} min"
+fun lengthText(w: Workout, now: Long) = if (w.activity == Activity.STAIRS) flightsText(w.flights) else "${durationMin(w, now)} min" + (w.distance().takeIf { it > 0 }?.let { " · " + fmtKm(it) } ?: "")
 
 @Composable
 fun flightsText(n: Int) = if (n == 1) stringResource(R.string.stairs_flight) else stringResource(R.string.stairs_flights, n)

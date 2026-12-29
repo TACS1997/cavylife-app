@@ -973,7 +973,7 @@ fun joinWorkouts(s: AppState, ids: Set<Long>): AppState {
     val main = parts.firstOrNull { it.steps.isNotEmpty() } ?: parts.maxBy { it.end!! - it.start }
     val joined = chosen.first().copy(
         start = parts.first().start, end = parts.maxOf { it.end!! }, activity = main.activity, name = main.name, emoji = main.emoji, move = main.move,
-        intensity = parts.maxOf { it.intensity }, steps = parts.flatMap { it.steps }, source = "manual", hcId = null,
+        intensity = parts.maxOf { it.intensity }, km = parts.sumOf { it.km }, steps = parts.flatMap { it.steps }, source = "manual", hcId = null,
         avgHr = main.avgHr, maxHr = parts.mapNotNull { it.maxHr }.maxOrNull(), focus = main.focus, parts = parts,
     )
     return s.copy(workouts = (s.workouts.filter { it.id !in ids } + joined).sortedBy { it.start }, hcGone = s.hcGone + parts.mapNotNull { it.hcId })
@@ -1034,7 +1034,7 @@ fun routineSteps(r: Routine, workouts: List<Workout>, stackOf: (String) -> Int =
 }
 
 fun saveRoutine(s: AppState, w: Workout, name: String, now: Long) =
-    s.copy(routines = s.routines + Routine(now, name, w.steps.map { st -> st.copy(sets = st.sets.map { it.copy(done = false) }) }))
+    s.copy(routines = s.routines + Routine(now, name, w.steps.map { st -> st.copy(sets = st.sets.map { it.again() }) }))
 
 /** Latest weight, or 70 kg for calorie estimates before any is logged. */
 fun currentKg(s: AppState) = s.weights.maxByOrNull { it.at }?.kg ?: 70.0

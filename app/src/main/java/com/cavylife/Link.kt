@@ -46,6 +46,8 @@ object Link {
     val hostLeads = MutableStateFlow(false)
     /** The joining phone has its own workout running: it must finish it first. */
     val busy = MutableStateFlow(false)
+    /** Why looking for the other phone does not start (Google's own text); null while it works. */
+    val problem = MutableStateFlow<String?>(null)
     var host = false; private set
     var partnerId: Long? = null; private set
     private var code = ""
@@ -63,8 +65,15 @@ object Link {
         Build.VERSION.SDK_INT >= 33 -> arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_ADVERTISE,
             Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.NEARBY_WIFI_DEVICES)
         Build.VERSION.SDK_INT >= 31 -> arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_ADVERTISE,
-            Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.ACCESS_FINE_LOCATION)
+            Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION) // Android 12 ignores a request for the exact one alone
         else -> arrayOf(Manifest.permission.ACCESS_FINE_LOCATION) // Android 11: no Bluetooth runtime permissions yet
+    }
+
+    /** Something switched off that the search needs, as a text to show; null when all is on. */
+    fun off(ctx: Context): Int? = when {
+        ctx.getSystemService(android.bluetooth.BluetoothManager::class.java)?.adapter?.isEnabled == false -> R.string.tp_off_bt
+        Build.VERSION.SDK_INT <= 32 && ctx.getSystemService(android.location.LocationManager::class.java)?.isLocationEnabled == false -> R.string.tp_off_loc
+        else -> null
     }
 
     fun startHost(ctx: Context, leads: Boolean) {
@@ -89,7 +98,7 @@ object Link {
         send(JSONObject().put("t", "bye"))
         runCatching { client().stopAllEndpoints(); client().stopAdvertising(); client().stopDiscovery() }
         watch?.cancel(); watch = null
-        status.value = Status.OFF; endpoint = null; linkedId = null; partnerId = null; lastSent = ""; busy.value = false; peerName.value = ""
+        status.value = Status.OFF; endpoint = null; linkedId = null; partnerId = null; lastSent = ""; busy.value = false; peerName.value = ""; problem.value = null
     }
 
     /** The joining phone, when the host leads: only its own sets can be changed. */
@@ -106,9 +115,16 @@ object Link {
 
     private fun client() = Nearby.getConnectionsClient(app)
 
+    /** Didn't start (Bluetooth just switched off, a permission...): say why and try again while the link is wanted. */
+    private fun failed(e: Exception, again: () -> Unit) {
+        problem.value = e.message ?: e.javaClass.simpleName
+        main.postDelayed({ if (endpoint == null && status.value != Status.OFF && problem.value != null) again() }, 3000)
+    }
+
     private fun advertise() {
         status.value = if (partnerId == null) Status.WAITING else Status.LOST
         client().startAdvertising(code, SERVICE, lifecycle, AdvertisingOptions.Builder().setStrategy(strategy).build())
+            .addOnSuccessListener { problem.value = null }.addOnFailureListener { failed(it, ::advertise) }
     }
 
     private fun discover() {
@@ -121,6 +137,7 @@ object Link {
             }
             override fun onEndpointLost(id: String) {}
         }, DiscoveryOptions.Builder().setStrategy(strategy).build())
+            .addOnSuccessListener { problem.value = null }.addOnFailureListener { failed(it, ::discover) }
     }
 
     private val lifecycle = object : ConnectionLifecycleCallback() {
@@ -131,7 +148,7 @@ object Link {
         }
         override fun onConnectionResult(id: String, r: ConnectionResolution) {
             if (!r.status.isSuccess) { if (!host) main.postDelayed({ if (endpoint == null && status.value != Status.OFF) discover() }, 3000); return }
-            endpoint = id
+            endpoint = id; problem.value = null
             if (host) client().stopAdvertising()
             status.value = Status.CONNECTED
             sendHello()

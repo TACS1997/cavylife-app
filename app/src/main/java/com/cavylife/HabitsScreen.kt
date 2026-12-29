@@ -123,7 +123,7 @@ private fun HabitRow(s: AppState, h: Habit, d: LocalDate) {
 }
 
 /** The small cards that open another page, two to a row unless changed in Arrange. */
-val HABIT_TILES = setOf("tasks", "notes", "exercise", "read", "shopping", "water", "sleep", "steps", "stairs", "cravings", "meds", "games", "wardrobe")
+val HABIT_TILES = setOf("tasks", "notes", "pc", "exercise", "read", "shopping", "water", "sleep", "steps", "stairs", "cravings", "meds", "games", "wardrobe").filter { PC_HERE || it != "pc" }.toSet()
 val HABIT_CARDS = listOf("hb_list") + HABIT_TILES + listOf("hb_mind", "hb_quit", "hb_focus")
 
 /** The Habits tab: today, the way to every other page, calm moments, things to quit, focus. */
@@ -139,6 +139,8 @@ fun HabitsScreen(s: AppState, modifier: Modifier) {
     var meds by remember { mutableStateOf(false) }
     var sleep by remember { mutableStateOf(false) }
     var water by remember { mutableStateOf(false) }
+    var pc by remember { mutableStateOf(false) }
+    if (pc) PcDialog { pc = false }
     Column(modifier.verticalScroll(rememberTopScroll(Tab.HABITS)).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         val list = todays(st, today)
         val done = list.count { st.mark(it.id, today)?.done == true }
@@ -151,6 +153,7 @@ fun HabitsScreen(s: AppState, modifier: Modifier) {
             }
             if (s.has(Module.TASKS)) { val n = s.tasks.items.count { it.parent == null && it.done == null }; put("tasks", Triple("☑️", name(Module.TASKS) to if (n == 0) stringResource(R.string.tk_none_short) else pluralStringResource(R.plurals.tk_left, n, n)) { tasksPage.value = true }) }
             if (s.has(Module.NOTES)) { val n = board(s.notes, "").size; put("notes", Triple("🗒️", name(Module.NOTES) to if (n == 0) stringResource(R.string.no_new) else pluralStringResource(R.plurals.no_count, n, n)) { notesPage.value = true }) }
+            if (PC_HERE && (s.has(Module.TASKS) || s.has(Module.NOTES))) put("pc", Triple("💻", stringResource(R.string.pc_title) to "") { pc = true })
             put("read", Triple("📖", name(Module.READING) to if (s.has(Module.READING)) stringResource(R.string.rh_today, pagesOn(s, today, zone), s.settings.readGoal) else stringResource(R.string.hb_try)) {
                 if (!s.has(Module.READING)) App.store.update { it.copy(settings = it.settings.copy(modulesOn = it.settings.modulesOn + Module.READING.name)) }
                 readingPage.value = true })

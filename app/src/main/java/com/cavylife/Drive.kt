@@ -49,6 +49,41 @@ object DriveSync {
     fun needsSignIn(ctx: Context) = prefs(ctx).getBoolean("signin", false)
     fun setEnabled(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("on", on).putBoolean("signin", false).apply()
 
+    // ---- Tasks and notes on the PC: see Pc.kt ----
+    fun pc(ctx: Context) = enabled(ctx) && prefs(ctx).getBoolean("pc", false)
+    fun pin(ctx: Context): String? = prefs(ctx).getString("pin", null)
+    fun setPin(ctx: Context, hash: String?) { prefs(ctx).edit().putString("pin", hash).apply(); schedule(ctx, 1) }
+    fun setPc(ctx: Context, on: Boolean) { prefs(ctx).edit().putBoolean("pc", on).apply(); schedulePc(ctx); schedule(ctx, 1) }
+
+    /** Looks for changes made on the PC every 15 minutes, also with the app closed; and at once ([now]) when it opens. */
+    fun schedulePc(ctx: Context, now: Boolean = false) {
+        val wm = WorkManager.getInstance(ctx); val net = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+        if (!pc(ctx)) { wm.cancelUniqueWork("pc"); return }
+        wm.enqueueUniquePeriodicWork("pc", androidx.work.ExistingPeriodicWorkPolicy.KEEP, androidx.work.PeriodicWorkRequestBuilder<PcWorker>(15, TimeUnit.MINUTES).setConstraints(net).build())
+        if (now) wm.enqueueUniqueWork("pc-now", ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<PcWorker>().setConstraints(net).build())
+    }
+
+    /** Takes in what was changed on the PC. True when there was something. */
+    private fun pull(tk: String, files: Map<String, String>): Boolean {
+        val o = files[PC_EDITS]?.let { JSONObject(download(tk, it).decodeToString()) } ?: return false
+        val before = App.store.state.value.pcSeen
+        if ((0 until (o.optJSONArray("edits")?.length() ?: 0)).none { o.getJSONArray("edits").getJSONObject(it).getLong("n") > before }) return false
+        App.store.update { applyEdits(it, o, System.currentTimeMillis(), java.time.ZoneId.systemDefault()) }
+        App.store.flush() // on the disk before the page is told that it arrived
+        return true
+    }
+
+    private fun put(tk: String, files: Map<String, String>, name: String, bytes: ByteArray) = files[name]?.let { update(tk, it, bytes) } ?: create(tk, name, bytes)
+    private fun writePc(ctx: Context, tk: String, files: Map<String, String>) = put(tk, files, PC_FILE,
+        pcFile(App.store.state.value, pin(ctx), ctx.localized().resources.configuration.locales[0].language, System.currentTimeMillis()).toString().toByteArray())
+
+    suspend fun pullPc(ctx: Context): Boolean = withContext(Dispatchers.IO) {
+        if (App.store.state.value.profile == null) return@withContext true
+        val tk = token(ctx) ?: return@withContext false
+        synchronized(this@DriveSync) { val files = list(tk); if (pull(tk, files)) writePc(ctx, tk, files) }
+        true
+    }
+
     fun request(): AuthorizationRequest = AuthorizationRequest.builder().setRequestedScopes(listOf(Scope(SCOPE))).build()
 
     /** Asks Google for access. Either a token now, or a [PendingIntent] the screen must show (first time / access removed). */
@@ -131,8 +166,9 @@ object DriveSync {
         if (App.store.state.value.profile == null) return@withContext true
         val tk = token(ctx) ?: return@withContext false
         val files = list(tk)
+        if (pc(ctx)) synchronized(this@DriveSync) { pull(tk, files); writePc(ctx, tk, files) } else files[PC_FILE]?.let { delete(tk, it) }
         val bytes = ByteArrayOutputStream().also { writeBackup(App.store.state.value, it) }.toByteArray()
-        files[DATA]?.let { update(tk, it, bytes) } ?: create(tk, DATA, bytes)
+        put(tk, files, DATA, bytes)
         val local = photoDir(ctx).listFiles().orEmpty().filter { it.isFile }.associateBy { "photo-" + it.name } +
             App.store.state.value.notes.items.flatMap { it.photos }.map { File(noteDir(ctx), it) }.filter { it.isFile }.associateBy { "note-" + it.name }
         for ((name, f) in local) if (name !in files) create(tk, name, f.readBytes())
@@ -163,6 +199,12 @@ class DriveWorker(ctx: Context, p: WorkerParameters) : CoroutineWorker(ctx, p) {
     override suspend fun doWork(): Result = try {
         if (!DriveSync.enabled(applicationContext)) Result.success()
         else if (DriveSync.upload(applicationContext)) Result.success() else Result.failure() // needs sign-in: shown in Me > Backup
+    } catch (e: Exception) { Result.retry() }
+}
+
+class PcWorker(ctx: Context, p: WorkerParameters) : CoroutineWorker(ctx, p) {
+    override suspend fun doWork(): Result = try {
+        if (!DriveSync.pc(applicationContext) || DriveSync.pullPc(applicationContext)) Result.success() else Result.failure()
     } catch (e: Exception) { Result.retry() }
 }
 
@@ -226,6 +268,7 @@ fun DriveSection(setup: Boolean = false) {
                 else androidx.compose.ui.res.stringResource(R.string.drive_last, java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm").format(java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneId.systemDefault()))) },
                 style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
         }
+        if (PC_HERE && !setup && on) PcSection()
         if (busy) androidx.compose.material3.LinearProgressIndicator(androidx.compose.ui.Modifier.fillMaxWidth())
         msg?.let { androidx.compose.material3.Text(it, style = androidx.compose.material3.MaterialTheme.typography.bodySmall) }
     }

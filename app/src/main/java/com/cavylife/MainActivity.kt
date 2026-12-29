@@ -71,9 +71,6 @@ class MainActivity : AppCompatActivity() { // AppCompat: in-app language on Andr
         handleStart(intent)
     }
 
-    /** Coming from a widget: tasks or notes left open would cover the page asked for. */
-    private fun closePages() { tasksPage.value = false; taskPage.value = null; notesPage.value = false; notePage.value = null }
-
     /** Tasks and notes live in Habits: going back from them lands there, as if opened in the app. */
     private fun overHabits() { closePages(); exerciseOpen.value = false; openTab.value = Tab.HABITS }
 
@@ -124,3 +121,6 @@ class MainActivity : AppCompatActivity() { // AppCompat: in-app language on Andr
 
     companion object { const val EXTRA_START = "start" }
 }
+
+/** Closes the tasks and notes pages: left open they would cover the page asked for. */
+fun closePages() { tasksPage.value = false; taskPage.value = null; notesPage.value = false; notePage.value = null }

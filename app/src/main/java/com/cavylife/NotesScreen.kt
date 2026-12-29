@@ -198,6 +198,8 @@ fun NotesPage(s: AppState, start: String = "", pickedAtStart: Set<Long> = emptyS
     var forever by remember { mutableStateOf<List<Note>?>(null) }
     var gone by remember { mutableStateOf<Pair<Int, NoteState>?>(null) } // archived or binned: can come back
     var skipped by remember { mutableStateOf(false) }
+    var pc by remember { mutableStateOf(false) }
+    if (pc) PcDialog { pc = false }
     var limit by remember(view, q) { mutableIntStateOf(60) }
     LaunchedEffect(gone) { if (gone != null) { delay(7000); gone = null } }
     LaunchedEffect(skipped) { if (skipped) { delay(5000); skipped = false } }
@@ -223,7 +225,10 @@ fun NotesPage(s: AppState, start: String = "", pickedAtStart: Set<Long> = emptyS
                 else act(Icons.Rounded.Archive, R.string.no_to_archive) { change(R.string.no_archived) { it.copy(archived = true, pin = false) } }
                 act(Icons.Rounded.Delete, R.string.delete) { bin = true }
             }
-        } else if (all.isNotEmpty()) TextButton({ picked = all.map { it.id }.toSet() }) { Text(stringResource(R.string.no_pick_all)) }
+        } else {
+            if (PC_HERE) act(Icons.Rounded.Computer, R.string.pc_title) { pc = true }
+            if (all.isNotEmpty()) TextButton({ picked = all.map { it.id }.toSet() }) { Text(stringResource(R.string.no_pick_all)) }
+        }
     }, bottom = {
         gone?.let { (msg, old) ->
             Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.inverseSurface).padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -370,7 +375,11 @@ fun NotePage(s: AppState, n: Note) {
     var lockInfo by remember { mutableStateOf(false) }
     var photo by remember { mutableStateOf<String?>(null) }
     fun now() = n.copy(title = title.trim(), text = if (lines == null) text else "", lines = lines?.map { it.line }?.filter { it.text.isNotBlank() })
-    fun save() { val x = now(); if (x != n) updNote(n.id) { it.copy(title = x.title, text = x.text, lines = x.lines, at = System.currentTimeMillis()) } }
+    // Only what was written here is saved: a change that came from the PC meanwhile shows, and is not written over.
+    var was by remember { mutableStateOf(n) }
+    fun same(a: Note, b: Note) = a.title == b.title && a.text == b.text && a.lines == b.lines
+    fun save() { val x = now(); if (!same(x, was)) { was = x; updNote(n.id) { it.copy(title = x.title, text = x.text, lines = x.lines, at = System.currentTimeMillis()) } } }
+    LaunchedEffect(n.title, n.text, n.lines) { if (!same(n, was)) { if (same(now(), was)) { title = n.title; text = n.text; lines = n.lines?.let { rows(it.ifEmpty { listOf(NoteLine("")) }) } }; was = n } }
     LaunchedEffect(title, text, lines) { delay(500); save() }
     val last by rememberUpdatedState { save(); val x = App.store.state.value.notes.note(n.id); if (x != null && x.empty()) upd { st -> st.copy(items = st.items.filter { it.id != n.id }) } }
     DisposableEffect(Unit) { onDispose { if (!picking) last() } }

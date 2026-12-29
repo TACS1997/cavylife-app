@@ -1,5 +1,6 @@
 package com.cavylife
 
+import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.FitnessCenter
@@ -283,7 +284,7 @@ fun WorkoutScreen(s: AppState, w: Workout, modifier: Modifier) {
                 Button({ askMore = false; addingEx.value = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.add_exercise)) }
                 OutlinedButton({
                     askMore = false
-                    edit { x -> x.copy(steps = x.steps.mapIndexed { k, st -> if (k != x.steps.lastIndex) st else st.copy(sets = st.sets + st.sets.last().copy(done = false)) }, current = x.steps.lastIndex) }
+                    edit { x -> x.copy(steps = x.steps.mapIndexed { k, st -> if (k != x.steps.lastIndex) st else st.copy(sets = st.sets + st.sets.last().again()) }, current = x.steps.lastIndex) }
                 }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.one_more_set)) }
             }
         },
@@ -486,6 +487,25 @@ private fun StrengthPanel(s: AppState, w: Workout, look: CavyLook, now: Long, lo
             .coerceIn(0, st.sets.lastIndex.coerceAtLeast(0))
         val shown = if (other && st.pSets.size == st.sets.size) st.pSets else st.sets
         if (st.sets.isNotEmpty()) {
+            // A superset goes back and forth: only this round's set, and what comes after it.
+            val pair = st.group?.let { g -> listOf(i + 1, i - 1).firstOrNull { w.steps.getOrNull(it)?.group == g } }
+            @Composable fun lessMore() {
+                if (!locked) lastUndone(st)?.let { j -> IconButton({ dropSet = j }) { Icon(Icons.Rounded.Remove, stringResource(R.string.remove_set)) } }
+                if (!locked) IconButton({ editStep(i) { x -> x.copy(sets = x.sets + (x.sets.lastOrNull()?.again() ?: SetLog(x.repsLo))) }; picked = null }) { Icon(Icons.Rounded.Add, stringResource(R.string.add_set)) }
+            }
+            if (pair != null) Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(if (shown[cur].warm) stringResource(R.string.ss_warm, st.group!!) else stringResource(R.string.ss_now, st.group!!, shown.take(cur + 1).count { !it.warm }, shown.count { !it.warm }),
+                        style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    val other = w.steps[pair]
+                    if (other.sets.any { !it.done }) ExDb.byId(ctx, other.exId)?.let { o -> Text(stringResource(if (pair > i) R.string.ss_next else R.string.ss_back, ExDb.name(ctx, o)),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+                }
+                // Done moved on to the other exercise: a tap by mistake can still be taken back (couples: the back arrow does it).
+                val last = st.sets.indexOfLast { it.done }
+                if (last >= 0 && w.partner == null) IconButton({ App.store.update { tickSet(it, i, last, System.currentTimeMillis()) } }) { Icon(Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.ss_undo)) }
+                lessMore()
+            } else {
             // The current set stays in view at the right, with the done ones before it (unless you scroll yourself).
             val pills = rememberScrollState()
             val rights = remember(i) { mutableStateMapOf<Int, Int>() }
@@ -511,11 +531,12 @@ private fun StrengthPanel(s: AppState, w: Workout, look: CavyLook, now: Long, lo
                         }
                     }
                 }
-                if (!locked) IconButton({ editStep(i) { x -> x.copy(sets = x.sets + (x.sets.lastOrNull()?.copy(done = false) ?: SetLog(x.repsLo))) }; picked = null }) {
+                if (!locked) IconButton({ editStep(i) { x -> x.copy(sets = x.sets + (x.sets.lastOrNull()?.again() ?: SetLog(x.repsLo))) }; picked = null }) {
                     Icon(Icons.Rounded.Add, stringResource(R.string.add_set))
                 }
                 // Takes off the last set still to do (long-press a set pill to pick another).
                 if (!locked) lastUndone(st)?.let { j -> IconButton({ dropSet = j }) { Icon(Icons.Rounded.Remove, stringResource(R.string.remove_set)) } }
+            }
             }
             val you = stringResource(R.string.cp_you)
             val them = partnerP?.name ?: ""
@@ -547,7 +568,7 @@ private fun StrengthPanel(s: AppState, w: Workout, look: CavyLook, now: Long, lo
                 }, stack = e?.takeIf { !st.timed }?.let { stackOf(it, s.settings) } ?: 0, onTick = if (!canTick) null else ({
                 // During rest: ask before ticking another set.
                 if (!set.done && s.restUntil > System.currentTimeMillis()) confirmTick = cur else { tick(cur); picked = null }
-            }), compact = tight || resting || (w.partner != null && st.isTogether()), speed = speedFor(set, !theirs), onSpeed = { setSpeed(cur, !theirs, it) },
+            }), compact = tight || resting || (w.partner != null && st.isTogether()), far = e?.category == "cardio", speed = speedFor(set, !theirs), onSpeed = { setSpeed(cur, !theirs, it) },
                 plates = if (e?.equipment == "barbell" && !st.timed) platesText(set.kg) else null)
         }
         dropSet?.let { j ->
@@ -625,13 +646,17 @@ fun addToWorkout(s: AppState, e: Ex) {
 /** The current set, big: reps (or seconds) and weight steppers, and a full-width tick button. */
 @Composable
 private fun BigSet(title: String, set: SetLog, timed: Boolean, weight: Boolean, extra: Boolean, onChange: (SetLog) -> Unit, stack: Int = 0, onTick: (() -> Unit)?, compact: Boolean = false,
-                   speed: Double? = null, onSpeed: (Double) -> Unit = {}, plates: String? = null) {
+                   speed: Double? = null, onSpeed: (Double) -> Unit = {}, far: Boolean = false, plates: String? = null) {
     var askKg by remember { mutableStateOf(false) }
     var askReps by remember { mutableStateOf(false) }
     val lb = useLb()
     if (askKg) NumberDialog(stringResource(R.string.weight_title, wUnit()), Math.round(if (lb) set.kg * LB else set.kg).toDouble(), 1.0, 0.0, if (lb) 700.0 else 300.0,
         { askKg = false }) { v -> onChange(set.copy(kg = typedKg(v, stack))); askKg = false }
-    if (askReps) NumberDialog(stringResource(if (timed) R.string.seconds_title else R.string.reps), set.reps.toDouble(), if (timed) 5.0 else 1.0, if (timed) 5.0 else 1.0,
+    var askKm by remember { mutableStateOf(false) }
+    if (askKm) NumberDialog(stringResource(R.string.km_field) + " · " + kmUnit(), kmShown(set.km), 0.1, 0.0, 300.0, { askKm = false }) { v -> onChange(set.copy(km = typedKm(v))); askKm = false }
+    // From two minutes on the card counts minutes, so it asks for minutes too.
+    if (askReps && timed && set.reps >= 120) NumberDialog(stringResource(R.string.minutes), set.reps / 60.0, 1.0, 1.0, 600.0, { askReps = false }) { v -> onChange(set.copy(reps = Math.round(v * 60).toInt())); askReps = false }
+    else if (askReps) NumberDialog(stringResource(if (timed) R.string.seconds_title else R.string.reps), set.reps.toDouble(), if (timed) 5.0 else 1.0, if (timed) 5.0 else 1.0,
         if (timed) 3600.0 else 100.0, { askReps = false }) { v -> onChange(set.copy(reps = v.toInt())); askReps = false }
     Card(colors = CardDefaults.cardColors(containerColor = if (set.done) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer)) {
         Column(Modifier.fillMaxWidth().padding(if (compact) 10.dp else 16.dp), horizontalAlignment = Alignment.CenterHorizontally,
@@ -640,7 +665,7 @@ private fun BigSet(title: String, set: SetLog, timed: Boolean, weight: Boolean, 
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 10.dp)) {
                 if (timed) {
                     val step = if (set.reps >= 120) 60 else 5
-                    Stepper(if (set.reps >= 120) "${set.reps / 60}" else "${set.reps}", if (set.reps >= 120) "min" else "s",
+                    Stepper(if (set.reps < 120) "${set.reps}" else if (set.reps % 60 == 0) "${set.reps / 60}" else fmtTimer(set.reps * 1000L), if (set.reps >= 120) "min" else "s",
                         { onChange(set.copy(reps = (set.reps - step).coerceAtLeast(5))) }, { askReps = true }, compact) { onChange(set.copy(reps = set.reps + step)) }
                     // Treadmill: the speed (km/h, or mph with pounds), in 0.5 km/h steps.
                     if (speed != null) Stepper(if (lb) "%.1f".format(speed / 1.609) else "%.1f".format(speed), if (lb) "mph" else "km/h",
@@ -651,6 +676,7 @@ private fun BigSet(title: String, set: SetLog, timed: Boolean, weight: Boolean, 
                     { onChange(set.copy(kg = if (stack == 0) nudge(set.kg, -1) else if (set.kg <= stackMove(0.0, stack) + 0.01) 0.0 else stackMove(set.kg, stack, -1))) },
                     { askKg = true }, compact) { onChange(set.copy(kg = if (stack == 0) nudge(set.kg, 1) else if (set.kg <= 0) stackMove(0.0, stack) else stackMove(set.kg, stack, 1))) }
             }
+            if (far) TextButton({ askKm = true }) { Text(if (set.km > 0) fmtKm(set.km) else stringResource(R.string.km_add)) }
             plates?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             if (stack > 0 && weight && !timed && set.kg > 0) stackLabel(set.kg, stack).let { (pin, lb) ->
                 Text(stringResource(R.string.stack_pin, pin, lb), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -845,6 +871,9 @@ fun WorkoutSummary(s: AppState, id: Long, onDismiss: () -> Unit) {
                         }
                         if (row.size == 1) Spacer(Modifier.weight(1f))
                     }
+                    // How far, right after finishing (the summary is where the watch or the machine is still in sight).
+                    if (w.activity.goesFar()) KmField(w.km) { v -> App.store.update { x -> x.copy(workouts = x.workouts.map { if (it.id == w.id) it.copy(km = v) else it }) } }
+                    paceText(w)?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
                     if (cardioPr || prs.isNotEmpty()) Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(stringResource(R.string.new_record), style = MaterialTheme.typography.titleMedium)

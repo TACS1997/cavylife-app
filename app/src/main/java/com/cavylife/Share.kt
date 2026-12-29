@@ -17,7 +17,7 @@ import java.time.ZoneId
 // ---- Routine file a friend opens in CavyLife (pure, tested) ----
 
 fun routineFileJson(name: String, steps: List<Step>): String = JSONObject().put("cavylife", "routine").put("v", 1).put("name", name)
-    .put("steps", JSONArray(steps.map { st -> stepJson(st.copy(sets = st.sets.map { it.copy(done = false) })) })).toString()
+    .put("steps", JSONArray(steps.map { st -> stepJson(st.copy(sets = st.sets.map { it.again() })) })).toString()
 
 /** A shared routine, or null if the text is not one. */
 fun parseRoutineFile(text: String, id: Long): Routine? = runCatching {

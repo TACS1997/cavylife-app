@@ -36,6 +36,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -230,6 +231,7 @@ fun LogEditDialog(w: Workout?, onDismiss: () -> Unit) {
     var minutes by remember { mutableStateOf(w?.let { durationMin(it, 0).toString() } ?: "30") }
     var intensity by remember { mutableIntStateOf(w?.intensity ?: 1) }
     var start by remember { mutableStateOf(w?.start ?: (System.currentTimeMillis() - 30 * 60_000L)) }
+    var km by remember { mutableDoubleStateOf(w?.km ?: 0.0) }
     var pickTime by remember { mutableStateOf(false) }
     var adding by remember { mutableStateOf(false) }
     val steps = remember { mutableStateListOf(*(w?.steps ?: emptyList()).toTypedArray()) }
@@ -246,6 +248,7 @@ fun LogEditDialog(w: Workout?, onDismiss: () -> Unit) {
                 if (activity == Activity.OTHER) OutlinedTextField(name, { name = it.take(30) }, label = { Text(stringResource(R.string.activity_name)) }, singleLine = true)
                 TextButton({ pickTime = true }) { Text(stringResource(R.string.started_at, "${fmt.format(Instant.ofEpochMilli(start).atZone(zone))} ${fmtClock(start, zone)}")) }
                 NumField(minutes, { minutes = it }, stringResource(R.string.minutes))
+                if (activity.goesFar()) KmField(km) { km = it }
                 IntensityChips(intensity) { intensity = it }
                 if (activity == Activity.WEIGHTS) {
                     Text(stringResource(R.string.exercises), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp))
@@ -257,11 +260,14 @@ fun LogEditDialog(w: Workout?, onDismiss: () -> Unit) {
                         }
                         for ((j, set) in st.sets.withIndex()) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             fun put(n: SetLog) { steps[i] = st.copy(sets = st.sets.mapIndexed { k, o -> if (k == j) n else o }) }
-                            SmallNum("${set.reps}", if (st.timed) "s" else stringResource(R.string.reps), Modifier.weight(1f)) { v -> v.toIntOrNull()?.let { put(set.copy(reps = it.coerceIn(1, 999))) } }
+                            if (e?.category == "cardio" && st.timed) {
+                                SmallNum(fmtKg(set.reps / 60.0), "min", Modifier.weight(1f)) { v -> v.toNum()?.let { put(set.copy(reps = Math.round(it * 60).toInt().coerceIn(1, 36_000))) } }
+                                KmField(set.km, Modifier.weight(1f), st.sets.size) { put(set.copy(km = it)) }
+                            } else SmallNum("${set.reps}", if (st.timed) "s" else stringResource(R.string.reps), Modifier.weight(1f)) { v -> v.toIntOrNull()?.let { put(set.copy(reps = it.coerceIn(1, if (st.timed) 3600 else 999))) } }
                             if (!st.timed) SmallNum(wNum(set.kg), wUnit(), Modifier.weight(1f)) { v -> v.toNum()?.let { put(set.copy(kg = typedKg(it.coerceAtLeast(0.0)))) } }
                             IconButton({ steps[i] = st.copy(sets = st.sets.filterIndexed { k, _ -> k != j }) }) { Icon(Icons.Rounded.Close, stringResource(R.string.delete)) }
                         }
-                        TextButton({ steps[i] = st.copy(sets = st.sets + (st.sets.lastOrNull() ?: SetLog(st.repsLo)).copy(done = true)) }) {
+                        TextButton({ steps[i] = st.copy(sets = st.sets + (st.sets.lastOrNull() ?: SetLog(st.repsLo)).again().copy(done = true)) }) {
                             Icon(Icons.Rounded.Add, null); Text(stringResource(R.string.add_set))
                         }
                     }
@@ -274,7 +280,7 @@ fun LogEditDialog(w: Workout?, onDismiss: () -> Unit) {
                 val base = w ?: Workout(System.currentTimeMillis(), start, null, activity)
                 val kept = if (activity == Activity.WEIGHTS) steps.map { it.copy(sets = it.sets.map { x -> x.copy(done = true) }) }.filter { it.sets.isNotEmpty() } else base.steps
                 App.store.update { logWorkout(it, base.copy(start = start, end = start + min!! * 60_000L, activity = activity,
-                    name = if (activity == Activity.OTHER) name.trim() else base.name.takeIf { activity == base.activity }.orEmpty(), intensity = intensity, steps = kept)) }
+                    name = if (activity == Activity.OTHER) name.trim() else base.name.takeIf { activity == base.activity }.orEmpty(), intensity = intensity, steps = kept, km = if (activity.goesFar()) km else if (activity == base.activity) base.km else 0.0)) }
                 onDismiss()
             }, enabled = min != null && (activity != Activity.OTHER || name.isNotBlank())) { Text(stringResource(R.string.save)) }
         },
@@ -385,6 +391,7 @@ fun WorkoutPage(s: AppState, w: Workout, onDismiss: () -> Unit) {
                 Part(stringResource(R.string.wp_effort)) {
                     if (main.isNotEmpty() && !LocalSerious.current) SetSlices(w, 140.dp, Modifier.align(Alignment.CenterHorizontally).padding(bottom = 4.dp), tappable = true) // one slice per set, one colour per exercise
                     Text(stringResource(R.string.today_move, durationMin(w, 0), kcal(w, metKg(s), 0)))
+                    paceText(w)?.let { Text(it) }
                     if (main.isNotEmpty()) Text(stringResource(R.string.wp_sets_volume, sets, "%.0f".format(volume)))
                     if (w.avgHr != null) Text(stringResource(R.string.heart_rate, w.avgHr, w.maxHr ?: w.avgHr))
                     if (recs.isNotEmpty()) Text(("🏆 " + stringResource(R.string.wp_records, recs.size)).calmIf() + " ›", Modifier.clickable { showRecs = true },

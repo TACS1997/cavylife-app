@@ -326,7 +326,10 @@ fun IntensityChips(v: Int, set: (Int) -> Unit) {
     }
 }
 
-fun setText(set: SetLog, timed: Boolean = false) = if (timed) (if (set.reps >= 120 && set.reps % 60 == 0) "${set.reps / 60} min" else "${set.reps} s") else if (set.kg > 0) "${set.reps}×${fmtW(set.kg)}" else "${set.reps}×"
+fun setText(set: SetLog, timed: Boolean = false) = (if (timed) secText(set.reps) else if (set.kg > 0) "${set.reps}×${fmtW(set.kg)}" else "${set.reps}×") + if (set.km > 0) " · " + fmtKm(set.km) else ""
+
+/** "45 s", "20 min" or, from two minutes on, "20 min 5 s". */
+fun secText(sec: Int) = if (sec < 120) "$sec s" else "${sec / 60} min" + if (sec % 60 > 0) " ${sec % 60} s" else ""
 
 // ---------------- Workouts ----------------
 

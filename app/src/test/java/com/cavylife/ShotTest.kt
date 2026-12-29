@@ -214,6 +214,10 @@ class ShotTest {
     @Test fun calmColours() = shot("calm", edit = busy) { s -> for (c in Calm.entries) androidx.compose.foundation.layout.Row { for (d in listOf(DarkMode.LIGHT, DarkMode.DARK)) CavyTheme(d, Palette.HAY, true, c) {
         Surface(Modifier.weight(1f)) { Column(Modifier.padding(12.dp)) { androidx.compose.runtime.CompositionLocalProvider(LocalHalf provides true) { TasksCard(s) }
             androidx.compose.material3.FilledTonalButton({}) { androidx.compose.material3.Text(c.name) }; androidx.compose.material3.LinearProgressIndicator({ 0.6f }) } } } } }
+    @Test fun pcArea() {
+        val p = App.instance.getSharedPreferences("drive", 0); p.edit().putBoolean("on", true).putBoolean("pc", true).putString("pin", "a:b").commit()
+        shot("pc_area", scroll = false) { MeScreen(it, Modifier, 0, R.string.me_backup) {} }; p.edit().clear().commit()
+    }
     @Test fun seriousArea() = shot("serious_area", scroll = false, serious = true, edit = { it.copy(settings = it.settings.copy(calm = Calm.WINE)) }) { MeScreen(it, Modifier, 0, R.string.serious_mode) {} }
     @Test fun tasks() = shot("tasks", screen = true, edit = busy) { TasksPage(it, "regar as plantas sexta às 18h", showDone = true) }
     @Test fun tasksEmpty() = shot("tasks_empty", screen = true) { TasksPage(it) }
@@ -280,6 +284,21 @@ class ShotTest {
         val w = couples(it, pTurn = false, done = true)
         WorkoutSummary(it.copy(workouts = it.workouts + w), 77) {}
     }
+    private fun running(s: AppState, steps: List<Step>, at: Int = 0) = Workout(99, now - 600_000, null, Activity.WEIGHTS, focus = "PUSH", place = 2, steps = steps, current = at)
+    @Config(qualifiers = "w412dp-h835dp-xxhdpi")
+    @Test fun supersetRunning() = shot("superset", scroll = false) {
+        val w = running(it, listOf(Step("Barbell_Bench_Press_-_Medium_Grip", List(3) { j -> SetLog(8, 60.0, done = j < 2) }, group = 1), Step("Pullups", List(3) { j -> SetLog(10, done = j < 1) }, group = 1)), 1)
+        WorkoutScreen(it.copy(workouts = it.workouts + w), w, Modifier)
+    }
+    @Config(qualifiers = "w360dp-h640dp-xxhdpi")
+    @Test fun cardioKm() = shot("cardio_km", scroll = false) {
+        val id = Cardio.RUN.exName.let { n -> ExDb.all(androidx.test.core.app.ApplicationProvider.getApplicationContext()).first { e -> e.name == n }.id }
+        val old = Workout(98, now - day, now - day + h, Activity.WEIGHTS, steps = listOf(Step(id, listOf(SetLog(1205, done = true, km = 3.2)), 1200, 1200, timed = true)))
+        val w = running(it, listOf(Step(id, listOf(SetLog(1205, km = 3.4)), 1200, 1200, timed = true)))
+        WorkoutScreen(it.copy(workouts = it.workouts + old + w), w, Modifier)
+    }
+    @Test fun runSummary() = shot("run_summary", scroll = false) { WorkoutSummary(it.copy(workouts = it.workouts + Workout(99, now - 1_800_000, now, Activity.RUN, km = 5.2)), 99) {} }
+    @Test fun pcDialog() = shot("pc_dialog", screen = true) { PcDialog {} }
     @Test fun trainTogether() = shot("train_together", scroll = false) { TrainTogetherDialog(it, {}) {} }
     @Test fun arrangeHome() { editingScreen.value = "home"; shot("home_edit", scroll = false) { HomeScreen(it, Modifier) {} } }
 

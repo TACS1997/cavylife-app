@@ -253,6 +253,8 @@ fun TasksPage(s: AppState, typed: String = "", showDone: Boolean = false) {
     val done = completed(st, view, now)
     var menu by remember { mutableStateOf(false) }
     var lists by remember { mutableStateOf(false) }
+    var pc by remember { mutableStateOf(false) }
+    if (pc) PcDialog { pc = false }
     var newList by remember { mutableStateOf(false) }
     var rename by remember { mutableStateOf(false) }
     var delList by remember { mutableStateOf(false) }
@@ -271,6 +273,7 @@ fun TasksPage(s: AppState, typed: String = "", showDone: Boolean = false) {
                 if (list.any { it.done == null }) item(R.string.share, Icons.Rounded.Share) { send(ctx, text(view)) }
                 if (st.lists.size > 1 && st.items.any { it.done == null }) item(R.string.tk_share_all, Icons.Rounded.Share) { send(ctx, st.lists.filter { l -> open(st, l.id, now, today).any { it.done == null } }.joinToString("\n\n") { text(it.id) }) }
                 if (canPinTasks(ctx)) item(R.string.tk_pin, Icons.Rounded.Widgets) { pinTasks(ctx, view) }
+                if (PC_HERE) item(R.string.pc_title, Icons.Rounded.Computer) { pc = true }
                 item(R.string.tk_new_list, Icons.Rounded.Add) { newList = true }
                 if (view > 0) item(R.string.tk_rename, Icons.Rounded.Edit) { rename = true }
                 if (done.isNotEmpty() && view > 0) item(R.string.tk_delete_done, Icons.Rounded.DoneAll) { delDone = true }
@@ -354,7 +357,10 @@ fun TaskPage(s: AppState, t: Task) {
     var time by remember { mutableStateOf(false) }
     var del by remember { mutableStateOf(false) }
     var noCal by remember { mutableStateOf(false) }
-    fun save() { val name = field.text; if (name.isNotBlank() && (name.trim() != t.name || note != t.note)) updTask(t.id) { it.copy(name = name.trim(), note = note) } }
+    // Only what was written here is saved: a change that came from the PC meanwhile shows, and is not written over.
+    var was by remember { mutableStateOf(t.name to t.note) }
+    fun save() { val x = field.text.trim() to note; if (x.first.isNotEmpty() && x != was) { was = x; updTask(t.id) { it.copy(name = x.first, note = x.second) } } }
+    LaunchedEffect(t.name, t.note) { val x = t.name to t.note; if (x != was) { if (field.text.trim() to note == was) { field = TextFieldValue(t.name, TextRange(t.name.length)); note = t.note }; was = x } }
     LaunchedEffect(name, note) { delay(500); save() }
     val last by rememberUpdatedState(::save)
     DisposableEffect(Unit) { onDispose { last() } } // also when closed right after typing

@@ -17,11 +17,12 @@ class App : Application() {
         Thread { ExDb.all(this); FoodDb.baseKeys(this); ShopDb.warm(this) }.start() // parse the exercise, food and shop lists off the main thread
         refresh()
         if (store.state.value.settings.backupTree != null) Backups.schedule(this)
+        Crashes.guard { DriveSync.schedulePc(this) }
         // Any screen (main app, water/eat popups) leaving: everything on disk before Android may close the app.
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityPaused(a: android.app.Activity) = store.flush()
             override fun onActivityCreated(a: android.app.Activity, b: android.os.Bundle?) {}
-            override fun onActivityStarted(a: android.app.Activity) {}
+            override fun onActivityStarted(a: android.app.Activity) { if (a is MainActivity) Crashes.guard { DriveSync.schedulePc(this@App, now = true) } }
             override fun onActivityResumed(a: android.app.Activity) {}
             override fun onActivityStopped(a: android.app.Activity) {}
             override fun onActivitySaveInstanceState(a: android.app.Activity, b: android.os.Bundle) {}

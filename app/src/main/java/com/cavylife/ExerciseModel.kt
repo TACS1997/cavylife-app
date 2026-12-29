@@ -9,7 +9,11 @@ enum class Activity { WALK, RUN, BIKE, SWIM, WEIGHTS, YOGA, HIIT, OTHER, STAIRS 
 /** [reps] are seconds for a timed step. [warm] = warm-up set (not counted for records or weekly sets). */
 data class SetLog(val reps: Int, val kg: Double = 0.0, val done: Boolean = false, val warm: Boolean = false,
                   val speed: Double = 0.0, // treadmill: km/h (0 = the suggested one)
-                  val effort: Int = 0) // tapped after Done: 1 easy, 2 good, 3 hard (0 = not said)
+                  val effort: Int = 0, // tapped after Done: 1 easy, 2 good, 3 hard (0 = not said)
+                  val km: Double = 0.0) { // cardio: how far, when the user says it (0 = not said)
+    /** The same set, still to do: how far it went is not copied. */
+    fun again() = copy(done = false, km = 0.0)
+}
 
 /** One exercise of a workout: its sets, the rep range aimed for and the rest between sets. */
 /** [kind] main / warmup / cooldown. Steps sharing a [group] are a superset: rest only after the last of them. */
@@ -38,6 +42,7 @@ data class Workout(
     val pTurn: Boolean = false, // couples workout running: the partner's set is next
     val flights: Int = 0, // STAIRS: flights climbed
     val pFirst: Boolean = false, // two phones, the joining phone: the partner (the host) goes first in each set
+    val km: Double = 0.0, // runs, walks, rides...: how far, when the user says it (0 = not said); gym cardio has it on the set
 )
 
 /** One planned workout of the week on [day] (1 = Monday … 7 = Sunday). */
@@ -71,8 +76,8 @@ fun stepJson(st: Step) = JSONObject().put("ex", st.exId).put("lo", st.repsLo).pu
     .put("timed", st.timed).put("group", st.group ?: JSONObject.NULL).put("kind", st.kind)
     .put("sets", setsJson(st.sets)).put("pSets", setsJson(st.pSets)).put("together", st.together ?: JSONObject.NULL)
 
-private fun setsJson(l: List<SetLog>) = JSONArray(l.map { JSONObject().put("r", it.reps).put("kg", it.kg).put("d", it.done).put("w", it.warm).apply { if (it.speed > 0) put("sp", it.speed); if (it.effort > 0) put("ef", it.effort) } })
-private fun parseSets(a: JSONArray?) = a?.let { (0 until it.length()).map { i -> it.getJSONObject(i).let { s -> SetLog(s.getInt("r"), s.optDouble("kg", 0.0), s.optBoolean("d", false), s.optBoolean("w", false), s.optDouble("sp", 0.0), s.optInt("ef", 0)) } } } ?: emptyList()
+private fun setsJson(l: List<SetLog>) = JSONArray(l.map { JSONObject().put("r", it.reps).put("kg", it.kg).put("d", it.done).put("w", it.warm).apply { if (it.speed > 0) put("sp", it.speed); if (it.effort > 0) put("ef", it.effort); if (it.km > 0) put("km", it.km) } })
+private fun parseSets(a: JSONArray?) = a?.let { (0 until it.length()).map { i -> it.getJSONObject(i).let { s -> SetLog(s.getInt("r"), s.optDouble("kg", 0.0), s.optBoolean("d", false), s.optBoolean("w", false), s.optDouble("sp", 0.0), s.optInt("ef", 0), s.optDouble("km", 0.0)) } } } ?: emptyList()
 
 fun parseStep(o: JSONObject) = Step(
     o.getString("ex"),
@@ -91,7 +96,7 @@ fun workoutsJson(l: List<Workout>): JSONArray = JSONArray(l.map {
         .put("maxHr", it.maxHr ?: JSONObject.NULL).put("current", it.current)
         .put("emoji", it.emoji).put("move", it.move ?: JSONObject.NULL).put("focus", it.focus ?: JSONObject.NULL)
         .put("planDay", it.planDay ?: JSONObject.NULL).put("parts", workoutsJson(it.parts)).put("place", it.place ?: JSONObject.NULL)
-        .put("partner", it.partner ?: JSONObject.NULL).put("pTurn", it.pTurn).put("flights", it.flights).put("pFirst", it.pFirst)
+        .put("partner", it.partner ?: JSONObject.NULL).put("pTurn", it.pTurn).put("flights", it.flights).put("pFirst", it.pFirst).put("km", it.km)
 })
 
 fun parseWorkouts(a: JSONArray?): List<Workout> = if (a == null) emptyList() else (0 until a.length()).map { i ->
@@ -105,7 +110,7 @@ fun parseWorkouts(a: JSONArray?): List<Workout> = if (a == null) emptyList() els
         if (o.isNull("hcId")) null else o.optString("hcId").ifEmpty { null }, optInt("avgHr"), optInt("maxHr"), o.optInt("current", 0),
         o.optString("emoji", ""), if (o.isNull("move")) null else o.optString("move").ifEmpty { null },
         if (o.isNull("focus")) null else o.optString("focus").ifEmpty { null },
-        optInt("planDay"), parseWorkouts(o.optJSONArray("parts")), optLong("place"), optLong("partner"), o.optBoolean("pTurn", false), o.optInt("flights"), o.optBoolean("pFirst", false),
+        optInt("planDay"), parseWorkouts(o.optJSONArray("parts")), optLong("place"), optLong("partner"), o.optBoolean("pTurn", false), o.optInt("flights"), o.optBoolean("pFirst", false), o.optDouble("km", 0.0),
     )
 }
 

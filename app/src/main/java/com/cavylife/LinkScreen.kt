@@ -27,6 +27,9 @@ fun TwoPhonesDialog(s: AppState, asHost: Boolean, onDone: (Long?) -> Unit) {
     val status by Link.status.collectAsState()
     val peer by Link.peerName.collectAsState()
     val busy by Link.busy.collectAsState()
+    val problem by Link.problem.collectAsState()
+    var slow by remember { mutableStateOf(false) }
+    LaunchedEffect(status) { slow = false; if (status == Link.Status.WAITING) { kotlinx.coroutines.delay(25_000); slow = true } }
     var name by remember { mutableStateOf(s.settings.myName) }
     var lead by remember { mutableStateOf(false) }
     var started by remember { mutableStateOf(status != Link.Status.OFF && Link.host == asHost) }
@@ -49,6 +52,7 @@ fun TwoPhonesDialog(s: AppState, asHost: Boolean, onDone: (Long?) -> Unit) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 when {
                     !started -> {
+                        Text(stringResource(R.string.tp_note))
                         OutlinedTextField(name, { name = it.take(20) }, label = { Text(stringResource(R.string.tp_your_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                         if (asHost) Segmented(listOf(stringResource(R.string.tp_both), stringResource(R.string.tp_i_lead)), if (lead) 1 else 0) { lead = it == 1 }
                         Button({ error = null; perms.launch(Link.permissions()) }, Modifier.fillMaxWidth(), enabled = name.isNotBlank()) {
@@ -68,6 +72,8 @@ fun TwoPhonesDialog(s: AppState, asHost: Boolean, onDone: (Long?) -> Unit) {
                         Text("  " + stringResource(R.string.tp_searching))
                     }
                 }
+                if (status == Link.Status.WAITING || status == Link.Status.LOST) (Link.off(ctx)?.let { stringResource(it) } ?: problem?.let { stringResource(R.string.tp_failed, it) }
+                    ?: if (slow && !asHost) stringResource(R.string.tp_slow) else null)?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 error?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
             }
         },
