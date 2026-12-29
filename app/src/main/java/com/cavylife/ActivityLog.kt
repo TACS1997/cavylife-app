@@ -18,6 +18,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
@@ -263,7 +266,7 @@ fun RemovedImportsDialog(onDismiss: () -> Unit) {
 
 /**
  * A workout on a whole page: when (day, start → end, length), where (place), effort (kcal, sets, volume, heart rate),
- * the muscles it worked, and every exercise with its sets (🏆 where a record was set). "More" has edit, share and delete.
+ * the muscles it worked, and every exercise with its sets (🏆 where a record was set). Edit, share and the ⋮ menu stay at the top.
  */
 @Composable
 fun WorkoutPage(s: AppState, w: Workout, onDismiss: () -> Unit) {
@@ -275,6 +278,7 @@ fun WorkoutPage(s: AppState, w: Workout, onDismiss: () -> Unit) {
     var sharing by remember { mutableStateOf(false) }
     var askDelete by remember { mutableStateOf(false) }
     var joining by remember { mutableStateOf(false) }
+    var menu by remember { mutableStateOf(false) }
     if (joining) JoinDialog(s, w, { joining = false }) { ids -> joining = false; joinWithUndo(undoScope, ctx, ids); onDismiss() }
     val recList = remember(s.workouts) { records(s.workouts).filter { it.at == w.start } }
     val recs = recList.map { it.exId }.toSet()
@@ -301,12 +305,35 @@ fun WorkoutPage(s: AppState, w: Workout, onDismiss: () -> Unit) {
     val muscles = main.mapNotNull { ExDb.byId(ctx, it.exId)?.primary?.firstOrNull() }.toSet()
     Dialog(onDismiss, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onDismiss) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.close)) }
-                    Text("${w.emoji.ifEmpty { activityEmoji(w.activity) }} ${workoutTitle(ctx, w)}".calmIf(), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Column {
+            // Always in view: edit comes back here updated; delete, join and split close the page.
+            Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onDismiss) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.close)) }
+                Spacer(Modifier.weight(1f))
+                IconButton({ editing = true }) { Icon(Icons.Rounded.Edit, stringResource(R.string.edit)) }
+                IconButton({ sharing = true }) { Icon(Icons.Rounded.Share, stringResource(R.string.share)) }
+                Box {
+                    IconButton({ menu = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.more)) }
+                    DropdownMenu(menu, { menu = false }) {
+                        if (w.steps.isNotEmpty()) DropdownMenuItem({ Text(stringResource(R.string.save_routine)) }, { menu = false; routineName = "" }, leadingIcon = { Icon(Icons.Rounded.BookmarkAdd, null) })
+                        if (sameDay(s, w, zone).isNotEmpty()) DropdownMenuItem({ Text(stringResource(R.string.join)) }, { menu = false; joining = true }, leadingIcon = { Icon(Icons.Rounded.Link, null) })
+                        // Undo also brings back what was changed after joining.
+                        if (w.parts.isNotEmpty()) DropdownMenuItem({ Text(stringResource(R.string.split)) }, {
+                            menu = false
+                            val was = App.store.state.value
+                            App.store.update { splitWorkout(it, w.id) }
+                            val new = App.store.state.value.workouts.map { it.id }.toSet() - was.workouts.map { it.id }.toSet() + w.id
+                            undoScope.launch { offerUndo(ctx.getString(R.string.split_done), ctx.getString(R.string.undo)) { App.store.update { a ->
+                                a.copy(workouts = (a.workouts.filter { it.id !in new } + w).sortedBy { it.start }, hcGone = a.hcGone + w.parts.mapNotNull { it.hcId }) } } }
+                            onDismiss()
+                        }, leadingIcon = { Icon(Icons.Rounded.LinkOff, null) })
+                        DropdownMenuItem({ Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }, { menu = false; askDelete = true },
+                            leadingIcon = { Icon(Icons.Rounded.Delete, null, tint = MaterialTheme.colorScheme.error) })
+                    }
                 }
+            }
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("${w.emoji.ifEmpty { activityEmoji(w.activity) }} ${workoutTitle(ctx, w)}".calmIf(), style = MaterialTheme.typography.titleLarge)
                 Part(stringResource(R.string.wp_when)) {
                     Text(java.time.format.DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", LocalConfiguration.current.locales[0]).format(Instant.ofEpochMilli(w.start).atZone(zone)),
                         fontWeight = FontWeight.SemiBold)
@@ -350,33 +377,16 @@ fun WorkoutPage(s: AppState, w: Workout, onDismiss: () -> Unit) {
                     }
                     for (pt in after) line(pt)
                 }
-                // Actions right on the page: edit comes back here updated; delete closes the page.
-                routineName?.let { OutlinedTextField(it, { v -> routineName = v.take(30) }, label = { Text(stringResource(R.string.routine_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth()) }
-                if (routineName != null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton({ routineName = null }, Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
-                    Button({ App.store.update { saveRoutine(it, w, routineName!!.trim(), System.currentTimeMillis()) }; routineName = null }, Modifier.weight(1f),
-                        enabled = routineName!!.isNotBlank()) { Text(stringResource(R.string.save)) }
-                } else FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilledTonalButton({ editing = true }) { Text(stringResource(R.string.edit)) }
-                    FilledTonalButton({ sharing = true }) { Text(stringResource(R.string.share)) }
-                    if (w.steps.isNotEmpty()) FilledTonalButton({ routineName = "" }) { Text(stringResource(R.string.save_routine)) }
-                    if (sameDay(s, w, zone).isNotEmpty()) FilledTonalButton({ joining = true }) { Text(stringResource(R.string.join)) }
-                    // Undo also brings back what was changed after joining.
-                    if (w.parts.isNotEmpty()) FilledTonalButton({
-                        val was = App.store.state.value
-                        App.store.update { splitWorkout(it, w.id) }
-                        val new = App.store.state.value.workouts.map { it.id }.toSet() - was.workouts.map { it.id }.toSet() + w.id
-                        undoScope.launch { offerUndo(ctx.getString(R.string.split_done), ctx.getString(R.string.undo)) { App.store.update { a ->
-                            a.copy(workouts = (a.workouts.filter { it.id !in new } + w).sortedBy { it.start }, hcGone = a.hcGone + w.parts.mapNotNull { it.hcId }) } } }
-                        onDismiss()
-                    }) { Text(stringResource(R.string.split)) }
-                    OutlinedButton({ askDelete = true }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
-                }
+            }
             }
         }
     }
     if (editing) { if (w.activity == Activity.STAIRS) StairsDialog(s, w) { editing = false } else LogEditDialog(w) { editing = false } }
     if (sharing) ShareDialog(s, w) { sharing = false }
+    routineName?.let { n -> AlertDialog(onDismissRequest = { routineName = null }, title = { Text(stringResource(R.string.save_routine)) },
+        text = { OutlinedTextField(n, { v -> routineName = v.take(30) }, label = { Text(stringResource(R.string.routine_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth()) },
+        confirmButton = { TextButton({ App.store.update { saveRoutine(it, w, n.trim(), System.currentTimeMillis()) }; routineName = null }, enabled = n.isNotBlank()) { Text(stringResource(R.string.save)) } },
+        dismissButton = { TextButton({ routineName = null }) { Text(stringResource(R.string.cancel)) } }) }
     if (askDelete) ConfirmDelete(1, { askDelete = false }) {
         askDelete = false
         App.store.update { deleteWorkout(it, w.id) }
